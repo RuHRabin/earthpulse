@@ -49,8 +49,11 @@
     </div>
     <nav class="site-nav" aria-label="Primary">
       <a href="#map">Map</a>
+      <a href="#nearby">Near me</a>
       <a href="#countries">Regions</a>
+      <a href="#quakes">Quakes</a>
       <a href="#alerts">Alerts</a>
+      <a href="#guide">Guide</a>
       <a href="#safety">Safety</a>
       <a href="#about">About</a>
       <a class="github-link" href="https://github.com/RuHRabin/earthpulse" target="_blank" rel="noopener">
@@ -72,6 +75,20 @@
   </div>
 </div>
 
+<div class="error-banner hidden" id="error-banner" role="alert">
+  <div class="container">
+    <span data-error-text></span>
+    <button type="button" class="text-button" id="error-retry">Try again</button>
+  </div>
+</div>
+
+<div class="stale-banner hidden" id="stale-banner" role="status">
+  <div class="container">
+    <span data-stale-text></span>
+    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">See the USGS live map</a>
+  </div>
+</div>
+
 <div class="significant-banner hidden" id="significant-banner">
   <div class="container"></div>
 </div>
@@ -89,8 +106,48 @@
       <h2>Live earthquake map</h2>
       <span class="panel-sub">All earthquakes recorded in the past 24 hours</span>
     </div>
+    <div class="map-toolbar">
+      <label class="inline-field">
+        <span>Show</span>
+        <select id="map-mag-filter" aria-label="Minimum magnitude shown on the map">
+          <option value="0">All magnitudes</option>
+          <option value="2.5">M2.5 and above</option>
+          <option value="4">M4.0 and above</option>
+          <option value="5">M5.0 and above</option>
+        </select>
+      </label>
+      <button type="button" class="text-button" id="map-reset-view">Reset view</button>
+      <span class="map-count" id="map-count" aria-live="polite"></span>
+    </div>
     <div id="quake-map" class="map-container" role="img" aria-label="World map showing recent earthquake locations sized and colored by magnitude"></div>
     <div class="map-legend" id="map-legend"></div>
+    <p class="map-hint">Hover or tap a circle for details. Bigger, redder circles mean stronger earthquakes. Use the map's + / &minus; buttons to zoom.</p>
+  </section>
+
+  <section id="nearby" class="panel container">
+    <div class="panel-header">
+      <h2>Earthquakes near me</h2>
+      <span class="panel-sub">Find recent quakes close to where you are</span>
+    </div>
+    <div class="nearby-controls">
+      <button type="button" class="primary-button" id="nearby-locate">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+        Use my location
+      </button>
+      <label class="inline-field">
+        <span>Within</span>
+        <select id="nearby-radius" aria-label="Search radius">
+          <option value="100">100 km</option>
+          <option value="250">250 km</option>
+          <option value="500" selected>500 km</option>
+          <option value="1000">1,000 km</option>
+          <option value="2500">2,500 km</option>
+        </select>
+      </label>
+      <button type="button" class="text-button hidden" id="nearby-clear">Clear location</button>
+    </div>
+    <p class="nearby-status" id="nearby-status" aria-live="polite">Your location is used only in your browser to measure distances. It is never sent anywhere or saved.</p>
+    <ul class="nearby-list" id="nearby-results"></ul>
   </section>
 
   <section class="panel container charts-panel">
@@ -104,6 +161,25 @@
     </div>
   </section>
 
+  <section id="history" class="panel container">
+    <div class="panel-header">
+      <h2>Long-range history</h2>
+      <span class="panel-sub">Daily earthquake count and strongest quake, from <a href="data/history.csv">data/history.csv</a></span>
+    </div>
+    <div class="history-toolbar">
+      <div class="segmented" role="group" aria-label="History range">
+        <button type="button" data-history-range="30" aria-pressed="false">30 days</button>
+        <button type="button" data-history-range="90" aria-pressed="true">90 days</button>
+        <button type="button" data-history-range="365" aria-pressed="false">1 year</button>
+        <button type="button" data-history-range="0" aria-pressed="false">All</button>
+      </div>
+      <div class="history-summary" id="history-summary" aria-live="polite"></div>
+    </div>
+    <div class="history-chart-wrap">
+      <canvas id="history-chart" role="img" aria-label="Bar chart of earthquakes per day with a line for the strongest magnitude each day"></canvas>
+    </div>
+  </section>
+
   <section id="countries" class="panel container">
     <div class="panel-header">
       <h2>Where it's shaking</h2>
@@ -113,13 +189,13 @@
     <p class="country-foot">Select a row to filter the significant-earthquakes table below. Countries are read from USGS place names, so offshore and open-ocean events are grouped by nearest named region.</p>
   </section>
 
-  <section class="panel container">
+  <section id="quakes" class="panel container">
     <div class="panel-header">
       <h2>Significant earthquakes</h2>
       <span class="panel-sub">Magnitude 4.5 and above, past 30 days</span>
     </div>
     <div class="table-controls">
-      <input type="search" id="quake-search" placeholder="Search by location…" aria-label="Search earthquakes by location" />
+      <input type="search" id="quake-search" placeholder="Search by location…  (press / to focus)" aria-label="Search earthquakes by location" />
       <select id="country-filter" aria-label="Filter by country or region">
         <option value="">All countries &amp; regions</option>
       </select>
@@ -130,20 +206,27 @@
         <option value="7">M7.0 and above</option>
       </select>
     </div>
+    <div class="table-actions">
+      <span class="table-summary" id="table-summary" aria-live="polite"></span>
+      <button type="button" class="text-button" id="clear-filters" disabled>Clear filters</button>
+      <button type="button" class="text-button" id="copy-link" title="Copy a link to this filtered view">Copy link</button>
+      <button type="button" class="text-button" id="download-csv" title="Download the rows shown as a CSV file">Download CSV</button>
+    </div>
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th scope="col">Mag</th>
-            <th scope="col">Location</th>
-            <th scope="col">Depth</th>
-            <th scope="col">Time</th>
-            <th scope="col"><span class="visually-hidden">Details</span></th>
+            <th scope="col" data-sort="mag" aria-sort="none"><button type="button" class="sort-button">Mag <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="place" aria-sort="none"><button type="button" class="sort-button">Location <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="depth" aria-sort="none"><button type="button" class="sort-button">Depth <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="time" aria-sort="descending"><button type="button" class="sort-button">Time <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col"><span class="visually-hidden">Map and details</span></th>
           </tr>
         </thead>
         <tbody id="quake-table-body"></tbody>
       </table>
     </div>
+    <button type="button" class="text-button show-more hidden" id="show-more"></button>
   </section>
 
   <section id="alerts" class="panel container">
@@ -151,7 +234,46 @@
       <h2>Active severe weather alerts</h2>
       <span class="panel-sub">United States, via the National Weather Service</span>
     </div>
+    <div class="alerts-controls hidden" id="alerts-controls">
+      <div class="severity-summary" id="alerts-severity" role="group" aria-label="Filter by severity"></div>
+      <input type="search" id="alerts-search" placeholder="Search by state, county or alert type…" aria-label="Search weather alerts" />
+    </div>
     <div id="alerts-container"></div>
+  </section>
+
+  <section id="guide" class="panel container">
+    <div class="panel-header">
+      <h2>Reading the numbers</h2>
+      <span class="panel-sub">A quick guide to magnitude, depth and the tsunami flag</span>
+    </div>
+    <div class="guide-grid">
+      <div>
+        <h3>What magnitude means</h3>
+        <p class="guide-intro">Magnitude measures the energy released. Each whole step is about <strong>32&times; more energy</strong>, so an M6 releases roughly a thousand times the energy of an M4.</p>
+        <ul class="guide-bands">
+          <li><span class="mag-badge" style="background:#7dd5a8;color:#12161d">&lt;3</span><span>Usually not felt. Thousands happen every day.</span></li>
+          <li><span class="mag-badge" style="background:#c9d571;color:#12161d">3&ndash;4</span><span>Often felt nearby, like a passing truck. Rarely causes damage.</span></li>
+          <li><span class="mag-badge" style="background:#e8c468;color:#12161d">4&ndash;5</span><span>Felt widely. Rattles windows, shifts objects, minor damage possible.</span></li>
+          <li><span class="mag-badge" style="background:#e3914f;color:#12161d">5&ndash;6</span><span>Can damage poorly built structures close to the epicentre.</span></li>
+          <li><span class="mag-badge" style="background:#d2603f;color:#12161d">6&ndash;7</span><span>Strong. Can cause serious damage across populated areas.</span></li>
+          <li><span class="mag-badge" style="background:#b33a3a;color:#ffffff">7+</span><span>Major. Can cause widespread, heavy damage and tsunamis.</span></li>
+        </ul>
+      </div>
+      <div class="guide-notes">
+        <div>
+          <h3>Why depth matters</h3>
+          <p>Shallow quakes (under about 70&nbsp;km) usually shake the surface much harder than deep ones of the same magnitude. A deep M6 at 500&nbsp;km may barely be felt, while a shallow M6 can be destructive.</p>
+        </div>
+        <div>
+          <h3>The tsunami flag &#127754;</h3>
+          <p>USGS sets this flag for large quakes in oceanic regions. It does <strong>not</strong> mean a tsunami is happening. Official warnings come from <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a> and your national agency.</p>
+        </div>
+        <div>
+          <h3>Magnitudes can change</h3>
+          <p>Early estimates are often revised in the first hours as more stations report. Open the USGS event page for the latest figures and &ldquo;Did You Feel It?&rdquo; reports.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="safety" class="panel container">
@@ -218,6 +340,10 @@
   </section>
 
 </main>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <footer class="site-footer">
   <div class="container">

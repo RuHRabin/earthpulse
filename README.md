@@ -16,13 +16,18 @@
 
 ## What you get
 
-- **World map** of the last 24 hours of earthquakes, sized and coloured by magnitude
+- **World map** of the last 24 hours of earthquakes, sized and coloured by magnitude, with a minimum-magnitude filter, hover tooltips and plain-language popups ("what would this feel like?")
+- **Earthquakes near me**: one click finds recent quakes within a radius you choose and draws them on the map. Your location is used only in your browser and is never sent or stored
 - **Summary stats**: quake count, strongest quake, average magnitude, active US weather alerts
 - **Charts**: magnitude distribution and a 7-day trend
+- **Long-range history chart** built from `data/history.csv` (30 days / 90 days / 1 year / all)
 - **Where it's shaking**: the most active countries and regions over 7 days; click a row to filter the table
 - **Light and dark themes**: follows your OS, with a toggle in the header
-- **Searchable table** of significant quakes (M4.5+ over 30 days), filterable by magnitude and country/region
-- **US severe-weather alerts** from the National Weather Service, grouped by type
+- **Searchable table** of significant quakes (M4.5+ over 30 days): filter by magnitude and country/region, sort any column, jump to a quake on the map, download the rows as CSV, or copy a link to the filtered view (filters live in the URL)
+- **US severe-weather alerts** from the National Weather Service: filter by severity, search by state/county/alert type, and see when each alert expires
+- **"Reading the numbers" guide** explaining magnitude, depth and the tsunami flag in plain language
+- **Helpful status messages**: a warning if the data has gone stale, a retry button if loading fails, and auto-refresh when you return to the tab
+- **Keyboard shortcut**: press <kbd>/</kbd> to jump to the earthquake search
 - **A history file** (`data/history.csv`) that grows every day, so you own the data
 - **Earthquake safety guidance**
 
@@ -60,7 +65,7 @@ NWS alerts API ────────┘      (GitHub Actions, every 15 min)  
                           served by GitHub Pages
 ```
 
-Map tiles come from [OpenFreeMap](https://openfreemap.org/). The JavaScript is split into small modules (`map.js`, `charts.js`, `table.js`, `alerts.js`, `stats.js`, `countries.js`, `theme.js`) so each part can be understood on its own.
+Map tiles come from [OpenFreeMap](https://openfreemap.org/). The JavaScript is split into small modules (`map.js`, `charts.js`, `table.js`, `alerts.js`, `stats.js`, `countries.js`, `nearby.js`, `theme.js`) so each part can be understood on its own.
 
 ## Data sources
 
@@ -83,7 +88,8 @@ Pick anything below. Items marked 🟢 are small and beginner-friendly, and each
 - [ ] 🌐 **Translations** (many high-risk regions are not English-first). Start with the i18n groundwork, then add your language
 - [x] Per-country / per-region breakdown view (parsed from USGS place names; a reverse-geocoded version would be more precise)
 - [ ] More hazard types: wildfires, volcanic activity, tsunami warnings (each needs a free, key-less data source)
-- [ ] Long-range historical chart once `data/history.csv` has enough rows
+- [x] Long-range historical chart from `data/history.csv`
+- [x] "Earthquakes near me" (browser geolocation, computed on-device)
 - [ ] Push notifications via a service worker for M6+ events
 - [ ] React / Next.js rewrite *(only if it keeps the zero-cost, zero-server property)*
 
