@@ -6,13 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://ruhrabin.github.io/earthpulse/"><b>Live demo</b></a> ·
+  <a href="https://ruhrbin.site/earthpulse/"><b>Live demo</b></a> ·
+  <a href="https://ruhrbin.site/projects/earthpulse">Case study</a> ·
   <a href="#deploy-your-own-copy">Deploy your own</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="#roadmap--help-wanted">Roadmap</a>
 </p>
 
-<p align="center"><img src="docs/screenshot.png" alt="EarthPulse dashboard showing a world map of earthquakes from the last 24 hours" width="900"></p>
+<p align="center"><img src="docs/screenshot.webp" alt="EarthPulse dashboard showing a world map of earthquakes from the last 24 hours" width="900"></p>
 
 ## What you get
 
@@ -100,6 +101,10 @@ New ideas are welcome. Open an issue or start a discussion.
 Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: fork, make a small change, open a pull request. You do not need to be an expert. Translations, documentation fixes and bug reports are all real contributions.
 
 [Questions or ideas? Join the Discussions tab.](https://github.com/RuHRabin/earthpulse/discussions)
+
+## Author
+
+EarthPulse was started by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)) and is open to contributors. Need a live-data dashboard like this? See the [services](https://ruhrbin.site/#services).
 
 ## License
 
