@@ -12,7 +12,17 @@
 // changes too, swap the `style:` URL below (or the whole layer) for
 // whatever's current -- everything else in this file (markers, popups,
 // legend) is independent of the basemap and doesn't need to change.
-import { escapeHtml, formatDateTime, magnitudeColor, magnitudeLegend, magnitudeRadius } from "./utils.js";
+import {
+  escapeHtml,
+  formatDateTime,
+  getUrlParam,
+  magnitudeColor,
+  magnitudeDescription,
+  magnitudeLegend,
+  magnitudeRadius,
+  setUrlParams,
+  timeAgo,
+} from "./utils.js";
 import { getTheme } from "./theme.js";
 
 // One OpenFreeMap style per theme, so the basemap matches the page.
@@ -26,6 +36,9 @@ const BASEMAP_ATTRIBUTION =
 let map = null;
 let markerLayer = null;
 let basemapLayer = null;
+let userLayer = null;
+let lastQuakes = [];
+let minMagnitude = parseFloat(getUrlParam("mapmag") || "0") || 0;
 
 // Called by app.js when the visitor flips the theme.
 export function setMapTheme(theme) {
@@ -57,14 +70,23 @@ export function renderMap(data) {
     }).addTo(map);
 
     markerLayer = L.layerGroup().addTo(map);
+    userLayer = L.layerGroup().addTo(map);
     renderLegend();
+    attachMapControls();
   }
 
-  markerLayer.clearLayers();
+  lastQuakes = data.today_quakes || [];
+  drawMarkers();
+}
 
-  const quakes = data.today_quakes || [];
-  quakes.forEach((quake) => {
-    if (quake.lat == null || quake.lon == null) return;
+function drawMarkers() {
+  markerLayer.clearLayers();
+  // Draw small quakes first so the big ones sit on top and stay clickable.
+  const visible = lastQuakes
+    .filter((q) => q.lat != null && q.lon != null && (q.mag ?? 0) >= minMagnitude)
+    .sort((a, b) => (a.mag ?? 0) - (b.mag ?? 0));
+
+  visible.forEach((quake) => {
     const color = magnitudeColor(quake.mag);
     const marker = L.circleMarker([quake.lat, quake.lon], {
       radius: magnitudeRadius(quake.mag),
@@ -74,8 +96,76 @@ export function renderMap(data) {
       weight: 1,
     });
     marker.bindPopup(buildPopup(quake));
+    marker.bindTooltip(`M${quake.mag != null ? quake.mag.toFixed(1) : "?"} \u2014 ${escapeHtml(quake.place || "Unknown")}`, {
+      direction: "top",
+      offset: [0, -4],
+    });
     markerLayer.addLayer(marker);
   });
+
+  const count = document.getElementById("map-count");
+  if (count) {
+    const total = lastQuakes.length;
+    count.textContent =
+      minMagnitude > 0
+        ? `Showing ${visible.length.toLocaleString()} of ${total.toLocaleString()} earthquakes (M${minMagnitude}+)`
+        : `Showing all ${total.toLocaleString()} earthquakes`;
+  }
+}
+
+function attachMapControls() {
+  const filter = document.getElementById("map-mag-filter");
+  if (filter) {
+    filter.value = String(minMagnitude);
+    if (filter.value !== String(minMagnitude)) {
+      minMagnitude = 0;
+      filter.value = "0";
+    }
+    filter.addEventListener("change", () => {
+      minMagnitude = parseFloat(filter.value) || 0;
+      setUrlParams({ mapmag: filter.value });
+      drawMarkers();
+    });
+  }
+  const reset = document.getElementById("map-reset-view");
+  if (reset) reset.addEventListener("click", () => map.setView([15, 10], 2));
+}
+
+// Zoom to any quake (including 30-day ones not drawn on the 24h map) and open
+// its popup. Used by the table's "show on map" buttons and the Near-me list.
+export function focusQuake(quake) {
+  if (!map || quake.lat == null || quake.lon == null) return;
+  document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "start" });
+  map.flyTo([quake.lat, quake.lon], Math.max(map.getZoom(), 5), { duration: 0.8 });
+  L.popup().setLatLng([quake.lat, quake.lon]).setContent(buildPopup(quake)).openOn(map);
+}
+
+// Show the visitor's location and the search radius used by the Near-me finder.
+export function showUserLocation(lat, lon, radiusKm) {
+  if (!map) return;
+  userLayer.clearLayers();
+  L.circle([lat, lon], {
+    radius: radiusKm * 1000,
+    color: "#4fd8c4",
+    weight: 1,
+    fillOpacity: 0.05,
+    dashArray: "4 4",
+    interactive: false,
+  }).addTo(userLayer);
+  L.circleMarker([lat, lon], {
+    radius: 7,
+    color: "#ffffff",
+    weight: 2,
+    fillColor: "#3b82f6",
+    fillOpacity: 1,
+  })
+    .bindTooltip("You are here (approximate)")
+    .addTo(userLayer);
+  map.fitBounds(L.latLng(lat, lon).toBounds(radiusKm * 2000), { maxZoom: 7 });
+}
+
+export function clearUserLocation() {
+  if (userLayer) userLayer.clearLayers();
 }
 
 function buildPopup(quake) {
@@ -87,8 +177,9 @@ function buildPopup(quake) {
   return `
     <div class="map-popup">
       <strong>M${magText}</strong> \u2014 ${escapeHtml(quake.place || "Unknown location")}
-      <div>Depth: ${depthText}</div>
-      <div>${formatDateTime(quake.time)}</div>
+      <div class="popup-desc">${magnitudeDescription(quake.mag)}</div>
+      <div>Depth: ${depthText}${quake.depth_km >= 300 ? " (deep \u2014 usually much less shaking at the surface)" : ""}</div>
+      <div>${formatDateTime(quake.time)} (${timeAgo(quake.time)})</div>
       ${quake.tsunami ? '<div class="popup-tsunami">Tsunami flag set</div>' : ""}
       ${detailLink}
     </div>`;

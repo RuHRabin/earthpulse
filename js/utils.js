@@ -71,3 +71,82 @@ export async function fetchJSON(path) {
   if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
   return res.json();
 }
+
+// Great-circle distance in km between two lat/lon points (haversine).
+// Used by the "Near me" finder -- runs entirely in the browser, so the
+// visitor's location never leaves their device.
+export function distanceKm(lat1, lon1, lat2, lon2) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+export function formatDistance(km) {
+  if (km == null) return "—";
+  return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km).toLocaleString()} km`;
+}
+
+// Hours since an ISO timestamp (or Infinity if missing/invalid).
+export function hoursSince(isoString) {
+  const t = new Date(isoString).getTime();
+  return Number.isFinite(t) ? (Date.now() - t) / 3600000 : Infinity;
+}
+
+// Turn an array of flat objects into a CSV file and trigger a download.
+export function downloadCSV(filename, columns, rows) {
+  const quote = (v) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [columns.map((c) => quote(c.label)).join(",")];
+  rows.forEach((row) => lines.push(columns.map((c) => quote(c.value(row))).join(",")));
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Shareable view state lives in the URL query string (e.g. ?minmag=5&country=Japan),
+// so a filtered table can be bookmarked or sent to someone.
+export function getUrlParam(name) {
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+export function setUrlParams(params) {
+  const search = new URLSearchParams(window.location.search);
+  Object.entries(params).forEach(([key, value]) => {
+    if (value == null || value === "" || value === "0") search.delete(key);
+    else search.set(key, value);
+  });
+  const qs = search.toString();
+  const url = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+  window.history.replaceState(null, "", url);
+}
+
+// Plain-language description of what a quake of a given magnitude usually
+// feels like near the epicentre. Shared by the map popups and the magnitude guide.
+export function magnitudeDescription(mag) {
+  if (mag == null) return "Magnitude not yet determined.";
+  if (mag < 3) return "Usually not felt; recorded by instruments.";
+  if (mag < 4) return "Often felt nearby; rarely causes damage.";
+  if (mag < 5) return "Felt widely; may rattle windows and shift objects.";
+  if (mag < 6) return "Can damage weak buildings close to the epicentre.";
+  if (mag < 7) return "Strong: can cause serious damage in populated areas.";
+  return "Major: can cause widespread, heavy damage.";
+}
+
+export function fetchText(path) {
+  return fetch(`${path}?t=${Date.now()}`, { cache: "no-store" }).then((res) => {
+    if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
+    return res.text();
+  });
+}
