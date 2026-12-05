@@ -50,6 +50,8 @@ export function setMapTheme(theme) {
 export function renderMap(data) {
   if (!map) {
     map = L.map("quake-map", {
+      // draw the quake circles on a <canvas> instead of SVG (also faster with many markers)
+      preferCanvas: true,
       worldCopyJump: true,
       scrollWheelZoom: false,
       minZoom: 2,
@@ -63,6 +65,8 @@ export function renderMap(data) {
         [85, Infinity],
       ],
     }).setView([15, 10], 2);
+    // Leaflet's default attribution prefix includes an inline SVG flag; keep the credit as plain text
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 
     basemapLayer = L.maplibreGL({
       style: BASEMAP_STYLES[getTheme()],

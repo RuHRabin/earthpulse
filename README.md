@@ -104,7 +104,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: fork, make a small change, op
 
 ## Author
 
-EarthPulse was started by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [@RuHRabin](https://x.com/RuHRabin)) and is open to contributors. Need a live-data dashboard like this? See the [services](https://ruhrbin.site/#services).
+EarthPulse was started by **Rakib Ul Hasan Rabin** ([ruhrbin.site](https://ruhrbin.site), [GitHub](https://github.com/RuHRabin), [X](https://x.com/RuHRabin)) and is open to contributors.
 
 ## License
 
