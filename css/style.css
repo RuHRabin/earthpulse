@@ -133,9 +133,27 @@ a:hover {
 }
 
 img,
-svg {
+/* icons: WebP alpha masks filled with the text colour, so they follow `color` like inline icons would */
+.ic {
   display: block;
+  flex: none;
+  width: var(--s, 16px);
+  height: var(--s, 16px);
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
+.ic-github { -webkit-mask-image: url("../assets/icons/github.webp"); mask-image: url("../assets/icons/github.webp"); }
+.ic-moon { -webkit-mask-image: url("../assets/icons/moon.webp"); mask-image: url("../assets/icons/moon.webp"); }
+.ic-sun { -webkit-mask-image: url("../assets/icons/sun.webp"); mask-image: url("../assets/icons/sun.webp"); }
+.ic-locate { -webkit-mask-image: url("../assets/icons/locate.webp"); mask-image: url("../assets/icons/locate.webp"); }
+.ic-top { -webkit-mask-image: url("../assets/icons/top.webp"); mask-image: url("../assets/icons/top.webp"); }
+.ic-external { -webkit-mask-image: url("../assets/icons/external.webp"); mask-image: url("../assets/icons/external.webp"); }
+.ic-pin { -webkit-mask-image: url("../assets/icons/pin.webp"); mask-image: url("../assets/icons/pin.webp"); }
 
 .container {
   max-width: var(--container);
