@@ -1309,7 +1309,7 @@ button.severity-pill[aria-pressed="true"] {
   .site-nav {
     gap: 1rem;
   }
-  .site-nav a:not(.github-link) {
+  .site-nav a:not(.github-link):not(.bd-link) {
     display: none;
   }
   .charts-panel {

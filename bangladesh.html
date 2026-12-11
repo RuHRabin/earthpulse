@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem("earthpulse-theme"); } catch (e) {}
+    if (theme !== "light" && theme !== "dark") {
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EarthPulse বাংলাদেশ — দুর্যোগ পর্যবেক্ষণ</title>
+<meta name="description" content="বাংলাদেশের ঘূর্ণিঝড়, বন্যা, বজ্রসহ ঝড়, তাপপ্রবাহ ও ভূমিকম্পের উন্মুক্ত তথ্য। Open, ad-free hazard watch for Bangladesh." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="canonical" href="https://ruhrbin.site/earthpulse/bangladesh.html" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Bengali:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/bd.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="bangladesh.html" class="brand">
+      <span class="brand-icon" aria-hidden="true">🌍</span>
+      <span>EarthPulse <span class="brand-region" data-i18n="brand_region">বাংলাদেশ</span></span>
+    </a>
+    <div class="live-indicator">
+      <span class="pulse-dot" id="live-dot" aria-hidden="true"></span>
+      <span id="last-updated-text" data-i18n="loading">লোড হচ্ছে…</span>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#outlook" data-i18n="nav_outlook">ঝুঁকি</a>
+      <a href="#map" data-i18n="nav_map">মানচিত্র</a>
+      <a href="#forecast" data-i18n="nav_forecast">পূর্বাভাস</a>
+      <a href="#rivers" data-i18n="nav_rivers">নদী</a>
+      <a href="#quakes" data-i18n="nav_quakes">ভূমিকম্প</a>
+      <a href="#prepare" data-i18n="nav_prepare">প্রস্তুতি</a>
+      <a class="world-link" href="./" data-i18n="nav_world">বিশ্ব ড্যাশবোর্ড</a>
+      <button type="button" class="lang-toggle" id="lang-toggle" data-i18n="lang_toggle" data-i18n-attr="aria-label:lang_toggle_label">English</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark theme">
+        <i class="ic ic-moon icon-moon" style="--s:16px" aria-hidden="true"></i>
+        <i class="ic ic-sun icon-sun" style="--s:16px" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="notice-bar hidden" id="data-notice" role="status"><div class="container" id="data-notice-text"></div></div>
+
+<main>
+  <section class="bd-hero container">
+    <h1 data-i18n="hero_title">বাংলাদেশের দুর্যোগ পর্যবেক্ষণ</h1>
+    <p data-i18n="hero_sub">ঘূর্ণিঝড়, বন্যা, বজ্রসহ ঝড়, তাপপ্রবাহ ও ভূমিকম্পের উন্মুক্ত তথ্য এক জায়গায়।</p>
+    <div class="bd-disclaimer" role="note">
+      <strong data-i18n="disclaimer_title">এটি সরকারি সতর্কবার্তা নয়</strong>
+      <span data-i18n="disclaimer_body"></span>
+    </div>
+  </section>
+
+  <section id="outlook" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="outlook_title">আগামী ৩ দিনের ঝুঁকি</h2>
+      <span class="panel-sub" data-i18n="outlook_sub"></span>
+    </div>
+    <div id="outlook-list" class="outlook-list" aria-live="polite"></div>
+    <p class="note" data-i18n="threshold_note"></p>
+
+    <div class="panel-header sub-head">
+      <h3 data-i18n="events_title">বঙ্গোপসাগর ও আশপাশের ঘটনা</h3>
+      <span class="panel-sub" data-i18n="events_sub"></span>
+    </div>
+    <div id="events-list" class="events-list" aria-live="polite"></div>
+    <p class="note" data-i18n="events_note"></p>
+  </section>
+
+  <section id="map" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="map_title">মানচিত্র</h2>
+      <span class="panel-sub" data-i18n="map_sub"></span>
+      <div class="focus-toggle" role="group" aria-label="Map extent">
+        <button type="button" id="focus-bd" class="chip active" data-i18n="map_focus_bd" aria-pressed="true">বাংলাদেশ</button>
+        <button type="button" id="focus-all" class="chip" data-i18n="map_focus_all" aria-pressed="false">বঙ্গোপসাগরসহ</button>
+      </div>
+    </div>
+    <div id="bd-map" class="map-container" role="img" data-i18n-attr="aria-label:map_aria"></div>
+    <div class="map-legend" id="bd-legend"></div>
+  </section>
+
+  <section id="forecast" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="forecast_title">বিভাগভিত্তিক ৭ দিনের পূর্বাভাস</h2>
+      <span class="panel-sub" data-i18n="forecast_sub"></span>
+    </div>
+    <div class="table-scroll"><table class="fc-table" id="forecast-table"></table></div>
+    <div class="fc-legend" id="forecast-legend"></div>
+    <p class="note" data-i18n="forecast_note"></p>
+  </section>
+
+  <section id="rivers" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="rivers_title">নদীর প্রবাহের পূর্বাভাস</h2>
+      <span class="panel-sub" data-i18n="rivers_sub"></span>
+    </div>
+    <div id="rivers-list" class="rivers-grid"></div>
+    <p class="note" data-i18n="rivers_note"></p>
+  </section>
+
+  <section id="quakes" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="quakes_title">বাংলাদেশ অঞ্চলের ভূমিকম্প</h2>
+      <span class="panel-sub" id="quakes-sub"></span>
+    </div>
+    <div class="quake-stats" id="quake-stats"></div>
+    <div class="table-scroll"><table id="bd-quake-table"></table></div>
+    <button type="button" class="chip more-btn hidden" id="quakes-more"></button>
+    <p class="note" data-i18n="quakes_note"></p>
+  </section>
+
+  <section id="prepare" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="prep_title">প্রস্তুতি ও করণীয়</h2>
+      <span class="panel-sub" data-i18n="prep_sub"></span>
+    </div>
+    <div class="tabs" role="tablist" id="prep-tabs"></div>
+    <div id="prep-body" class="tab-body" role="tabpanel" tabindex="0"></div>
+
+    <div class="help-grid">
+      <div>
+        <h3 data-i18n="contacts_title">জরুরি যোগাযোগ</h3>
+        <ul class="contacts">
+          <li><a class="tel" href="tel:999">999</a><span data-i18n="contact_999"></span></li>
+          <li><a class="tel" href="tel:16163">16163</a><span data-i18n="contact_16163"></span></li>
+          <li><a class="tel" href="tel:10941">10941</a><span data-i18n="contact_10941"></span></li>
+        </ul>
+        <p class="note" data-i18n="contacts_note"></p>
+      </div>
+      <div>
+        <h3 data-i18n="sources_title">সরকারি তথ্যসূত্র</h3>
+        <ul class="sources">
+          <li><a href="https://www.bmd.gov.bd" target="_blank" rel="noopener" data-i18n="src_bmd"></a></li>
+          <li><a href="https://www.ffwc.gov.bd" target="_blank" rel="noopener" data-i18n="src_ffwc"></a></li>
+          <li><a href="https://ddm.gov.bd" target="_blank" rel="noopener" data-i18n="src_ddm"></a></li>
+          <li><a href="https://www.cpp.gov.bd" target="_blank" rel="noopener" data-i18n="src_cpp"></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footer_open"></p>
+    <p><a href="https://github.com/RuHRabin/earthpulse" target="_blank" rel="noopener" data-i18n="footer_code"></a></p>
+    <p data-i18n="footer_data"></p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0/leaflet-maplibre-gl.js"></script>
+<script type="module" src="js/bd-app.js"></script>
+</body>
+</html>

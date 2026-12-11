@@ -23,6 +23,12 @@ jobs:
       - name: Validate data/latest.json is well-formed
         run: python -c "import json; json.load(open('data/latest.json'))"
 
+      - name: Validate data/bangladesh.json is well-formed
+        run: python -c "import json; json.load(open('data/bangladesh.json'))"
+
+      - name: Test the Bangladesh pipeline
+        run: python scripts/test_bangladesh_data.py
+
       - name: Dry-run the pipeline's pure logic against sample data
         run: |
           python - << 'PY'

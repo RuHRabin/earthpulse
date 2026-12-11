@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_earthquake_data.py"
+      - "scripts/fetch_bangladesh_data.py"
 
 permissions:
   contents: write
@@ -36,6 +37,10 @@ jobs:
 
       - name: Fetch latest earthquake & alert data
         run: python scripts/fetch_earthquake_data.py
+
+      - name: Fetch Bangladesh hazard data
+        run: python scripts/fetch_bangladesh_data.py
+        continue-on-error: true
 
       - name: Commit updated data (if anything changed)
         uses: stefanzweifel/git-auto-commit-action@v5
