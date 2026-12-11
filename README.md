@@ -24,6 +24,7 @@
 - **Long-range history chart** built from `data/history.csv` (30 days / 90 days / 1 year / all)
 - **Where it's shaking**: the most active countries and regions over 7 days; click a row to filter the table
 - **Light and dark themes**: follows your OS, with a toggle in the header
+- **Bangladesh hazard watch** (`bangladesh.html`, in Bangla and English): a 3-day risk outlook for heavy rain, heat, strong wind and thunderstorms, raised only when at least 2 of 3 weather models (ECMWF, NOAA GFS, DWD ICON) agree; a 7-day forecast for the 8 divisions and Cox's Bazar; a Copernicus GloFAS river-flow outlook with its uncertainty band; earthquakes near Bangladesh; Bay of Bengal cyclones and floods from GDACS; preparedness tips and emergency numbers. These are indicative model outputs, **not official warnings**: the page points people to BMD and FFWC
 - **Searchable table** of significant quakes (M4.5+ over 30 days): filter by magnitude and country/region, sort any column, jump to a quake on the map, download the rows as CSV, or copy a link to the filtered view (filters live in the URL)
 - **US severe-weather alerts** from the National Weather Service: filter by severity, search by state/county/alert type, and see when each alert expires
 - **"Reading the numbers" guide** explaining magnitude, depth and the tsunami flag in plain language
@@ -86,6 +87,8 @@ Pick anything below. Items marked 🟢 are small and beginner-friendly, and each
 
 - [x] 🟢 Light / dark theme toggle (follows the OS setting, with a header toggle)
 - [ ] 🟢 SRI hashes on the CDN `<script>` tags (supply-chain hardening)
+- [x] 🇧🇩 **Bangladesh page in Bangla**, which can serve as a template for other regions
+- [ ] Official FFWC river water levels against danger levels on the Bangladesh page (the FFWC API needs registration with BWDB, so it would need a repository secret)
 - [ ] 🌐 **Translations** (many high-risk regions are not English-first). Start with the i18n groundwork, then add your language
 - [x] Per-country / per-region breakdown view (parsed from USGS place names; a reverse-geocoded version would be more precise)
 - [ ] More hazard types: wildfires, volcanic activity, tsunami warnings (each needs a free, key-less data source)
