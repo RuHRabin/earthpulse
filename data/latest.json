@@ -1,7 +1,7 @@
 {
   "counts": {
-    "today": 264,
-    "week": 460
+    "today": 252,
+    "week": 456
   },
   "strongest_today": {
     "id": "aka2026yltogv",
@@ -29,19 +29,19 @@
     "alert": "green",
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufsm"
   },
-  "avg_magnitude_today": 1.71,
+  "avg_magnitude_today": 1.73,
   "magnitude_distribution_week": {
     "<3": 154,
-    "3-4": 152,
-    "4-5": 128,
-    "5-6": 24,
+    "3-4": 151,
+    "4-5": 126,
+    "5-6": 23,
     "6-7": 2,
     "7+": 0
   },
   "daily_trend_7d": [
     {
       "date": "2026-12-04",
-      "count": 60,
+      "count": 56,
       "max_magnitude": 6.4
     },
     {
@@ -83,7 +83,7 @@
   "by_country_week": [
     {
       "country": "United States",
-      "count": 303,
+      "count": 300,
       "max_magnitude": 5.2,
       "strongest_place": "8 km NNW of Minto, Alaska",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yltogv"
@@ -187,7 +187,7 @@
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugxw"
     }
   ],
-  "countries_week_total": 46,
+  "countries_week_total": 45,
   "significant_recent": [
     {
       "id": "us7000u5k4",
@@ -842,6 +842,45 @@
   ],
   "today_quakes": [
     {
+      "id": "aka2026ymgoum",
+      "mag": 1.6,
+      "place": "11 km NNW of Meadow Lakes, Alaska",
+      "country": "United States",
+      "time": "2026-12-11T11:31:10.500000+00:00",
+      "lat": 61.722,
+      "lon": -149.664,
+      "depth_km": 56.8,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymgoum"
+    },
+    {
+      "id": "aka2026ymgibj",
+      "mag": 2,
+      "place": "35 km WSW of Tyonek, Alaska",
+      "country": "United States",
+      "time": "2026-12-11T11:23:24.080000+00:00",
+      "lat": 60.936,
+      "lon": -151.743,
+      "depth_km": 84.8,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymgibj"
+    },
+    {
+      "id": "nc75476841",
+      "mag": 0.73,
+      "place": "3 km NW of The Geysers, CA",
+      "country": "United States",
+      "time": "2026-12-11T11:04:48.690000+00:00",
+      "lat": 38.803165435791,
+      "lon": -122.779335021973,
+      "depth_km": 3.52999997138977,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75476841"
+    },
+    {
       "id": "nc75476836",
       "mag": 0.96,
       "place": "5 km W of Cobb, CA",
@@ -1061,6 +1100,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ymcczj"
+    },
+    {
+      "id": "us7000u5kp",
+      "mag": 2.3,
+      "place": "33 km NNE of Ute Park, New Mexico",
+      "country": "United States",
+      "time": "2026-12-11T09:17:14.878000+00:00",
+      "lat": 36.846,
+      "lon": -105.01,
+      "depth_km": 5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5kp"
     },
     {
       "id": "aka2026ymbooy",
@@ -4064,214 +4116,6 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yklefl"
-    },
-    {
-      "id": "aka2026ykkxos",
-      "mag": 1.7,
-      "place": "47 km NNW of Valdez, Alaska",
-      "country": "United States",
-      "time": "2026-12-10T11:41:57.936000+00:00",
-      "lat": 61.532,
-      "lon": -146.651,
-      "depth_km": 21.2,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykkxos"
-    },
-    {
-      "id": "aka2026ykkttc",
-      "mag": 0.9,
-      "place": "32 km N of Four Mile Road, Alaska",
-      "country": "United States",
-      "time": "2026-12-10T11:37:32.008000+00:00",
-      "lat": 64.89,
-      "lon": -149.033,
-      "depth_km": 19.9,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykkttc"
-    },
-    {
-      "id": "nc75476296",
-      "mag": 0.69,
-      "place": "7 km NW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:37:03.460000+00:00",
-      "lat": 38.8281669616699,
-      "lon": -122.81266784668,
-      "depth_km": 5.63000011444092,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75476296"
-    },
-    {
-      "id": "nc75476291",
-      "mag": 0.71,
-      "place": "7 km NW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:33:35.770000+00:00",
-      "lat": 38.826831817627,
-      "lon": -122.813163757324,
-      "depth_km": 0.970000028610229,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75476291"
-    },
-    {
-      "id": "nc75476286",
-      "mag": 0.82,
-      "place": "8 km NW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:33:28.070000+00:00",
-      "lat": 38.8278350830078,
-      "lon": -122.815170288086,
-      "depth_km": 1.23000001907349,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75476286"
-    },
-    {
-      "id": "pr71541248",
-      "mag": 2.66,
-      "place": "1 km WNW of Cabo Rojo, Puerto Rico",
-      "country": "Puerto Rico",
-      "time": "2026-12-10T11:29:18.810000+00:00",
-      "lat": 18.0896666666667,
-      "lon": -67.1613333333333,
-      "depth_km": 7.5,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541248"
-    },
-    {
-      "id": "ci41588224",
-      "mag": 1.17,
-      "place": "5 km ENE of Westmorland, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:26:07.530000+00:00",
-      "lat": 33.05933,
-      "lon": -115.57367,
-      "depth_km": 9.78,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41588224"
-    },
-    {
-      "id": "tx2026ygmsfr",
-      "mag": 1.1,
-      "place": "15 km NNE of Hermleigh, Texas",
-      "country": "United States",
-      "time": "2026-12-10T11:22:45.111000+00:00",
-      "lat": 32.753,
-      "lon": -100.679,
-      "depth_km": 7.4951,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026ygmsfr"
-    },
-    {
-      "id": "aka2026ykkche",
-      "mag": 1.4,
-      "place": "84 km NW of Karluk, Alaska",
-      "country": "United States",
-      "time": "2026-12-10T11:17:23.995000+00:00",
-      "lat": 58.185,
-      "lon": -155.281,
-      "depth_km": 5,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykkche"
-    },
-    {
-      "id": "ci41588216",
-      "mag": 1.17,
-      "place": "15 km E of Coso Junction, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:13:55.660000+00:00",
-      "lat": 36.0295,
-      "lon": -117.7775,
-      "depth_km": 1.8,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41588216"
-    },
-    {
-      "id": "aka2026ykjwxm",
-      "mag": 2,
-      "place": "106 km W of Tyonek, Alaska",
-      "country": "United States",
-      "time": "2026-12-10T11:11:12.201000+00:00",
-      "lat": 61.112,
-      "lon": -153.111,
-      "depth_km": 19.1,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ykjwxm"
-    },
-    {
-      "id": "ci41588208",
-      "mag": 0.29,
-      "place": "9 km SE of Winchester, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:11:08.390000+00:00",
-      "lat": 33.64833,
-      "lon": -117.01117,
-      "depth_km": 12.47,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41588208"
-    },
-    {
-      "id": "ci41588200",
-      "mag": 1.24,
-      "place": "15 km NE of Little Lake, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:10:46.750000+00:00",
-      "lat": 36.0195,
-      "lon": -117.771,
-      "depth_km": 2.04,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41588200"
-    },
-    {
-      "id": "ci41588192",
-      "mag": 1.4,
-      "place": "16 km E of Coso Junction, CA",
-      "country": "United States",
-      "time": "2026-12-10T11:06:43.860000+00:00",
-      "lat": 36.03583,
-      "lon": -117.76917,
-      "depth_km": 2.05,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41588192"
-    },
-    {
-      "id": "av94543203",
-      "mag": 0.95,
-      "place": "40 km W of Adak, Alaska",
-      "country": "United States",
-      "time": "2026-12-10T11:04:42.790000+00:00",
-      "lat": 51.9038333333333,
-      "lon": -177.223833333333,
-      "depth_km": 3.25,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94543203"
-    },
-    {
-      "id": "us6000uhgd",
-      "mag": 4.5,
-      "place": "289 km ESE of Levuka, Fiji",
-      "country": "Fiji",
-      "time": "2026-12-10T11:04:38.707000+00:00",
-      "lat": -18.8971,
-      "lon": -178.0828,
-      "depth_km": 504.956,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhgd"
     }
   ],
   "sources_ok": {
@@ -4280,10 +4124,10 @@
     "month": true
   },
   "us_weather_alerts": {
-    "active_count": 348,
+    "active_count": 349,
     "by_severity": {
-      "Moderate": 139,
-      "Minor": 174,
+      "Moderate": 141,
+      "Minor": 173,
       "Severe": 35
     },
     "top_alerts": [
@@ -4308,11 +4152,11 @@
         "expires": "2026-12-11T16:00:00-05:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.016.1",
+        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.007.1",
         "event": "Heavy Freezing Spray Warning",
         "severity": "Severe",
         "urgency": "Expected",
-        "area": "Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM",
+        "area": "Wales to Cape Espenberg out to 15 NM",
         "headline": "Heavy Freezing Spray Warning issued December 10 at 3:49PM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
         "sent": "2026-12-10T15:49:00-09:00",
         "expires": "2026-12-11T06:00:00-09:00"
@@ -4328,21 +4172,11 @@
         "expires": "2026-12-11T06:00:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.007.1",
+        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.016.1",
         "event": "Heavy Freezing Spray Warning",
         "severity": "Severe",
         "urgency": "Expected",
-        "area": "Wales to Cape Espenberg out to 15 NM",
-        "headline": "Heavy Freezing Spray Warning issued December 10 at 3:49PM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-10T15:49:00-09:00",
-        "expires": "2026-12-11T06:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.010.1",
-        "event": "Heavy Freezing Spray Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Cape Krusenstern to Cape Thompson out to 15 NM",
+        "area": "Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM",
         "headline": "Heavy Freezing Spray Warning issued December 10 at 3:49PM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
         "sent": "2026-12-10T15:49:00-09:00",
         "expires": "2026-12-11T06:00:00-09:00"
@@ -4353,6 +4187,16 @@
         "severity": "Severe",
         "urgency": "Expected",
         "area": "Sledge Island to Wales out to 15 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 10 at 3:49PM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-10T15:49:00-09:00",
+        "expires": "2026-12-11T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.703284417cd1c55c322cba6c30706dca6933fb41.010.1",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Cape Krusenstern to Cape Thompson out to 15 NM",
         "headline": "Heavy Freezing Spray Warning issued December 10 at 3:49PM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
         "sent": "2026-12-10T15:49:00-09:00",
         "expires": "2026-12-11T06:00:00-09:00"
@@ -4388,21 +4232,21 @@
         "expires": "2026-12-11T06:00:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.d8355b5ae03b89ec8a062d70fd5b181fcf489436.004.1",
-        "event": "Storm Warning",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "area": "Cape Suckling to Cape Cleare from 15 to 75 NM",
-        "headline": "Storm Warning issued December 10 at 2:13PM AKST until December 12 at 5:00AM AKST by NWS Anchorage AK",
-        "sent": "2026-12-10T14:13:00-09:00",
-        "expires": "2026-12-11T03:15:00-09:00"
-      },
-      {
         "id": "urn:oid:2.49.0.1.840.0.d8355b5ae03b89ec8a062d70fd5b181fcf489436.003.1",
         "event": "Storm Warning",
         "severity": "Severe",
         "urgency": "Immediate",
         "area": "Gravel Point to Cape Cleare out to 15 NM",
+        "headline": "Storm Warning issued December 10 at 2:13PM AKST until December 12 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-10T14:13:00-09:00",
+        "expires": "2026-12-11T03:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.d8355b5ae03b89ec8a062d70fd5b181fcf489436.004.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Cape Suckling to Cape Cleare from 15 to 75 NM",
         "headline": "Storm Warning issued December 10 at 2:13PM AKST until December 12 at 5:00AM AKST by NWS Anchorage AK",
         "sent": "2026-12-10T14:13:00-09:00",
         "expires": "2026-12-11T03:15:00-09:00"
@@ -4438,16 +4282,6 @@
         "expires": "2026-12-11T06:00:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.7e50e324c91e0c32eeca4d61b6589ffad0388ad3.001.2",
-        "event": "Winter Storm Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Yukon Delta Coast; Lower Yukon River",
-        "headline": "Winter Storm Warning issued December 10 at 12:33PM AKST until December 11 at 12:00PM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-10T12:33:00-09:00",
-        "expires": "2026-12-11T06:00:00-09:00"
-      },
-      {
         "id": "urn:oid:2.49.0.1.840.0.7e50e324c91e0c32eeca4d61b6589ffad0388ad3.004.1",
         "event": "Winter Storm Watch",
         "severity": "Severe",
@@ -4474,6 +4308,16 @@
         "urgency": "Future",
         "area": "Shishmaref; Bering Strait Coast",
         "headline": "Winter Storm Watch issued December 10 at 12:33PM AKST until December 14 at 3:00PM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-10T12:33:00-09:00",
+        "expires": "2026-12-11T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.7e50e324c91e0c32eeca4d61b6589ffad0388ad3.001.2",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Yukon Delta Coast; Lower Yukon River",
+        "headline": "Winter Storm Warning issued December 10 at 12:33PM AKST until December 11 at 12:00PM AKST by NWS Fairbanks AK",
         "sent": "2026-12-10T12:33:00-09:00",
         "expires": "2026-12-11T06:00:00-09:00"
       },
@@ -4518,6 +4362,16 @@
         "expires": "2026-12-10T18:00:00-09:00"
       },
       {
+        "id": "urn:oid:2.49.0.1.840.0.5541ac9feb536eaf549ad14bcf85cc49127d8b7e.007.1",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Wales to Cape Espenberg out to 15 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 10 at 3:46AM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-10T03:46:00-09:00",
+        "expires": "2026-12-10T18:00:00-09:00"
+      },
+      {
         "id": "urn:oid:2.49.0.1.840.0.5541ac9feb536eaf549ad14bcf85cc49127d8b7e.019.1",
         "event": "Heavy Freezing Spray Warning",
         "severity": "Severe",
@@ -4543,16 +4397,6 @@
         "severity": "Severe",
         "urgency": "Expected",
         "area": "North Side of Saint Lawrence Island out to 15 NM",
-        "headline": "Heavy Freezing Spray Warning issued December 10 at 3:46AM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-10T03:46:00-09:00",
-        "expires": "2026-12-10T18:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.5541ac9feb536eaf549ad14bcf85cc49127d8b7e.007.1",
-        "event": "Heavy Freezing Spray Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Wales to Cape Espenberg out to 15 NM",
         "headline": "Heavy Freezing Spray Warning issued December 10 at 3:46AM AKST until December 11 at 5:00AM AKST by NWS Fairbanks AK",
         "sent": "2026-12-10T03:46:00-09:00",
         "expires": "2026-12-10T18:00:00-09:00"
@@ -4590,5 +4434,5 @@
     ],
     "unavailable": false
   },
-  "generated_at": "2026-12-11T11:04:48.565158+00:00"
+  "generated_at": "2026-12-11T11:44:40.456591+00:00"
 }
