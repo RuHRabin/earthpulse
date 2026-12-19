@@ -1,7 +1,7 @@
 {
   "counts": {
-    "today": 198,
-    "week": 448
+    "today": 214,
+    "week": 467
   },
   "strongest_today": {
     "id": "us7000u727",
@@ -29,24 +29,19 @@
     "alert": "yellow",
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
   },
-  "avg_magnitude_today": 1.97,
+  "avg_magnitude_today": 2.02,
   "magnitude_distribution_week": {
-    "<3": 165,
-    "3-4": 132,
-    "4-5": 119,
-    "5-6": 31,
+    "<3": 166,
+    "3-4": 145,
+    "4-5": 120,
+    "5-6": 35,
     "6-7": 0,
     "7+": 1
   },
   "daily_trend_7d": [
     {
-      "date": "2026-12-11",
-      "count": 6,
-      "max_magnitude": 4.7
-    },
-    {
       "date": "2026-12-12",
-      "count": 62,
+      "count": 57,
       "max_magnitude": 5.4
     },
     {
@@ -61,7 +56,7 @@
     },
     {
       "date": "2026-12-15",
-      "count": 60,
+      "count": 81,
       "max_magnitude": 5.3
     },
     {
@@ -76,59 +71,59 @@
     },
     {
       "date": "2026-12-18",
-      "count": 48,
+      "count": 57,
       "max_magnitude": 7.1
     }
   ],
   "by_country_week": [
     {
       "country": "United States",
-      "count": 286,
+      "count": 299,
       "max_magnitude": 5.7,
       "strongest_place": "Rat Islands, Aleutian Islands, Alaska",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
     },
     {
-      "country": "Puerto Rico",
-      "count": 18,
-      "max_magnitude": 3.61,
-      "strongest_place": "128 km N of Isabela, Puerto Rico",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr2026348000"
-    },
-    {
       "country": "Indonesia",
-      "count": 16,
+      "count": 17,
       "max_magnitude": 5.9,
       "strongest_place": "76 km SSW of Ende, Indonesia",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx"
     },
     {
+      "country": "Puerto Rico",
+      "count": 17,
+      "max_magnitude": 3.61,
+      "strongest_place": "128 km N of Isabela, Puerto Rico",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr2026348000"
+    },
+    {
       "country": "Russia",
-      "count": 13,
+      "count": 15,
       "max_magnitude": 5.7,
       "strongest_place": "46 km ENE of Ossora, Russia",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63y"
     },
     {
       "country": "Japan",
-      "count": 11,
+      "count": 10,
       "max_magnitude": 7.1,
       "strongest_place": "East of Hokkaido, Japan",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
     },
     {
-      "country": "Chile",
-      "count": 8,
-      "max_magnitude": 4.6,
-      "strongest_place": "24 km WSW of Ovalle, Chile",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609"
-    },
-    {
       "country": "Open ocean / ridges",
-      "count": 7,
+      "count": 8,
       "max_magnitude": 5.5,
       "strongest_place": "central Mid-Atlantic Ridge",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e"
+    },
+    {
+      "country": "Mexico",
+      "count": 7,
+      "max_magnitude": 5.4,
+      "strongest_place": "91 km SW of El Palmarcito, Mexico",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hb"
     },
     {
       "country": "Fiji",
@@ -138,11 +133,25 @@
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ws"
     },
     {
+      "country": "Argentina",
+      "count": 7,
+      "max_magnitude": 5.1,
+      "strongest_place": "100 km W of El Aguilar, Argentina",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t"
+    },
+    {
       "country": "Philippines",
       "count": 7,
       "max_magnitude": 4.9,
       "strongest_place": "27 km E of Marihatag, Philippines",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq"
+    },
+    {
+      "country": "Chile",
+      "count": 7,
+      "max_magnitude": 4.6,
+      "strongest_place": "24 km WSW of Ovalle, Chile",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u609"
     },
     {
       "country": "Tonga",
@@ -159,20 +168,6 @@
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u616"
     },
     {
-      "country": "Argentina",
-      "count": 6,
-      "max_magnitude": 4.6,
-      "strongest_place": "97 km WSW of Abra Pampa, Argentina",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6a6"
-    },
-    {
-      "country": "Mexico",
-      "count": 5,
-      "max_magnitude": 5.4,
-      "strongest_place": "91 km SW of El Palmarcito, Mexico",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6hb"
-    },
-    {
       "country": "Solomon Islands",
       "count": 5,
       "max_magnitude": 5.1,
@@ -180,15 +175,93 @@
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639"
     },
     {
-      "country": "South Sandwich Islands",
-      "count": 3,
-      "max_magnitude": 5.2,
-      "strongest_place": "South Sandwich Islands region",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw"
+      "country": "Canada",
+      "count": 4,
+      "max_magnitude": 4,
+      "strongest_place": "226 km W of Port McNeill, Canada",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6b8"
     }
   ],
-  "countries_week_total": 45,
+  "countries_week_total": 46,
   "significant_recent": [
+    {
+      "id": "us7000u77a",
+      "mag": 4.9,
+      "place": "17 km WSW of Charikar, Afghanistan",
+      "country": "Afghanistan",
+      "time": "2026-12-18T23:21:32.707000+00:00",
+      "lat": 34.9484,
+      "lon": 69.0005,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u77a"
+    },
+    {
+      "id": "us7000u775",
+      "mag": 5,
+      "place": "central Mid-Atlantic Ridge",
+      "country": "Open ocean / ridges",
+      "time": "2026-12-18T23:00:13.875000+00:00",
+      "lat": 1.0695,
+      "lon": -26.4298,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775"
+    },
+    {
+      "id": "us7000u76t",
+      "mag": 5.1,
+      "place": "100 km W of El Aguilar, Argentina",
+      "country": "Argentina",
+      "time": "2026-12-18T22:38:17.823000+00:00",
+      "lat": -23.1934,
+      "lon": -66.6654,
+      "depth_km": 202.816,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t"
+    },
+    {
+      "id": "us7000u76p",
+      "mag": 5.6,
+      "place": "244 km N of Saipan, Northern Mariana Islands",
+      "country": "Northern Mariana Islands",
+      "time": "2026-12-18T22:28:12.078000+00:00",
+      "lat": 17.4092,
+      "lon": 145.9585,
+      "depth_km": 112.588,
+      "tsunami": false,
+      "alert": "green",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p"
+    },
+    {
+      "id": "us7000u76d",
+      "mag": 5,
+      "place": "57 km WSW of Puerto Madero, Mexico",
+      "country": "Mexico",
+      "time": "2026-12-18T22:11:23.794000+00:00",
+      "lat": 14.553,
+      "lon": -92.9272,
+      "depth_km": 86.06,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d"
+    },
+    {
+      "id": "us7000u76a",
+      "mag": 4.5,
+      "place": "123 km SW of Puerto Madero, Mexico",
+      "country": "Mexico",
+      "time": "2026-12-18T22:05:27.314000+00:00",
+      "lat": 13.9309,
+      "lon": -93.2239,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76a"
+    },
     {
       "id": "us7000u75e",
       "mag": 5.5,
@@ -760,96 +833,434 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dl"
-    },
-    {
-      "id": "us7000u6dj",
-      "mag": 4.5,
-      "place": "48 km SE of Boyuibe, Bolivia",
-      "country": "Bolivia",
-      "time": "2026-12-15T17:50:56.766000+00:00",
-      "lat": -20.7411,
-      "lon": -62.9573,
-      "depth_km": 556.13,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6dj"
-    },
-    {
-      "id": "us7000u6ca",
-      "mag": 4.5,
-      "place": "40 km W of Palaióchora, Greece",
-      "country": "Greece",
-      "time": "2026-12-15T15:26:45.436000+00:00",
-      "lat": 35.2901,
-      "lon": 23.2459,
-      "depth_km": 48.9,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ca"
-    },
-    {
-      "id": "us7000u6bw",
-      "mag": 5.2,
-      "place": "South Sandwich Islands region",
-      "country": "South Sandwich Islands",
-      "time": "2026-12-15T14:11:57.501000+00:00",
-      "lat": -60.2123,
-      "lon": -27.3185,
-      "depth_km": 113.689,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bw"
-    },
-    {
-      "id": "us7000u6bu",
-      "mag": 4.9,
-      "place": "271 km SSW of Pagar Alam, Indonesia",
-      "country": "Indonesia",
-      "time": "2026-12-15T14:05:26.654000+00:00",
-      "lat": -6.2893,
-      "lon": 102.2964,
-      "depth_km": 10,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bu"
-    },
-    {
-      "id": "us7000u6br",
-      "mag": 4.9,
-      "place": "3 km WNW of Nuing, Philippines",
-      "country": "Philippines",
-      "time": "2026-12-15T13:11:51.274000+00:00",
-      "lat": 5.6486,
-      "lon": 125.4073,
-      "depth_km": 53.597,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6br"
-    },
-    {
-      "id": "us7000u6bq",
-      "mag": 4.7,
-      "place": "6 km NW of Sarangani, Philippines",
-      "country": "Philippines",
-      "time": "2026-12-15T13:01:21.038000+00:00",
-      "lat": 5.446,
-      "lon": 125.4266,
-      "depth_km": 10.769,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6bq"
     }
   ],
   "today_quakes": [
     {
+      "id": "nc75480396",
+      "mag": 1.85,
+      "place": "12 km ESE of Alum Rock, CA",
+      "country": "United States",
+      "time": "2026-12-19T01:01:18.030000+00:00",
+      "lat": 37.3331680297852,
+      "lon": -121.692497253418,
+      "depth_km": 7.90000009536743,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480396"
+    },
+    {
+      "id": "ci41592024",
+      "mag": 0.98,
+      "place": "7 km NNW of Lake Henshaw, CA",
+      "country": "United States",
+      "time": "2026-12-19T01:00:45.350000+00:00",
+      "lat": 33.29883,
+      "lon": -116.80083,
+      "depth_km": 2.65,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592024"
+    },
+    {
+      "id": "nc75480391",
+      "mag": 2.38,
+      "place": "12 km ESE of Alum Rock, CA",
+      "country": "United States",
+      "time": "2026-12-19T00:53:16.570000+00:00",
+      "lat": 37.3346672058105,
+      "lon": -121.694999694824,
+      "depth_km": 7.34999990463257,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480391"
+    },
+    {
+      "id": "nn00928403",
+      "mag": 1.53,
+      "place": "16 km NE of Nellis Air Force Base, Nevada",
+      "country": "United States",
+      "time": "2026-12-19T00:22:55.073000+00:00",
+      "lat": 36.3341,
+      "lon": -114.9057,
+      "depth_km": 4.1654,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928403"
+    },
+    {
+      "id": "nc75480381",
+      "mag": 1.3,
+      "place": "7 km S of Toms Place, CA",
+      "country": "United States",
+      "time": "2026-12-19T00:04:29.600000+00:00",
+      "lat": 37.4958343505859,
+      "lon": -118.681999206543,
+      "depth_km": 0.189999997615814,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480381"
+    },
+    {
+      "id": "aka2026zadvlg",
+      "mag": 2.4,
+      "place": "6 km N of Minto, Alaska",
+      "country": "United States",
+      "time": "2026-12-19T00:03:54.391000+00:00",
+      "lat": 65.208,
+      "lon": -149.35,
+      "depth_km": 8.5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zadvlg"
+    },
+    {
+      "id": "aka2026zaduky",
+      "mag": 0.7,
+      "place": "78 km NW of Ninilchik, Alaska",
+      "country": "United States",
+      "time": "2026-12-19T00:03:08.478000+00:00",
+      "lat": 60.495,
+      "lon": -152.773,
+      "depth_km": 5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zaduky"
+    },
+    {
+      "id": "ci41592008",
+      "mag": 0.93,
+      "place": "15 km ENE of Borrego Springs, CA",
+      "country": "United States",
+      "time": "2026-12-19T00:02:11.410000+00:00",
+      "lat": 33.31783,
+      "lon": -116.236,
+      "depth_km": 11.08,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592008"
+    },
+    {
+      "id": "ci41592000",
+      "mag": 1.64,
+      "place": "7 km SSE of Home Gardens, CA",
+      "country": "United States",
+      "time": "2026-12-19T00:00:29.970000+00:00",
+      "lat": 33.81933,
+      "lon": -117.482,
+      "depth_km": 2.57,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592000"
+    },
+    {
+      "id": "aka2026zadreo",
+      "mag": 0.8,
+      "place": "70 km WNW of Tyonek, Alaska",
+      "country": "United States",
+      "time": "2026-12-19T00:00:20.540000+00:00",
+      "lat": 61.277,
+      "lon": -152.37,
+      "depth_km": 3.2,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zadreo"
+    },
+    {
+      "id": "aka2026zadhec",
+      "mag": 1.5,
+      "place": "65 km S of Glacier View, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T23:47:27.112000+00:00",
+      "lat": 61.225,
+      "lon": -147.756,
+      "depth_km": 5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zadhec"
+    },
+    {
+      "id": "ci41591984",
+      "mag": 0.96,
+      "place": "26 km NW of Ocotillo, CA",
+      "country": "United States",
+      "time": "2026-12-18T23:42:58.400000+00:00",
+      "lat": 32.87683,
+      "lon": -116.21433,
+      "depth_km": 12,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591984"
+    },
+    {
+      "id": "nc75480376",
+      "mag": 1,
+      "place": "8 km W of Cobb, CA",
+      "country": "United States",
+      "time": "2026-12-18T23:38:07.900000+00:00",
+      "lat": 38.8354988098145,
+      "lon": -122.816833496094,
+      "depth_km": 2.10999989509583,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480376"
+    },
+    {
+      "id": "ci41591976",
+      "mag": 1.12,
+      "place": "13 km ENE of Borrego Springs, CA",
+      "country": "United States",
+      "time": "2026-12-18T23:23:50.580000+00:00",
+      "lat": 33.28533,
+      "lon": -116.24283,
+      "depth_km": 10.34,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591976"
+    },
+    {
+      "id": "aka2026zaclxt",
+      "mag": 2.6,
+      "place": "27 km N of Chickaloon, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T23:22:59.820000+00:00",
+      "lat": 62.042,
+      "lon": -148.473,
+      "depth_km": 27.3,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zaclxt"
+    },
+    {
+      "id": "us7000u77a",
+      "mag": 4.9,
+      "place": "17 km WSW of Charikar, Afghanistan",
+      "country": "Afghanistan",
+      "time": "2026-12-18T23:21:32.707000+00:00",
+      "lat": 34.9484,
+      "lon": 69.0005,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u77a"
+    },
+    {
+      "id": "aka2026zaciyy",
+      "mag": 2,
+      "place": "6 km WNW of Happy Valley, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T23:19:31.999000+00:00",
+      "lat": 59.981,
+      "lon": -151.835,
+      "depth_km": 80.1,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zaciyy"
+    },
+    {
+      "id": "aka2026zacfgg",
+      "mag": 2,
+      "place": "54 km WNW of Anchor Point, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T23:15:16.415000+00:00",
+      "lat": 59.99,
+      "lon": -152.702,
+      "depth_km": 105.7,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zacfgg"
+    },
+    {
+      "id": "hv75086562",
+      "mag": 1.96,
+      "place": "11 km ESE of Pāhala, Hawaii",
+      "country": "United States",
+      "time": "2026-12-18T23:06:25.760000+00:00",
+      "lat": 19.1650009155273,
+      "lon": -155.372665405273,
+      "depth_km": 29.6800003051758,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75086562"
+    },
+    {
+      "id": "aka2026zabtzw",
+      "mag": 2.2,
+      "place": "10 km N of Susitna North, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T23:02:16.496000+00:00",
+      "lat": 62.258,
+      "lon": -149.871,
+      "depth_km": 3.6,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zabtzw"
+    },
+    {
+      "id": "us7000u775",
+      "mag": 5,
+      "place": "central Mid-Atlantic Ridge",
+      "country": "Open ocean / ridges",
+      "time": "2026-12-18T23:00:13.875000+00:00",
+      "lat": 1.0695,
+      "lon": -26.4298,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775"
+    },
+    {
+      "id": "aka2026zabnfi",
+      "mag": 1.2,
+      "place": "70 km W of Tyonek, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T22:54:26.764000+00:00",
+      "lat": 61.136,
+      "lon": -152.437,
+      "depth_km": 29.7,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zabnfi"
+    },
+    {
+      "id": "nn00928397",
+      "mag": 1.6,
+      "place": "1 km NNW of Winchester, Nevada",
+      "country": "United States",
+      "time": "2026-12-18T22:38:25.538000+00:00",
+      "lat": 36.144,
+      "lon": -115.1225,
+      "depth_km": 7.8269,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928397"
+    },
+    {
+      "id": "us7000u76t",
+      "mag": 5.1,
+      "place": "100 km W of El Aguilar, Argentina",
+      "country": "Argentina",
+      "time": "2026-12-18T22:38:17.823000+00:00",
+      "lat": -23.1934,
+      "lon": -66.6654,
+      "depth_km": 202.816,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t"
+    },
+    {
+      "id": "tx2026ywawzr",
+      "mag": 1.3,
+      "place": "17 km S of Lindsay, Texas",
+      "country": "United States",
+      "time": "2026-12-18T22:37:47.795000+00:00",
+      "lat": 31.208,
+      "lon": -103.526,
+      "depth_km": 4.895,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026ywawzr"
+    },
+    {
+      "id": "us7000u76p",
+      "mag": 5.6,
+      "place": "244 km N of Saipan, Northern Mariana Islands",
+      "country": "Northern Mariana Islands",
+      "time": "2026-12-18T22:28:12.078000+00:00",
+      "lat": 17.4092,
+      "lon": 145.9585,
+      "depth_km": 112.588,
+      "tsunami": false,
+      "alert": "green",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p"
+    },
+    {
+      "id": "us7000u76d",
+      "mag": 5,
+      "place": "57 km WSW of Puerto Madero, Mexico",
+      "country": "Mexico",
+      "time": "2026-12-18T22:11:23.794000+00:00",
+      "lat": 14.553,
+      "lon": -92.9272,
+      "depth_km": 86.06,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d"
+    },
+    {
+      "id": "aka2026zaaahw",
+      "mag": 1.2,
+      "place": "65 km WNW of Tyonek, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T22:09:52.966000+00:00",
+      "lat": 61.295,
+      "lon": -152.26,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zaaahw"
+    },
+    {
+      "id": "us7000u76a",
+      "mag": 4.5,
+      "place": "123 km SW of Puerto Madero, Mexico",
+      "country": "Mexico",
+      "time": "2026-12-18T22:05:27.314000+00:00",
+      "lat": 13.9309,
+      "lon": -93.2239,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76a"
+    },
+    {
+      "id": "hv75086537",
+      "mag": 2.17,
+      "place": "12 km SSE of Fern Forest, Hawaii",
+      "country": "United States",
+      "time": "2026-12-18T21:50:19.170000+00:00",
+      "lat": 19.362,
+      "lon": -155.078,
+      "depth_km": 3.61,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75086537"
+    },
+    {
+      "id": "hv75086532",
+      "mag": 1.7,
+      "place": "13 km SSE of Fern Forest, Hawaii",
+      "country": "United States",
+      "time": "2026-12-18T21:50:15.640000+00:00",
+      "lat": 19.355,
+      "lon": -155.079333333333,
+      "depth_km": 5.23,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75086532"
+    },
+    {
+      "id": "ci41591968",
+      "mag": 1.31,
+      "place": "1 km NNW of Universal City, CA",
+      "country": "United States",
+      "time": "2026-12-18T21:46:57.270000+00:00",
+      "lat": 34.15,
+      "lon": -118.36017,
+      "depth_km": 14.16,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591968"
+    },
+    {
       "id": "ci41591960",
       "mag": 1.19,
-      "place": "5 km NE of San Diego, CA",
+      "place": "6 km ENE of San Diego, CA",
       "country": "United States",
-      "time": "2026-12-18T21:46:16.540000+00:00",
-      "lat": 32.80733,
-      "lon": -117.1,
-      "depth_km": 5.28,
+      "time": "2026-12-18T21:46:16.520000+00:00",
+      "lat": 32.80583,
+      "lon": -117.09133,
+      "depth_km": 5.94,
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591960"
@@ -907,6 +1318,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75086512"
     },
     {
+      "id": "tx2026yvwwaf",
+      "mag": 1.5,
+      "place": "56 km S of Whites City, New Mexico",
+      "country": "United States",
+      "time": "2026-12-18T20:36:21.363000+00:00",
+      "lat": 31.67,
+      "lon": -104.419,
+      "depth_km": 8.8684,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yvwwaf"
+    },
+    {
       "id": "nc75480316",
       "mag": 0.95,
       "place": "11 km WNW of Cobb, CA",
@@ -957,6 +1381,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yvwidm"
+    },
+    {
+      "id": "tx2026yvwaot",
+      "mag": 1.6,
+      "place": "57 km NW of Toyah, Texas",
+      "country": "United States",
+      "time": "2026-12-18T20:11:20.205000+00:00",
+      "lat": 31.644,
+      "lon": -104.262,
+      "depth_km": 6.5356,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yvwaot"
     },
     {
       "id": "nc75480291",
@@ -1050,6 +1487,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928387"
     },
     {
+      "id": "us7000u75d",
+      "mag": 4.4,
+      "place": "66 km ENE of Shikotan, Russia",
+      "country": "Russia",
+      "time": "2026-12-18T19:37:22.089000+00:00",
+      "lat": 43.9481,
+      "lon": 147.5264,
+      "depth_km": 63.813,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75d"
+    },
+    {
       "id": "aka2026yzupfx",
       "mag": 0.6,
       "place": "65 km ENE of Pedro Bay, Alaska",
@@ -1074,6 +1524,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591904"
+    },
+    {
+      "id": "us7000u757",
+      "mag": 4.4,
+      "place": "114 km S of Gambiran Satu, Indonesia",
+      "country": "Indonesia",
+      "time": "2026-12-18T19:16:34.912000+00:00",
+      "lat": -9.4144,
+      "lon": 113.9541,
+      "depth_km": 48.877,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u757"
     },
     {
       "id": "ci41591896",
@@ -1102,17 +1565,17 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480271"
     },
     {
-      "id": "aka2026yztuyj",
-      "mag": 3.8,
-      "place": "268 km ESE of Attu Station, Alaska",
+      "id": "us7000u75s",
+      "mag": 4.4,
+      "place": "294 km ESE of Attu Station, Alaska",
       "country": "United States",
-      "time": "2026-12-18T19:03:25.451000+00:00",
-      "lat": 51.638,
-      "lon": 176.588,
-      "depth_km": 5,
+      "time": "2026-12-18T19:03:28.024000+00:00",
+      "lat": 51.4748,
+      "lon": 176.8662,
+      "depth_km": 15.449,
       "tsunami": false,
       "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yztuyj"
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75s"
     },
     {
       "id": "aka2026yztjtn",
@@ -1518,6 +1981,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480186"
     },
     {
+      "id": "tx2026yvmmqh",
+      "mag": 1.6,
+      "place": "59 km S of Whites City, New Mexico",
+      "country": "United States",
+      "time": "2026-12-18T15:23:22.582000+00:00",
+      "lat": 31.646,
+      "lon": -104.44,
+      "depth_km": 6.5613,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yvmmqh"
+    },
+    {
       "id": "aka2026yzmfhz",
       "mag": 2.2,
       "place": "17 km WSW of Susitna, Alaska",
@@ -1726,6 +2202,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480151"
     },
     {
+      "id": "av94554488",
+      "mag": 0.64,
+      "place": "7 km W of Dutch Harbor, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T13:34:41.040000+00:00",
+      "lat": 53.9016666666667,
+      "lon": -166.654,
+      "depth_km": 7.29,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554488"
+    },
+    {
       "id": "us7000u72i",
       "mag": 3,
       "place": "6 km WNW of Loving, New Mexico",
@@ -1818,7 +2307,7 @@
     },
     {
       "id": "nc75480136",
-      "mag": 3.89,
+      "mag": 3.92,
       "place": "8 km ESE of Lopez Point, CA",
       "country": "United States",
       "time": "2026-12-18T12:49:37.430000+00:00",
@@ -1999,6 +2488,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yzedva"
     },
     {
+      "id": "av94554348",
+      "mag": 0.95,
+      "place": "40 km W of Adak, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T10:48:39.270000+00:00",
+      "lat": 51.892,
+      "lon": -177.223833333333,
+      "depth_km": 6.53,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554348"
+    },
+    {
       "id": "nc75480106",
       "mag": 1.05,
       "place": "11 km WNW of Cobb, CA",
@@ -2116,6 +2618,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541788"
     },
     {
+      "id": "av94554303",
+      "mag": 0.73,
+      "place": "257 km W of Adak, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T10:02:03.820000+00:00",
+      "lat": 51.989,
+      "lon": 179.626166666667,
+      "depth_km": 13.47,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554303"
+    },
+    {
       "id": "aka2026yzbilb",
       "mag": 2.3,
       "place": "70 km WSW of Nanwalek, Alaska",
@@ -2207,6 +2722,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71l"
     },
     {
+      "id": "av94554218",
+      "mag": 0.28,
+      "place": "8 km WNW of Dutch Harbor, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T08:44:31.240000+00:00",
+      "lat": 53.9078333333333,
+      "lon": -166.660166666667,
+      "depth_km": 7.45,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554218"
+    },
+    {
       "id": "ci41591744",
       "mag": 0.7,
       "place": "9 km ENE of Ocotillo Wells, CA",
@@ -2231,6 +2759,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyyrak"
+    },
+    {
+      "id": "av94554188",
+      "mag": 0.62,
+      "place": "39 km W of Adak, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T08:27:12.390000+00:00",
+      "lat": 51.902,
+      "lon": -177.202166666667,
+      "depth_km": 5.03,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554188"
     },
     {
       "id": "aka2026yyxvvc",
@@ -2283,6 +2824,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480076"
+    },
+    {
+      "id": "tx2026yuxbbp",
+      "mag": 2,
+      "place": "16 km NNE of Hermleigh, Texas",
+      "country": "United States",
+      "time": "2026-12-18T07:37:23.724000+00:00",
+      "lat": 32.757,
+      "lon": -100.666,
+      "depth_km": 7.2021,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yuxbbp"
     },
     {
       "id": "ci41591736",
@@ -2361,6 +2915,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591728"
+    },
+    {
+      "id": "av94554118",
+      "mag": -0.51,
+      "place": "67 km WNW of Beluga, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T07:12:06.790000+00:00",
+      "lat": 61.3291666666667,
+      "lon": -152.274333333333,
+      "depth_km": 1.56,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554118"
     },
     {
       "id": "hv75086352",
@@ -2454,6 +3021,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyvcza"
     },
     {
+      "id": "av94554093",
+      "mag": 0.18,
+      "place": "63 km W of Tyonek, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T06:39:04.480000+00:00",
+      "lat": 61.0565,
+      "lon": -152.3105,
+      "depth_km": 15.49,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94554093"
+    },
+    {
       "id": "aka2026yyussz",
       "mag": 1.9,
       "place": "54 km SSE of Glacier View, Alaska",
@@ -2530,6 +3110,19 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyuhri"
+    },
+    {
+      "id": "av93070359",
+      "mag": 0.01,
+      "place": "81 km NNW of Karluk, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T06:17:27.450000+00:00",
+      "lat": 58.2608333333333,
+      "lon": -154.899666666667,
+      "depth_km": 5.02,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av93070359"
     },
     {
       "id": "ci41591696",
@@ -2727,6 +3320,19 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591688"
     },
     {
+      "id": "av93070354",
+      "mag": 0.82,
+      "place": "67 km NE of Nikolski, Alaska",
+      "country": "United States",
+      "time": "2026-12-18T04:13:10.010000+00:00",
+      "lat": 53.3931666666667,
+      "lon": -168.184,
+      "depth_km": 2.51,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av93070354"
+    },
+    {
       "id": "hv74000269",
       "mag": 2.46,
       "place": "32 km NNW of Pāhala, Hawaii",
@@ -2832,13 +3438,13 @@
     },
     {
       "id": "ci41591680",
-      "mag": 0.47,
+      "mag": 0.38,
       "place": "12 km SSE of Anza, CA",
       "country": "United States",
-      "time": "2026-12-18T03:17:51.620000+00:00",
-      "lat": 33.457,
-      "lon": -116.61917,
-      "depth_km": 4.87,
+      "time": "2026-12-18T03:17:51.590000+00:00",
+      "lat": 33.45733,
+      "lon": -116.61883,
+      "depth_km": 5.01,
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591680"
@@ -3011,409 +3617,6 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyjyob"
-    },
-    {
-      "id": "aka2026yyjxdj",
-      "mag": 1.8,
-      "place": "61 km N of Petersville, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T01:06:29.339000+00:00",
-      "lat": 63.049,
-      "lon": -150.667,
-      "depth_km": 109,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyjxdj"
-    },
-    {
-      "id": "aka2026yyjeiw",
-      "mag": 2.1,
-      "place": "73 km ENE of Chase, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T00:44:50.521000+00:00",
-      "lat": 62.684,
-      "lon": -148.76,
-      "depth_km": 51.3,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyjeiw"
-    },
-    {
-      "id": "aka2026yyixmc",
-      "mag": 1.5,
-      "place": "24 km NW of Tatitlek, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T00:36:53.794000+00:00",
-      "lat": 60.999,
-      "lon": -147.027,
-      "depth_km": 27,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyixmc"
-    },
-    {
-      "id": "av93070349",
-      "mag": 0.52,
-      "place": "7 km W of Dutch Harbor, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T00:32:51.700000+00:00",
-      "lat": 53.9033333333333,
-      "lon": -166.661666666667,
-      "depth_km": 7.64,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av93070349"
-    },
-    {
-      "id": "av94553693",
-      "mag": 0.6,
-      "place": "9 km W of Dutch Harbor, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T00:32:29.180000+00:00",
-      "lat": 53.9023333333333,
-      "lon": -166.685666666667,
-      "depth_km": 7.25,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/av94553693"
-    },
-    {
-      "id": "ci41591664",
-      "mag": 0.31,
-      "place": "3 km SW of Anza, CA",
-      "country": "United States",
-      "time": "2026-12-18T00:21:11.150000+00:00",
-      "lat": 33.53833,
-      "lon": -116.70283,
-      "depth_km": 5.66,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591664"
-    },
-    {
-      "id": "aka2026yyigbh",
-      "mag": 2.4,
-      "place": "76 km WNW of Petersville, Alaska",
-      "country": "United States",
-      "time": "2026-12-18T00:16:48.139000+00:00",
-      "lat": 62.676,
-      "lon": -152.209,
-      "depth_km": 2,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyigbh"
-    },
-    {
-      "id": "nc75479951",
-      "mag": 1.85,
-      "place": "11 km WNW of Parkfield, CA",
-      "country": "United States",
-      "time": "2026-12-17T23:59:57.790000+00:00",
-      "lat": 35.9550018310547,
-      "lon": -120.537498474121,
-      "depth_km": 8.73999977111816,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479951"
-    },
-    {
-      "id": "ci41591656",
-      "mag": 0.89,
-      "place": "8 km SW of Anza, CA",
-      "country": "United States",
-      "time": "2026-12-17T23:59:46.980000+00:00",
-      "lat": 33.51367,
-      "lon": -116.73917,
-      "depth_km": 3.75,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591656"
-    },
-    {
-      "id": "ci41591648",
-      "mag": 1,
-      "place": "2 km S of Loma Linda, CA",
-      "country": "United States",
-      "time": "2026-12-17T23:53:40.300000+00:00",
-      "lat": 34.034,
-      "lon": -117.25933,
-      "depth_km": 4.78,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591648"
-    },
-    {
-      "id": "nn00928351",
-      "mag": 2.17,
-      "place": "67 km ENE of Tonopah, Nevada",
-      "country": "United States",
-      "time": "2026-12-17T23:39:02.940000+00:00",
-      "lat": 38.339,
-      "lon": -116.5377,
-      "depth_km": 4.008,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928351"
-    },
-    {
-      "id": "uw714149952",
-      "mag": 1.74,
-      "place": "13 km SSW of Princeton, Canada",
-      "country": "Canada",
-      "time": "2026-12-17T23:23:33.260000+00:00",
-      "lat": 49.3393333333333,
-      "lon": -120.559166666667,
-      "depth_km": -0.51,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uw714149952"
-    },
-    {
-      "id": "ci41591640",
-      "mag": 1.6,
-      "place": "27 km NNE of Montecito, CA",
-      "country": "United States",
-      "time": "2026-12-17T23:16:09.180000+00:00",
-      "lat": 34.6645,
-      "lon": -119.54,
-      "depth_km": 1.76,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591640"
-    },
-    {
-      "id": "nn00928347",
-      "mag": 2.24,
-      "place": "18 km NNW of Indian Springs, Nevada",
-      "country": "United States",
-      "time": "2026-12-17T23:08:52.085000+00:00",
-      "lat": 36.7232,
-      "lon": -115.7518,
-      "depth_km": 3.8604,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928347"
-    },
-    {
-      "id": "ci41591632",
-      "mag": 1.9,
-      "place": "9 km WSW of Hermosa Beach, CA",
-      "country": "United States",
-      "time": "2026-12-17T23:03:07.640000+00:00",
-      "lat": 33.83483,
-      "lon": -118.49533,
-      "depth_km": 11.67,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591632"
-    },
-    {
-      "id": "nc75479936",
-      "mag": 0.98,
-      "place": "5 km WNW of Cobb, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:49:03.530000+00:00",
-      "lat": 38.8349990844727,
-      "lon": -122.782997131348,
-      "depth_km": 2.15000009536743,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479936"
-    },
-    {
-      "id": "aka2026yyfesy",
-      "mag": 3.8,
-      "place": "Rat Islands, Aleutian Islands, Alaska",
-      "country": "United States",
-      "time": "2026-12-17T22:45:20.473000+00:00",
-      "lat": 51.795,
-      "lon": 177.316,
-      "depth_km": 7.8,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyfesy"
-    },
-    {
-      "id": "aka2026yyfeff",
-      "mag": 0.7,
-      "place": "63 km WNW of Tyonek, Alaska",
-      "country": "United States",
-      "time": "2026-12-17T22:45:08.992000+00:00",
-      "lat": 61.214,
-      "lon": -152.273,
-      "depth_km": 5,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026yyfeff"
-    },
-    {
-      "id": "ci41591624",
-      "mag": 2.3,
-      "place": "7 km SSW of Holtville, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:43:09.280000+00:00",
-      "lat": 32.7575,
-      "lon": -115.41683,
-      "depth_km": 14.12,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591624"
-    },
-    {
-      "id": "ci41591616",
-      "mag": 2.56,
-      "place": "8 km SSW of Holtville, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:40:47.160000+00:00",
-      "lat": 32.75167,
-      "lon": -115.41933,
-      "depth_km": 15.55,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591616"
-    },
-    {
-      "id": "nc75479931",
-      "mag": 0.93,
-      "place": "8 km W of Cobb, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:40:44.250000+00:00",
-      "lat": 38.8363342285156,
-      "lon": -122.81600189209,
-      "depth_km": 1.67999994754791,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479931"
-    },
-    {
-      "id": "nc75479926",
-      "mag": 1.07,
-      "place": "5 km WNW of Cobb, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:33:23.100000+00:00",
-      "lat": 38.8351669311523,
-      "lon": -122.783332824707,
-      "depth_km": 2.15000009536743,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479926"
-    },
-    {
-      "id": "ci41591600",
-      "mag": 1.31,
-      "place": "1 km SE of Culver City, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:20:10.370000+00:00",
-      "lat": 34.01417,
-      "lon": -118.38917,
-      "depth_km": 4.16,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591600"
-    },
-    {
-      "id": "nc75479916",
-      "mag": 1.06,
-      "place": "2 km NNW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:19:12.420000+00:00",
-      "lat": 38.7941665649414,
-      "lon": -122.761497497559,
-      "depth_km": 3.65000009536743,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479916"
-    },
-    {
-      "id": "ci41591592",
-      "mag": 0.99,
-      "place": "13 km NNE of Banning, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:16:15.970000+00:00",
-      "lat": 34.03333,
-      "lon": -116.83517,
-      "depth_km": 12.13,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591592"
-    },
-    {
-      "id": "nn00928337",
-      "mag": 1.73,
-      "place": "83 km NNW of Rachel, Nevada",
-      "country": "United States",
-      "time": "2026-12-17T22:13:44.045000+00:00",
-      "lat": 38.2872,
-      "lon": -116.2348,
-      "depth_km": 4.9564,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nn00928337"
-    },
-    {
-      "id": "ci41591576",
-      "mag": 1.56,
-      "place": "4 km SE of Chino, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:05:58+00:00",
-      "lat": 33.98517,
-      "lon": -117.666,
-      "depth_km": -0.46,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591576"
-    },
-    {
-      "id": "ci41591568",
-      "mag": 1.07,
-      "place": "4 km E of Wildomar, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:04:54.250000+00:00",
-      "lat": 33.594,
-      "lon": -117.24,
-      "depth_km": 10.47,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591568"
-    },
-    {
-      "id": "ci41591560",
-      "mag": 1.22,
-      "place": "6 km NE of San Ysidro, CA",
-      "country": "United States",
-      "time": "2026-12-17T22:02:57.650000+00:00",
-      "lat": 32.59033,
-      "lon": -117.00017,
-      "depth_km": 3.27,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41591560"
-    },
-    {
-      "id": "ok2026yrdk",
-      "mag": 1.38,
-      "place": "4 km SSW of Mill Creek, Oklahoma",
-      "country": "United States",
-      "time": "2026-12-17T21:53:05.259000+00:00",
-      "lat": 34.36833333,
-      "lon": -96.83966667,
-      "depth_km": 0,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ok2026yrdk"
-    },
-    {
-      "id": "pr71541738",
-      "mag": 2.79,
-      "place": "48 km S of Santa Isabel, Puerto Rico",
-      "country": "Puerto Rico",
-      "time": "2026-12-17T21:50:17.280000+00:00",
-      "lat": 17.5313333333333,
-      "lon": -66.4351666666667,
-      "depth_km": 29.23,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541738"
     }
   ],
   "sources_ok": {
@@ -3422,14 +3625,154 @@
     "month": true
   },
   "us_weather_alerts": {
-    "active_count": 343,
+    "active_count": 449,
     "by_severity": {
-      "Minor": 149,
-      "Moderate": 127,
-      "Severe": 64,
-      "Unknown": 3
+      "Minor": 199,
+      "Moderate": 180,
+      "Severe": 68,
+      "Unknown": 2
     },
     "top_alerts": [
+      {
+        "id": "urn:oid:2.49.0.1.840.0.8328703585e798970a496cd2d1024e3924dabfaf.014.1",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Southwest of Saint Lawrence Island from 15 to 100 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 18 at 3:49PM AKST until December 19 at 5:00PM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-18T15:49:00-09:00",
+        "expires": "2026-12-19T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.8328703585e798970a496cd2d1024e3924dabfaf.016.1",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 18 at 3:49PM AKST until December 19 at 5:00AM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-18T15:49:00-09:00",
+        "expires": "2026-12-19T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0ba20fc54168563d779a03665ff4ff6f463e02f1.003.3",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Coastal waters from Pt. St. George to Cape Mendocino CA out 10 nm",
+        "headline": "Storm Warning issued December 18 at 4:26PM PST until December 20 at 5:00PM PST by NWS Eureka CA",
+        "sent": "2026-12-18T16:26:00-08:00",
+        "expires": "2026-12-19T00:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0ba20fc54168563d779a03665ff4ff6f463e02f1.004.3",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Waters from Pt. St. George to Cape Mendocino CA from 10 to 60 nm",
+        "headline": "Storm Warning issued December 18 at 4:26PM PST until December 20 at 5:00PM PST by NWS Eureka CA",
+        "sent": "2026-12-18T16:26:00-08:00",
+        "expires": "2026-12-19T00:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.4a2705e2ca268e7a6937e7d13060855e946a9201.001.1",
+        "event": "Flash Flood Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "Central Colorado River Basin; Gore and Elk Mountains/Central Mountain Valleys",
+        "headline": "Flash Flood Watch issued December 18 at 4:44PM MST until December 21 at 6:00PM MST by NWS Grand Junction CO",
+        "sent": "2026-12-18T16:44:00-07:00",
+        "expires": "2026-12-21T18:00:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ac180a60d47718e69bed5b8ccc0b644f24a2b398.002.2",
+        "event": "High Wind Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Northern Coastal Humboldt",
+        "headline": "High Wind Warning issued December 18 at 3:34PM PST until December 20 at 4:00PM PST by NWS Eureka CA",
+        "sent": "2026-12-18T15:34:00-08:00",
+        "expires": "2026-12-19T05:00:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ac180a60d47718e69bed5b8ccc0b644f24a2b398.003.2",
+        "event": "High Wind Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Southwestern Humboldt",
+        "headline": "High Wind Warning issued December 18 at 3:34PM PST until December 20 at 4:00PM PST by NWS Eureka CA",
+        "sent": "2026-12-18T15:34:00-08:00",
+        "expires": "2026-12-19T05:00:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ac180a60d47718e69bed5b8ccc0b644f24a2b398.001.2",
+        "event": "High Wind Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Coastal Del Norte; Interior Del Norte",
+        "headline": "High Wind Warning issued December 18 at 3:34PM PST until December 20 at 4:00PM PST by NWS Eureka CA",
+        "sent": "2026-12-18T15:34:00-08:00",
+        "expires": "2026-12-19T05:00:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.02e76f9148a38455f4f02e5a08b80fe211e31bd5.028.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Kiska to Attu Bering Side",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.02e76f9148a38455f4f02e5a08b80fe211e31bd5.029.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Kiska to Attu Pacific Side",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.02e76f9148a38455f4f02e5a08b80fe211e31bd5.026.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Adak to Kiska Bering Side",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.04ea686c6a940168aa8e0182c03e43118ac9d63d.002.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Bering Sea Offshore  West of 180 and East of the International Date Line",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T04:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.02e76f9148a38455f4f02e5a08b80fe211e31bd5.025.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Seguam to Adak Pacific Side from 15 to 75 NM",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00PM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.02e76f9148a38455f4f02e5a08b80fe211e31bd5.027.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Adak to Kiska Pacific Side",
+        "headline": "Storm Warning issued December 18 at 1:31PM AKST until December 19 at 5:00PM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T13:31:00-09:00",
+        "expires": "2026-12-19T02:30:00-09:00"
+      },
       {
         "id": "urn:oid:2.49.0.1.840.0.4c351f361a1e866c4980b845024ff4cf70622c54.001.1",
         "event": "High Wind Warning",
@@ -3439,6 +3782,16 @@
         "headline": "High Wind Warning issued December 18 at 2:28PM MST until December 18 at 8:00PM MST by NWS Glasgow MT",
         "sent": "2026-12-18T14:28:00-07:00",
         "expires": "2026-12-18T20:00:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.029.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Kiska to Attu Pacific Side",
+        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T11:18:00-09:00",
+        "expires": "2026-12-18T16:45:00-09:00"
       },
       {
         "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.026.1",
@@ -3451,11 +3804,21 @@
         "expires": "2026-12-18T16:45:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.004.1",
+        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.028.1",
         "event": "Storm Warning",
         "severity": "Severe",
         "urgency": "Immediate",
-        "area": "Castle Cape to Cape Tolstoi out to 15 NM",
+        "area": "Kiska to Attu Bering Side",
+        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-18T11:18:00-09:00",
+        "expires": "2026-12-18T16:45:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.002.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Sitkinak to Castle Cape out to 15 NM",
         "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
         "sent": "2026-12-18T11:18:00-09:00",
         "expires": "2026-12-18T16:45:00-09:00"
@@ -3471,16 +3834,6 @@
         "expires": "2026-12-18T16:45:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.002.1",
-        "event": "Storm Warning",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "area": "Sitkinak to Castle Cape out to 15 NM",
-        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
-        "sent": "2026-12-18T11:18:00-09:00",
-        "expires": "2026-12-18T16:45:00-09:00"
-      },
-      {
         "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.027.1",
         "event": "Storm Warning",
         "severity": "Severe",
@@ -3491,34 +3844,14 @@
         "expires": "2026-12-18T16:45:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.029.1",
+        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.004.1",
         "event": "Storm Warning",
         "severity": "Severe",
         "urgency": "Immediate",
-        "area": "Kiska to Attu Pacific Side",
-        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
+        "area": "Castle Cape to Cape Tolstoi out to 15 NM",
+        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
         "sent": "2026-12-18T11:18:00-09:00",
         "expires": "2026-12-18T16:45:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.343f26e26c6f4a6b82a4bd91389b381a3c69c4c7.028.1",
-        "event": "Storm Warning",
-        "severity": "Severe",
-        "urgency": "Immediate",
-        "area": "Kiska to Attu Bering Side",
-        "headline": "Storm Warning issued December 18 at 11:17AM AKST until December 19 at 5:00AM AKST by NWS Anchorage AK",
-        "sent": "2026-12-18T11:18:00-09:00",
-        "expires": "2026-12-18T16:45:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.551a843f6976e796df24217c481f8d107400d889.002.1",
-        "event": "Winter Storm Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Crazy Mountains",
-        "headline": "Winter Storm Warning issued December 18 at 12:55PM MST until December 20 at 5:00AM MST by NWS Billings MT",
-        "sent": "2026-12-18T12:55:00-07:00",
-        "expires": "2026-12-19T13:00:00-07:00"
       },
       {
         "id": "urn:oid:2.49.0.1.840.0.551a843f6976e796df24217c481f8d107400d889.001.2",
@@ -3526,6 +3859,16 @@
         "severity": "Severe",
         "urgency": "Expected",
         "area": "Absaroka/Beartooth Mountains",
+        "headline": "Winter Storm Warning issued December 18 at 12:55PM MST until December 20 at 5:00AM MST by NWS Billings MT",
+        "sent": "2026-12-18T12:55:00-07:00",
+        "expires": "2026-12-19T13:00:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.551a843f6976e796df24217c481f8d107400d889.002.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Crazy Mountains",
         "headline": "Winter Storm Warning issued December 18 at 12:55PM MST until December 20 at 5:00AM MST by NWS Billings MT",
         "sent": "2026-12-18T12:55:00-07:00",
         "expires": "2026-12-19T13:00:00-07:00"
@@ -3589,149 +3932,9 @@
         "headline": "Winter Storm Warning issued December 18 at 12:27PM MST until December 20 at 5:00AM MST by NWS Riverton WY",
         "sent": "2026-12-18T12:27:00-07:00",
         "expires": "2026-12-19T07:30:00-07:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.4d07c3c522bd75d77042306a5cac76f963a77b12.001.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Interior Del Norte",
-        "headline": "Winter Storm Watch issued December 18 at 11:22AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
-        "sent": "2026-12-18T11:22:00-08:00",
-        "expires": "2026-12-18T19:30:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.4d07c3c522bd75d77042306a5cac76f963a77b12.005.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northeastern Trinity",
-        "headline": "Winter Storm Watch issued December 18 at 11:22AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
-        "sent": "2026-12-18T11:22:00-08:00",
-        "expires": "2026-12-18T19:30:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.4d07c3c522bd75d77042306a5cac76f963a77b12.003.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Southeastern Interior Humboldt",
-        "headline": "Winter Storm Watch issued December 18 at 11:22AM PST until December 22 at 4:00AM PST by NWS Eureka CA",
-        "sent": "2026-12-18T11:22:00-08:00",
-        "expires": "2026-12-18T19:30:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.4d07c3c522bd75d77042306a5cac76f963a77b12.004.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Southern Trinity; Northwestern and Central Trinity",
-        "headline": "Winter Storm Watch issued December 18 at 11:22AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
-        "sent": "2026-12-18T11:22:00-08:00",
-        "expires": "2026-12-18T19:30:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.4d07c3c522bd75d77042306a5cac76f963a77b12.002.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northeastern Interior Humboldt",
-        "headline": "Winter Storm Watch issued December 18 at 11:22AM PST until December 22 at 3:00AM PST by NWS Eureka CA",
-        "sent": "2026-12-18T11:22:00-08:00",
-        "expires": "2026-12-18T19:30:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.31e55eb4c2f35016e2080e1e534816cc8d983a8b.005.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Upper Hood River Valley",
-        "headline": "Winter Storm Watch issued December 18 at 11:21AM PST until December 22 at 4:00AM PST by NWS Portland OR",
-        "sent": "2026-12-18T11:21:00-08:00",
-        "expires": "2026-12-18T23:15:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.7a142460c9b6d95d7bf011976c281721944afe6c.003.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Shishmaref; Bering Strait Coast",
-        "headline": "Winter Storm Watch issued December 18 at 9:40AM AKST until December 23 at 9:00AM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-18T09:40:00-09:00",
-        "expires": "2026-12-19T07:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.7a142460c9b6d95d7bf011976c281721944afe6c.001.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Yukon Delta Coast; Lower Yukon River",
-        "headline": "Winter Storm Watch issued December 18 at 9:40AM AKST until December 22 at 9:00PM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-18T09:40:00-09:00",
-        "expires": "2026-12-19T07:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.7a142460c9b6d95d7bf011976c281721944afe6c.002.1",
-        "event": "Winter Storm Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "St Lawrence Island",
-        "headline": "Winter Storm Watch issued December 18 at 9:40AM AKST until December 23 at 9:00AM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-18T09:40:00-09:00",
-        "expires": "2026-12-19T07:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.418113a077456a13f5532624b99d5182bb93e769.001.1",
-        "event": "Winter Storm Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Potomac/Seeley Lake Region",
-        "headline": "Winter Storm Warning issued December 18 at 11:39AM MST until December 21 at 5:00AM MST by NWS Missoula MT",
-        "sent": "2026-12-18T11:39:00-07:00",
-        "expires": "2026-12-19T14:00:00-07:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.5016619fa97245c5a208023d69c34c05ee47f161.001.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Coffee; Dale; Henry; Geneva; Houston; North Walton; Central Walton; Holmes; Washington; Jackson; Inland Bay; Calhoun; Inland Gulf; Inland Franklin; Gadsden; Leon; Inland Jefferson; Madison; Inland Wakulla; Inland Taylor; Lafayette; Inland Dixie; Northern Liberty; Southern Liberty; Quitman; Clay; Randolph; Calhoun; Terrell; Dougherty; Lee; Worth; Turner; Tift; Ben Hill; Irwin; Early; Miller; Baker; Mitchell; Colquitt; Cook; Berrien; Seminole; Decatur; Grady; Thomas; Brooks; Lowndes; Lanier",
-        "headline": "Freeze Watch issued December 18 at 1:36PM EST until December 20 at 9:00AM EST by NWS Tallahassee FL",
-        "sent": "2026-12-18T13:36:00-05:00",
-        "expires": "2026-12-19T13:45:00-05:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.002.1",
-        "event": "Winter Storm Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Mono",
-        "headline": "Winter Storm Warning issued December 18 at 10:27AM PST until December 21 at 10:00AM PST by NWS Reno NV",
-        "sent": "2026-12-18T10:27:00-08:00",
-        "expires": "2026-12-19T15:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.55a1c26cd7ee879306e5f431341c3b012de5a05c.001.2",
-        "event": "Winter Storm Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Greater Lake Tahoe Area; Greater Lake Tahoe Area",
-        "headline": "Winter Storm Warning issued December 18 at 10:27AM PST until December 21 at 10:00AM PST by NWS Reno NV",
-        "sent": "2026-12-18T10:27:00-08:00",
-        "expires": "2026-12-19T15:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.0e43d87f3f290634fa1a5ed9fb27c08365632821.001.2",
-        "event": "High Wind Warning",
-        "severity": "Severe",
-        "urgency": "Expected",
-        "area": "Southwest Highlands; Owyhee Mountains; Harney County; Malheur County",
-        "headline": "High Wind Warning issued December 18 at 10:45AM MST until December 20 at 8:00PM MST by NWS Boise ID",
-        "sent": "2026-12-18T10:45:00-07:00",
-        "expires": "2026-12-19T04:00:00-07:00"
       }
     ],
     "unavailable": false
   },
-  "generated_at": "2026-12-18T21:49:11.146175+00:00"
+  "generated_at": "2026-12-19T01:07:57.776093+00:00"
 }
