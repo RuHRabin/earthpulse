@@ -1,20 +1,20 @@
 {
   "counts": {
-    "today": 216,
-    "week": 400
+    "today": 218,
+    "week": 396
   },
   "strongest_today": {
-    "id": "us7000u7ci",
-    "mag": 5.8,
-    "place": "South Sandwich Islands region",
-    "country": "South Sandwich Islands",
-    "time": "2026-12-20T01:00:18.662000+00:00",
-    "lat": -60.9289,
-    "lon": -23.2279,
+    "id": "us7000u7ea",
+    "mag": 5.4,
+    "place": "northern Mid-Atlantic Ridge",
+    "country": "Open ocean / ridges",
+    "time": "2026-12-20T08:56:45.246000+00:00",
+    "lat": 45.951,
+    "lon": -27.619,
     "depth_km": 10,
     "tsunami": false,
     "alert": "green",
-    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci"
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ea"
   },
   "strongest_week": {
     "id": "us7000u727",
@@ -29,24 +29,19 @@
     "alert": "yellow",
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727"
   },
-  "avg_magnitude_today": 1.9,
+  "avg_magnitude_today": 1.94,
   "magnitude_distribution_week": {
-    "<3": 143,
-    "3-4": 109,
-    "4-5": 117,
+    "<3": 140,
+    "3-4": 106,
+    "4-5": 119,
     "5-6": 30,
     "6-7": 0,
     "7+": 1
   },
   "daily_trend_7d": [
     {
-      "date": "2026-12-13",
-      "count": 3,
-      "max_magnitude": 2.7
-    },
-    {
       "date": "2026-12-14",
-      "count": 76,
+      "count": 68,
       "max_magnitude": 5.7
     },
     {
@@ -76,31 +71,29 @@
     },
     {
       "date": "2026-12-20",
-      "count": 43,
+      "count": 45,
       "max_magnitude": 5.8
+    },
+    {
+      "date": "2026-12-21",
+      "count": 5,
+      "max_magnitude": 4.8
     }
   ],
   "by_country_week": [
     {
       "country": "United States",
-      "count": 243,
+      "count": 237,
       "max_magnitude": 5.7,
       "strongest_place": "Rat Islands, Aleutian Islands, Alaska",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6me"
     },
     {
       "country": "Puerto Rico",
-      "count": 18,
+      "count": 19,
       "max_magnitude": 3.7,
       "strongest_place": "0 km SSW of Magas Arriba, Puerto Rico",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr2026353000"
-    },
-    {
-      "country": "Indonesia",
-      "count": 15,
-      "max_magnitude": 5.9,
-      "strongest_place": "76 km SSW of Ende, Indonesia",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx"
     },
     {
       "country": "Russia",
@@ -108,6 +101,13 @@
       "max_magnitude": 5.7,
       "strongest_place": "46 km ENE of Ossora, Russia",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u63y"
+    },
+    {
+      "country": "Indonesia",
+      "count": 14,
+      "max_magnitude": 5.9,
+      "strongest_place": "76 km SSW of Ende, Indonesia",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6yx"
     },
     {
       "country": "Japan",
@@ -118,7 +118,7 @@
     },
     {
       "country": "Open ocean / ridges",
-      "count": 8,
+      "count": 9,
       "max_magnitude": 5.5,
       "strongest_place": "central Mid-Atlantic Ridge",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e"
@@ -159,6 +159,13 @@
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u639"
     },
     {
+      "country": "Chile",
+      "count": 5,
+      "max_magnitude": 4.5,
+      "strongest_place": "48 km SE of San Pedro de Atacama, Chile",
+      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71v"
+    },
+    {
       "country": "South Sandwich Islands",
       "count": 4,
       "max_magnitude": 5.8,
@@ -178,17 +185,23 @@
       "max_magnitude": 4.9,
       "strongest_place": "27 km E of Marihatag, Philippines",
       "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6iq"
-    },
-    {
-      "country": "Chile",
-      "count": 4,
-      "max_magnitude": 4.5,
-      "strongest_place": "48 km SE of San Pedro de Atacama, Chile",
-      "strongest_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u71v"
     }
   ],
   "countries_week_total": 45,
   "significant_recent": [
+    {
+      "id": "us7000u7ic",
+      "mag": 4.8,
+      "place": "149 km NW of Puerto Villamil, Ecuador",
+      "country": "Ecuador",
+      "time": "2026-12-21T00:06:19.993000+00:00",
+      "lat": -0.1152,
+      "lon": -92.0143,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ic"
+    },
     {
       "id": "us7000u7fm",
       "mag": 4.5,
@@ -825,22 +838,308 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6ya"
-    },
-    {
-      "id": "us7000u6y7",
-      "mag": 5.2,
-      "place": "59 km ENE of Ossora, Russia",
-      "country": "Russia",
-      "time": "2026-12-18T03:11:21.365000+00:00",
-      "lat": 59.425,
-      "lon": 164.0558,
-      "depth_km": 10,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6y7"
     }
   ],
   "today_quakes": [
+    {
+      "id": "ci41592888",
+      "mag": 1.15,
+      "place": "3 km NE of Colton, CA",
+      "country": "United States",
+      "time": "2026-12-21T01:24:22.410000+00:00",
+      "lat": 34.09467,
+      "lon": -117.29233,
+      "depth_km": 14.65,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592888"
+    },
+    {
+      "id": "aka2026zdynfw",
+      "mag": 3.4,
+      "place": "112 km SE of Atka, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T01:22:57.175000+00:00",
+      "lat": 51.543,
+      "lon": -172.95,
+      "depth_km": 20,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdynfw"
+    },
+    {
+      "id": "ci41592880",
+      "mag": 1.24,
+      "place": "4 km W of Lake Elsinore, CA",
+      "country": "United States",
+      "time": "2026-12-21T01:22:56.770000+00:00",
+      "lat": 33.66717,
+      "lon": -117.367,
+      "depth_km": 10.11,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592880"
+    },
+    {
+      "id": "hv75087332",
+      "mag": 2.22,
+      "place": "7 km SSW of Pāhala, Hawaii",
+      "country": "United States",
+      "time": "2026-12-21T01:11:48.060000+00:00",
+      "lat": 19.1438331604004,
+      "lon": -155.514007568359,
+      "depth_km": 32.3400001525879,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75087332"
+    },
+    {
+      "id": "aka2026zdyakz",
+      "mag": 2,
+      "place": "9 km S of Point Possession, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T01:08:13.269000+00:00",
+      "lat": 60.839,
+      "lon": -150.672,
+      "depth_km": 46.7,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdyakz"
+    },
+    {
+      "id": "aka2026zdxqvb",
+      "mag": 2.9,
+      "place": "106 km SE of Perryville, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T00:58:24.535000+00:00",
+      "lat": 55.238,
+      "lon": -157.944,
+      "depth_km": 5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdxqvb"
+    },
+    {
+      "id": "nc75481396",
+      "mag": 1.11,
+      "place": "3 km E of Windsor, CA",
+      "country": "United States",
+      "time": "2026-12-21T00:56:50.670000+00:00",
+      "lat": 38.5443344116211,
+      "lon": -122.783996582031,
+      "depth_km": 4.78999996185303,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481396"
+    },
+    {
+      "id": "pr71541993",
+      "mag": 2.6,
+      "place": "3 km N of Quebradillas, Puerto Rico",
+      "country": "Puerto Rico",
+      "time": "2026-12-21T00:56:43.350000+00:00",
+      "lat": 18.5071666666667,
+      "lon": -66.9428333333333,
+      "depth_km": 16.2,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr71541993"
+    },
+    {
+      "id": "aka2026zdxgsz",
+      "mag": 3.9,
+      "place": "131 km SE of Perryville, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T00:45:58.498000+00:00",
+      "lat": 55.074,
+      "lon": -157.676,
+      "depth_km": 5,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdxgsz"
+    },
+    {
+      "id": "aka2026zdxbyu",
+      "mag": 2.1,
+      "place": "24 km NNW of Ivanof Bay, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T00:40:11.977000+00:00",
+      "lat": 56.096,
+      "lon": -159.683,
+      "depth_km": 106.4,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdxbyu"
+    },
+    {
+      "id": "ci41592864",
+      "mag": 1.48,
+      "place": "5 km NW of Boron, CA",
+      "country": "United States",
+      "time": "2026-12-21T00:16:44.280000+00:00",
+      "lat": 35.0335,
+      "lon": -117.68617,
+      "depth_km": -0.76,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592864"
+    },
+    {
+      "id": "aka2026zdvzlb",
+      "mag": 1.2,
+      "place": "90 km WNW of Karluk, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T00:07:12.099000+00:00",
+      "lat": 57.785,
+      "lon": -155.916,
+      "depth_km": 96,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdvzlb"
+    },
+    {
+      "id": "us7000u7ic",
+      "mag": 4.8,
+      "place": "149 km NW of Puerto Villamil, Ecuador",
+      "country": "Ecuador",
+      "time": "2026-12-21T00:06:19.993000+00:00",
+      "lat": -0.1152,
+      "lon": -92.0143,
+      "depth_km": 10,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ic"
+    },
+    {
+      "id": "aka2026zdvynp",
+      "mag": 2.4,
+      "place": "31 km NE of Manley Hot Springs, Alaska",
+      "country": "United States",
+      "time": "2026-12-21T00:06:08.692000+00:00",
+      "lat": 65.172,
+      "lon": -150.108,
+      "depth_km": 15,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdvynp"
+    },
+    {
+      "id": "nc75481386",
+      "mag": 1.41,
+      "place": "4 km SSW of San Juan Bautista, CA",
+      "country": "United States",
+      "time": "2026-12-21T00:05:37.590000+00:00",
+      "lat": 36.8148345947266,
+      "lon": -121.550331115723,
+      "depth_km": 6.69999980926514,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481386"
+    },
+    {
+      "id": "nc75481381",
+      "mag": 2.39,
+      "place": "13 km SE of Sunol, CA",
+      "country": "United States",
+      "time": "2026-12-20T23:56:11.340000+00:00",
+      "lat": 37.5241661071777,
+      "lon": -121.786003112793,
+      "depth_km": 2.69000005722046,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481381"
+    },
+    {
+      "id": "aka2026zdvjwa",
+      "mag": 2.1,
+      "place": "59 km NNE of Petersville, Alaska",
+      "country": "United States",
+      "time": "2026-12-20T23:49:14.324000+00:00",
+      "lat": 62.984,
+      "lon": -150.272,
+      "depth_km": 7.7,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdvjwa"
+    },
+    {
+      "id": "nc75481371",
+      "mag": 0.65,
+      "place": "7 km NW of The Geysers, CA",
+      "country": "United States",
+      "time": "2026-12-20T23:42:10.430000+00:00",
+      "lat": 38.8250007629395,
+      "lon": -122.81266784668,
+      "depth_km": 2.52999997138977,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481371"
+    },
+    {
+      "id": "hv75087277",
+      "mag": 2.33,
+      "place": "16 km SE of Waimea, Hawaii",
+      "country": "United States",
+      "time": "2026-12-20T23:35:48.840000+00:00",
+      "lat": 19.9300003051758,
+      "lon": -155.554992675781,
+      "depth_km": 16.0900001525879,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/hv75087277"
+    },
+    {
+      "id": "aka2026zdtvpg",
+      "mag": 2.1,
+      "place": "90 km WSW of Karluk, Alaska",
+      "country": "United States",
+      "time": "2026-12-20T23:02:48.917000+00:00",
+      "lat": 57.229,
+      "lon": -155.815,
+      "depth_km": 63.3,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdtvpg"
+    },
+    {
+      "id": "nc75481361",
+      "mag": 2.4,
+      "place": "10 km WSW of Williams, CA",
+      "country": "United States",
+      "time": "2026-12-20T22:57:26.140000+00:00",
+      "lat": 39.1203346252441,
+      "lon": -122.250831604004,
+      "depth_km": 25,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481361"
+    },
+    {
+      "id": "aka2026zdtqth",
+      "mag": 2.3,
+      "place": "56 km ENE of Pedro Bay, Alaska",
+      "country": "United States",
+      "time": "2026-12-20T22:57:18.913000+00:00",
+      "lat": 59.891,
+      "lon": -153.122,
+      "depth_km": 145,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdtqth"
+    },
+    {
+      "id": "us7000u7hy",
+      "mag": 4.4,
+      "place": "Banda Sea",
+      "country": "Open ocean / ridges",
+      "time": "2026-12-20T22:33:45.790000+00:00",
+      "lat": -6.429,
+      "lon": 129.1208,
+      "depth_km": 198.638,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7hy"
+    },
     {
       "id": "ci41592848",
       "mag": 2.4,
@@ -973,12 +1272,12 @@
     },
     {
       "id": "aka2026zdpwzg",
-      "mag": 3.5,
-      "place": "26 km SSE of Denali National Park, Alaska",
+      "mag": 3.4,
+      "place": "26 km S of Denali National Park, Alaska",
       "country": "United States",
-      "time": "2026-12-20T21:04:25.909000+00:00",
-      "lat": 63.31,
-      "lon": -151.614,
+      "time": "2026-12-20T21:04:26.445000+00:00",
+      "lat": 63.305,
+      "lon": -151.623,
       "depth_km": 5,
       "tsunami": false,
       "alert": null,
@@ -1011,14 +1310,27 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdpkwc"
     },
     {
+      "id": "us7000u7h9",
+      "mag": 4.3,
+      "place": "94 km E of Ollagüe, Chile",
+      "country": "Chile",
+      "time": "2026-12-20T20:42:27.499000+00:00",
+      "lat": -21.2464,
+      "lon": -67.3412,
+      "depth_km": 188.006,
+      "tsunami": false,
+      "alert": null,
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7h9"
+    },
+    {
       "id": "aka2026zdpctg",
       "mag": 3.7,
-      "place": "66 km N of Petersville, Alaska",
+      "place": "67 km N of Petersville, Alaska",
       "country": "United States",
-      "time": "2026-12-20T20:41:07.678000+00:00",
-      "lat": 63.091,
-      "lon": -150.743,
-      "depth_km": 123.5,
+      "time": "2026-12-20T20:41:07.658000+00:00",
+      "lat": 63.102,
+      "lon": -150.75,
+      "depth_km": 119.8,
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdpctg"
@@ -1206,17 +1518,17 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zdlhft"
     },
     {
-      "id": "us7000u7gw",
-      "mag": 3.4,
-      "place": "1 km WNW of Guaymate, Dominican Republic",
+      "id": "pr2026354000",
+      "mag": 3.72,
+      "place": "7 km S of Guaymate, Dominican Republic",
       "country": "Dominican Republic",
-      "time": "2026-12-20T18:45:02.275000+00:00",
-      "lat": 18.5908,
-      "lon": -68.9894,
-      "depth_km": 136.624,
+      "time": "2026-12-20T18:45:03.990000+00:00",
+      "lat": 18.5186,
+      "lon": -68.976,
+      "depth_km": 110,
       "tsunami": false,
       "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7gw"
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/pr2026354000"
     },
     {
       "id": "pr71541958",
@@ -3362,292 +3674,6 @@
       "tsunami": false,
       "alert": null,
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480871"
-    },
-    {
-      "id": "ci41592568",
-      "mag": 1.03,
-      "place": "2 km NNE of Frazier Park, CA",
-      "country": "United States",
-      "time": "2026-12-20T01:29:41.250000+00:00",
-      "lat": 34.8395,
-      "lon": -118.93617,
-      "depth_km": 8.23,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592568"
-    },
-    {
-      "id": "nc75480851",
-      "mag": 0.7,
-      "place": "6 km NW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-20T01:12:51.540000+00:00",
-      "lat": 38.8221664428711,
-      "lon": -122.799835205078,
-      "depth_km": 2.49000000953674,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480851"
-    },
-    {
-      "id": "us7000u7ci",
-      "mag": 5.8,
-      "place": "South Sandwich Islands region",
-      "country": "South Sandwich Islands",
-      "time": "2026-12-20T01:00:18.662000+00:00",
-      "lat": -60.9289,
-      "lon": -23.2279,
-      "depth_km": 10,
-      "tsunami": false,
-      "alert": "green",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ci"
-    },
-    {
-      "id": "ci41592560",
-      "mag": 0.93,
-      "place": "22 km ENE of Pine Valley, CA",
-      "country": "United States",
-      "time": "2026-12-20T00:56:18.480000+00:00",
-      "lat": 32.92667,
-      "lon": -116.3335,
-      "depth_km": 13.45,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592560"
-    },
-    {
-      "id": "ci41592552",
-      "mag": 1.67,
-      "place": "9 km WSW of Hermosa Beach, CA",
-      "country": "United States",
-      "time": "2026-12-20T00:48:30.590000+00:00",
-      "lat": 33.83817,
-      "lon": -118.49233,
-      "depth_km": 12.23,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592552"
-    },
-    {
-      "id": "ci10262886",
-      "mag": 1.48,
-      "place": "8 km WSW of Hermosa Beach, CA",
-      "country": "United States",
-      "time": "2026-12-20T00:48:03.810000+00:00",
-      "lat": 33.8345,
-      "lon": -118.479,
-      "depth_km": 12.55,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci10262886"
-    },
-    {
-      "id": "aka2026zcbcex",
-      "mag": 1.8,
-      "place": "58 km E of McCarthy, Alaska",
-      "country": "United States",
-      "time": "2026-12-20T00:40:57.357000+00:00",
-      "lat": 61.337,
-      "lon": -141.854,
-      "depth_km": 2,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zcbcex"
-    },
-    {
-      "id": "aka2026zcavqk",
-      "mag": 2.2,
-      "place": "51 km WNW of Valdez, Alaska",
-      "country": "United States",
-      "time": "2026-12-20T00:34:14.068000+00:00",
-      "lat": 61.368,
-      "lon": -147.165,
-      "depth_km": 18.6,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zcavqk"
-    },
-    {
-      "id": "us7000u7cg",
-      "mag": 4.8,
-      "place": "43 km S of Guisa, Cuba",
-      "country": "Cuba",
-      "time": "2026-12-20T00:32:44.682000+00:00",
-      "lat": 19.8674,
-      "lon": -76.6138,
-      "depth_km": 10,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7cg"
-    },
-    {
-      "id": "ci41592544",
-      "mag": 2.29,
-      "place": "27 km ENE of Pine Valley, CA",
-      "country": "United States",
-      "time": "2026-12-20T00:20:42.350000+00:00",
-      "lat": 32.87283,
-      "lon": -116.24333,
-      "depth_km": 8.86,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592544"
-    },
-    {
-      "id": "nc75480811",
-      "mag": 1.08,
-      "place": "6 km NW of The Geysers, CA",
-      "country": "United States",
-      "time": "2026-12-20T00:19:03.810000+00:00",
-      "lat": 38.8230018615723,
-      "lon": -122.80233001709,
-      "depth_km": 2.59999990463257,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480811"
-    },
-    {
-      "id": "aka2026zcaijg",
-      "mag": 2.1,
-      "place": "25 km SSE of Chickaloon, Alaska",
-      "country": "United States",
-      "time": "2026-12-20T00:18:09.516000+00:00",
-      "lat": 61.57,
-      "lon": -148.359,
-      "depth_km": 2.9,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zcaijg"
-    },
-    {
-      "id": "aka2026zcafpj",
-      "mag": 1.2,
-      "place": "18 km WSW of Salcha, Alaska",
-      "country": "United States",
-      "time": "2026-12-20T00:15:01.783000+00:00",
-      "lat": 64.451,
-      "lon": -147.242,
-      "depth_km": 12.1,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zcafpj"
-    },
-    {
-      "id": "aka2026zcacsn",
-      "mag": 1.5,
-      "place": "8 km ENE of Fox, Alaska",
-      "country": "United States",
-      "time": "2026-12-20T00:11:39.701000+00:00",
-      "lat": 64.98,
-      "lon": -147.444,
-      "depth_km": 5,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zcacsn"
-    },
-    {
-      "id": "us7000u7cb",
-      "mag": 3.3,
-      "place": "147 km WNW of Port Orford, Oregon",
-      "country": "United States",
-      "time": "2026-12-20T00:04:50.187000+00:00",
-      "lat": 43.0419,
-      "lon": -126.2546,
-      "depth_km": 10,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7cb"
-    },
-    {
-      "id": "aka2026zbzjqm",
-      "mag": 2.6,
-      "place": "32 km WNW of Karluk, Alaska",
-      "country": "United States",
-      "time": "2026-12-19T23:50:02.020000+00:00",
-      "lat": 57.706,
-      "lon": -154.943,
-      "depth_km": 69.2,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zbzjqm"
-    },
-    {
-      "id": "aka2026zbyvbw",
-      "mag": 2.3,
-      "place": "5 km W of Knik, Alaska",
-      "country": "United States",
-      "time": "2026-12-19T23:32:51.601000+00:00",
-      "lat": 61.466,
-      "lon": -149.835,
-      "depth_km": 29.3,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zbyvbw"
-    },
-    {
-      "id": "ci41592536",
-      "mag": 1.06,
-      "place": "6 km E of Borrego Springs, CA",
-      "country": "United States",
-      "time": "2026-12-19T23:29:54.390000+00:00",
-      "lat": 33.24883,
-      "lon": -116.3105,
-      "depth_km": 9.14,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592536"
-    },
-    {
-      "id": "aka2026zbyhqg",
-      "mag": 2.2,
-      "place": "12 km SE of Perryville, Alaska",
-      "country": "United States",
-      "time": "2026-12-19T23:17:23.043000+00:00",
-      "lat": 55.825,
-      "lon": -159.005,
-      "depth_km": 72.8,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zbyhqg"
-    },
-    {
-      "id": "ci41592528",
-      "mag": 2.11,
-      "place": "12 km WSW of Progreso, B.C., MX",
-      "country": "MX",
-      "time": "2026-12-19T23:16:18.820000+00:00",
-      "lat": 32.55667,
-      "lon": -115.706,
-      "depth_km": 7.46,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592528"
-    },
-    {
-      "id": "ci41592520",
-      "mag": 1.02,
-      "place": "8 km SW of Anza, CA",
-      "country": "United States",
-      "time": "2026-12-19T23:09:09.520000+00:00",
-      "lat": 33.51067,
-      "lon": -116.74067,
-      "depth_km": 4.11,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41592520"
-    },
-    {
-      "id": "aka2026zbxdhf",
-      "mag": 2.3,
-      "place": "44 km E of Denali National Park, Alaska",
-      "country": "United States",
-      "time": "2026-12-19T22:42:09.031000+00:00",
-      "lat": 63.577,
-      "lon": -150.828,
-      "depth_km": 5,
-      "tsunami": false,
-      "alert": null,
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zbxdhf"
     }
   ],
   "sources_ok": {
@@ -3656,34 +3682,24 @@
     "month": true
   },
   "us_weather_alerts": {
-    "active_count": 401,
+    "active_count": 513,
     "by_severity": {
-      "Moderate": 187,
-      "Severe": 79,
+      "Minor": 148,
+      "Severe": 99,
+      "Moderate": 252,
       "Extreme": 4,
-      "Minor": 120,
-      "Unknown": 11
+      "Unknown": 10
     },
     "top_alerts": [
       {
-        "id": "urn:oid:2.49.0.1.840.0.637d83f069f3fa7dbd6668ad8fc27ea6b4a06403.001.2",
-        "event": "Blizzard Warning",
+        "id": "AS-ID-a3e4573d-fb04-4470-9122-324ce40be10f",
+        "event": "Local Area Emergency",
         "severity": "Extreme",
-        "urgency": "Expected",
-        "area": "Western Arctic Coast",
-        "headline": "Blizzard Warning issued December 20 at 12:08PM AKST until December 24 at 10:00PM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-20T12:08:00-09:00",
-        "expires": "2026-12-21T07:00:00-09:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.a52160e940e03ce98231b8eaedd56d9ede926d04.003.2",
-        "event": "Blizzard Warning",
-        "severity": "Extreme",
-        "urgency": "Expected",
-        "area": "Shishmaref; Bering Strait Coast",
-        "headline": "Blizzard Warning issued December 20 at 11:44AM AKST until December 24 at 9:00AM AKST by NWS Fairbanks AK",
-        "sent": "2026-12-20T11:44:00-09:00",
-        "expires": "2026-12-21T06:45:00-09:00"
+        "urgency": "Immediate",
+        "area": "Latah County",
+        "headline": "Endangered Missing Person Alert",
+        "sent": "2026-12-20T17:05:27-07:00",
+        "expires": "2026-12-20T19:05:27-07:00"
       },
       {
         "id": "urn:oid:2.49.0.1.840.0.a52160e940e03ce98231b8eaedd56d9ede926d04.001.2",
@@ -3706,267 +3722,277 @@
         "expires": "2026-12-21T06:45:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Dripping Springs",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
+        "id": "urn:oid:2.49.0.1.840.0.a52160e940e03ce98231b8eaedd56d9ede926d04.003.2",
+        "event": "Blizzard Warning",
+        "severity": "Extreme",
+        "urgency": "Expected",
+        "area": "Shishmaref; Bering Strait Coast",
+        "headline": "Blizzard Warning issued December 20 at 11:44AM AKST until December 24 at 9:00AM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-20T11:44:00-09:00",
+        "expires": "2026-12-21T06:45:00-09:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northwest Pinal County",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Aguila Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.013.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northwest Valley; Buckeye/Avondale; Deer Valley; Central Phoenix; North Phoenix/Glendale; Scottsdale/Paradise Valley; East Valley; South Mountain/Ahwatukee; Southeast Valley/Queen Creek",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Southeast Yuma County; Gila River Valley; Tonopah Desert; Gila Bend; West Pinal County; Sonoran Desert Natl Monument",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Parker Valley; Palo Verde Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.012.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Kofa",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Superior; Apache Junction/Gold Canyon",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Central La Paz",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Imperial Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.014.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Cave Creek/New River; New River Mesa; Rio Verde/Salt River; Fountain Hills/East Mesa",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "San Carlos; Globe/Miami",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 24 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.3",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northwest Pinal County",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.005.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Northwest Pinal County",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Aguila Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.007.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Central La Paz",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "San Carlos; Globe/Miami",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.009.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Dripping Springs",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.008.1",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Superior; Apache Junction/Gold Canyon",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 23 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.010.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Parker Valley; Palo Verde Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.011.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Southeast Yuma County; Gila River Valley; Tonopah Desert; Gila Bend; West Pinal County; Sonoran Desert Natl Monument",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.004.3",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Aguila Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.001.2",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "Imperial Valley",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.be551ff6aebb25eb3443fba8e9d1dc1805528caa.006.3",
-        "event": "Freeze Watch",
-        "severity": "Severe",
-        "urgency": "Future",
-        "area": "San Carlos; Globe/Miami",
-        "headline": "Freeze Watch issued December 20 at 1:48PM PST until December 25 at 8:00AM PST by NWS Phoenix AZ",
-        "sent": "2026-12-20T13:48:00-08:00",
-        "expires": "2026-12-21T04:00:00-08:00"
-      },
-      {
-        "id": "urn:oid:2.49.0.1.840.0.d4e63eac0ba1900570cf57c4535417515593475d.001.2",
+        "id": "urn:oid:2.49.0.1.840.0.12b043c2af7279725c86cb8fbbffb2c7309ef179.004.1",
         "event": "High Wind Warning",
         "severity": "Severe",
         "urgency": "Expected",
-        "area": "Lower Garfield and Asotin Counties",
-        "headline": "High Wind Warning issued December 20 at 12:54PM PST until December 21 at 11:00AM PST by NWS Spokane WA",
-        "sent": "2026-12-20T12:54:00-08:00",
-        "expires": "2026-12-20T22:00:00-08:00"
+        "area": "Northern El Paso County/Monument Ridge/Rampart Range Below 7500 Ft; Colorado Springs Vicinity/Southern El Paso County/Rampart Range Below 7400 Ft; Pueblo Vicinity/Pueblo County Below 6300 Feet",
+        "headline": "High Wind Warning issued December 20 at 6:05PM MST until December 21 at 7:00PM MST by NWS Pueblo CO",
+        "sent": "2026-12-20T18:05:00-07:00",
+        "expires": "2026-12-21T02:15:00-07:00"
       },
       {
-        "id": "urn:oid:2.49.0.1.840.0.d4e63eac0ba1900570cf57c4535417515593475d.002.1",
+        "id": "urn:oid:2.49.0.1.840.0.12b043c2af7279725c86cb8fbbffb2c7309ef179.002.1",
         "event": "High Wind Warning",
         "severity": "Severe",
         "urgency": "Expected",
-        "area": "Northeast Blue Mountains",
-        "headline": "High Wind Warning issued December 20 at 12:54PM PST until December 21 at 11:00AM PST by NWS Spokane WA",
-        "sent": "2026-12-20T12:54:00-08:00",
-        "expires": "2026-12-20T22:00:00-08:00"
+        "area": "Del Norte Vicinity/Northern San Luis Valley Below 8500 Ft; Alamosa  Vicinity/Central San Luis Valley Below 8500 Ft; Southern San Luis Valley",
+        "headline": "High Wind Warning issued December 20 at 6:05PM MST until December 21 at 8:00PM MST by NWS Pueblo CO",
+        "sent": "2026-12-20T18:05:00-07:00",
+        "expires": "2026-12-21T02:15:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.12b043c2af7279725c86cb8fbbffb2c7309ef179.003.1",
+        "event": "High Wind Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Western/Central Fremont County Below 8500 Ft; Wet Mountain Valley Below 8500 Ft; Canon City Vicinity/Eastern Fremont County; Walsenburg Vicinity/Upper Huerfano River Basin Below 7500 Ft; Trinidad Vicinity/Western Las Animas County Below 7500 Ft",
+        "headline": "High Wind Warning issued December 20 at 6:05PM MST until December 21 at 8:00PM MST by NWS Pueblo CO",
+        "sent": "2026-12-20T18:05:00-07:00",
+        "expires": "2026-12-21T02:15:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.12b043c2af7279725c86cb8fbbffb2c7309ef179.001.1",
+        "event": "High Wind Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Northern Sangre de Cristo Mountains Between 8500 And 11000 Ft; Northern Sangre de Cristo Mountains above 11000 Ft; Southern Sangre De Cristo Mountains Between 7500 and 11000 Ft; Southern Sangre De Cristo Mountains Above 11000 Ft; Wet Mountains between 6300 and 10000Ft; Wet Mountains above 10000 Ft; Teller County/Rampart Range above 7500fT/Pike's Peak Between 7500 And 11000 Ft; Pikes Peak above 11000 Ft",
+        "headline": "High Wind Warning issued December 20 at 6:05PM MST until December 22 at 12:00AM MST by NWS Pueblo CO",
+        "sent": "2026-12-20T18:05:00-07:00",
+        "expires": "2026-12-21T02:15:00-07:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.004.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Jackson County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.006.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Central Douglas County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.005.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "South Central Siskiyou County; North Central and Southeast Siskiyou County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.001.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Western Siskiyou County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.003.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Eastern Curry County and Josephine County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.007.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Eastern Douglas County Foothills; South Central Oregon Cascades; Siskiyou Mountains and Southern Oregon Cascades",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.b1fa05331f4ed9957da0ceac000568e69a8a0bbc.002.1",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Central Siskiyou County",
+        "headline": "Winter Storm Warning issued December 20 at 4:57PM PST until December 22 at 4:00AM PST by NWS Medford OR",
+        "sent": "2026-12-20T16:57:00-08:00",
+        "expires": "2026-12-21T04:30:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0f12ffd794c49e2004cd122c432fc74a371ca884.014.2",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Southwest of Saint Lawrence Island from 15 to 100 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 20 at 3:49PM AKST until December 21 at 5:00PM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-20T15:49:00-09:00",
+        "expires": "2026-12-21T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0f12ffd794c49e2004cd122c432fc74a371ca884.016.1",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Kwemeluk Pass to Kwikpak Pass from 15 to 90 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 20 at 3:49PM AKST until December 21 at 5:00PM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-20T15:49:00-09:00",
+        "expires": "2026-12-21T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0f12ffd794c49e2004cd122c432fc74a371ca884.013.2",
+        "event": "Heavy Freezing Spray Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "Etolin Strait to Kwemeluk Pass from 15 to 90 NM",
+        "headline": "Heavy Freezing Spray Warning issued December 20 at 3:49PM AKST until December 21 at 5:00PM AKST by NWS Fairbanks AK",
+        "sent": "2026-12-20T15:49:00-09:00",
+        "expires": "2026-12-21T06:00:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ccd05d3c2be7572d4f7f7084e35ac38a6e585cf8.002.1",
+        "event": "Winter Storm Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "Kuskokwim Delta Coast and Nunivak Island; Western Capes; Northern Bristol Bay Coast",
+        "headline": "Winter Storm Watch issued December 20 at 3:39PM AKST until December 21 at 9:00PM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T15:39:00-09:00",
+        "expires": "2026-12-21T06:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.017.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Unalga Pass to Nikolski Pacific Side from 15 to 85 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 22 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.024.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Seguam to Adak Pacific Side out to 15 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 21 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.025.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Seguam to Adak Pacific Side from 15 to 75 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 21 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.021.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Nikolski to Seguam Pacific Side from 15 to 75 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 21 at 5:00PM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.020.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Nikolski to Seguam Pacfic Side out to 15 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 22 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.2397733dac3c6543d2f6787122a226ad0dd2a3e0.018.1",
+        "event": "Storm Warning",
+        "severity": "Severe",
+        "urgency": "Immediate",
+        "area": "Nikolski to Seguam Bering Side out to 15 NM",
+        "headline": "Storm Warning issued December 20 at 2:47PM AKST until December 22 at 5:00AM AKST by NWS Anchorage AK",
+        "sent": "2026-12-20T14:47:00-09:00",
+        "expires": "2026-12-21T04:15:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.38d10fe7c8ac8a281c2c9bf2a68308ee2e272d4a.002.1",
+        "event": "Winter Storm Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "City of Hyder",
+        "headline": "Winter Storm Watch issued December 20 at 2:17PM AKST until December 23 at 9:00AM AKST by NWS Juneau AK",
+        "sent": "2026-12-20T14:17:00-09:00",
+        "expires": "2026-12-21T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.38d10fe7c8ac8a281c2c9bf2a68308ee2e272d4a.001.1",
+        "event": "Winter Storm Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "Haines Borough and Klukwan",
+        "headline": "Winter Storm Watch issued December 20 at 2:17PM AKST until December 23 at 9:00AM AKST by NWS Juneau AK",
+        "sent": "2026-12-20T14:17:00-09:00",
+        "expires": "2026-12-21T02:30:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.0ec14879f94307ccf49eca2b821171275825116e.001.2",
+        "event": "Winter Storm Warning",
+        "severity": "Severe",
+        "urgency": "Expected",
+        "area": "South Washington Coast; Willapa and Wahkiakum Lowlands",
+        "headline": "Winter Storm Warning issued December 20 at 2:59PM PST until December 21 at 4:00AM PST by NWS Portland OR",
+        "sent": "2026-12-20T14:59:00-08:00",
+        "expires": "2026-12-21T04:00:00-08:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ed4290b203fd85a6dfcc6fa627b33da5402201ae.001.1",
+        "event": "High Wind Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "Glacier Bay; Eastern Chichagof Island; Cape Fairweather to Lisianski Strait; City and Borough of Sitka; Admiralty Island; City and Borough of Juneau; Petersburg Borough; Western Kupreanof and Kuiu Island; Prince of Wales Island; City and Borough of Wrangell; Ketchikan Gateway Borough; Annette Island",
+        "headline": "High Wind Watch issued December 20 at 1:39PM AKST until December 23 at 3:00PM AKST by NWS Juneau AK",
+        "sent": "2026-12-20T13:39:00-09:00",
+        "expires": "2026-12-21T01:45:00-09:00"
+      },
+      {
+        "id": "urn:oid:2.49.0.1.840.0.ed4290b203fd85a6dfcc6fa627b33da5402201ae.002.1",
+        "event": "High Wind Watch",
+        "severity": "Severe",
+        "urgency": "Future",
+        "area": "City and Borough of Yakutat",
+        "headline": "High Wind Watch issued December 20 at 1:39PM AKST until December 24 at 3:00AM AKST by NWS Juneau AK",
+        "sent": "2026-12-20T13:39:00-09:00",
+        "expires": "2026-12-21T01:45:00-09:00"
       }
     ],
     "unavailable": false
   },
-  "generated_at": "2026-12-20T22:33:40.413439+00:00"
+  "generated_at": "2026-12-21T01:35:28.197553+00:00"
 }
