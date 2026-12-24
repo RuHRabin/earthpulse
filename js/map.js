@@ -12,8 +12,9 @@
 // changes too, swap the `style:` URL below (or the whole layer) for
 // whatever's current -- everything else in this file (markers, popups,
 // legend) is independent of the basemap and doesn't need to change.
-import { fixed, localDigits, num, onLangChange, t } from "./i18n.js";
+import { fixed, getLang, localDigits, num, onLangChange, t } from "./i18n.js";
 import {
+  copyFromButton,
   escapeHtml,
   fetchJSON,
   formatDateTime,
@@ -24,6 +25,7 @@ import {
   magnitudeLegend,
   magnitudeRadius,
   magnitudeText,
+  pageUrl,
   pagerDescription,
   safeUrl,
   setUrlParams,
@@ -47,8 +49,14 @@ let lastQuakes = [];
 let hazardLayer = null;
 let plateLayer = null;
 let lastHazards = [];
+let significantQuakes = [];
 let playbackTime = null; // null = live; otherwise only quakes up to this moment
 const layersOn = new Set((getUrlParam("layers") || "").split(",").filter(Boolean));
+// Days shown. One day has every quake; longer periods have M4.5+ only, because
+// that is what the data file holds.
+let rangeDays = ["7", "30"].includes(getUrlParam("range")) ? Number(getUrlParam("range")) : 1;
+const rangeListeners = [];
+let linkedQuakeId = getUrlParam("quake"); // from a shared link, opened once
 let minMagnitude = parseFloat(getUrlParam("mapmag") || "0") || 0;
 
 // Called by app.js when the visitor flips the theme.
@@ -96,12 +104,15 @@ export function renderMap(data) {
       renderLegend();
     });
     attachMapControls();
+    attachPopupEvents();
   }
 
   lastQuakes = data.today_quakes || [];
+  significantQuakes = data.significant_recent || [];
   lastHazards = data.world_hazards?.events || [];
   drawMarkers();
   drawHazards();
+  openLinkedQuake();
 }
 
 // Called by playback.js. Pass null to go back to the live view.
@@ -111,10 +122,25 @@ export function setPlaybackTime(time) {
   if (map) drawMarkers();
 }
 
+export function getMapRange() {
+  return rangeDays;
+}
+
+export function onMapRangeChange(callback) {
+  rangeListeners.push(callback);
+}
+
+function quakesInRange() {
+  if (rangeDays === 1) return lastQuakes;
+  const since = Date.now() - rangeDays * 24 * 3600 * 1000;
+  return significantQuakes.filter((q) => new Date(q.time).getTime() >= since);
+}
+
 function drawMarkers() {
   markerLayer.clearLayers();
+  const quakes = quakesInRange();
   // Draw small quakes first so the big ones sit on top and stay clickable.
-  const visible = lastQuakes
+  const visible = quakes
     .filter((q) => q.lat != null && q.lon != null && (q.mag ?? 0) >= minMagnitude)
     .filter((q) => playbackTime === null || new Date(q.time).getTime() <= playbackTime)
     .sort((a, b) => (a.mag ?? 0) - (b.mag ?? 0));
@@ -130,7 +156,9 @@ function drawMarkers() {
       fillOpacity: playbackTime === null ? 0.55 : justHappened ? 0.9 : 0.25,
       weight: justHappened ? 3 : 1,
     });
-    marker.bindPopup(buildPopup(quake));
+    // The popup belongs to the map, not the marker, so it stays open when the
+    // markers are redrawn by the 5-minute refresh or a replay.
+    marker.on("click", () => openQuakePopup(quake));
     marker.bindTooltip(`${magnitudeText(quake.mag)} \u2014 ${escapeHtml(quake.place || t("unknown_location"))}`, {
       direction: "top",
       offset: [0, -4],
@@ -140,11 +168,11 @@ function drawMarkers() {
 
   const count = document.getElementById("map-count");
   if (count) {
-    const total = lastQuakes.length;
+    const total = quakes.length;
     count.textContent =
       minMagnitude > 0 || playbackTime !== null
         ? t("map_count_some", { n: num(visible.length), total: num(total) }) +
-          (minMagnitude > 0 ? ` (${t("mag_plus", { mag: localDigits(String(minMagnitude)) })})` : "")
+          (minMagnitude > 0 ? ` (${t("mag_plus", { mag: num(minMagnitude) })})` : "")
         : t("map_count_all", { total: num(total) });
   }
 }
@@ -163,6 +191,22 @@ function attachMapControls() {
       drawMarkers();
     });
   }
+  const range = document.getElementById("map-range");
+  range.value = String(rangeDays);
+  range.addEventListener("change", () => {
+    rangeDays = Number(range.value);
+    setUrlParams({ range: rangeDays === 1 ? "" : range.value });
+    rangeListeners.forEach((callback) => callback(rangeDays)); // ends any replay
+    drawMarkers();
+  });
+  document.getElementById("map-embed").addEventListener("click", (event) => {
+    const params = { embed: 1, lang: getLang() };
+    if (rangeDays !== 1) params.range = rangeDays;
+    if (minMagnitude) params.mapmag = minMagnitude;
+    if (layersOn.size) params.layers = [...layersOn].join(",");
+    const code = `<iframe src="${escapeHtml(pageUrl(params))}" title="EarthPulse" width="100%" height="560" style="border:0" loading="lazy"></iframe>`;
+    copyFromButton(event.currentTarget, code, "embed_copy");
+  });
   bindLayerToggle("layer-plates", "plates", drawPlates);
   bindLayerToggle("layer-hazards", "hazards", drawHazards);
   const reset = document.getElementById("map-reset-view");
@@ -251,17 +295,80 @@ function buildHazardPopup(hazard) {
     </div>`;
 }
 
+function openQuakePopup(quake) {
+  L.popup().setLatLng([quake.lat, quake.lon]).setContent(buildPopup(quake)).openOn(map);
+}
+
+// While a quake's popup is open the address bar links to that quake.
+function attachPopupEvents() {
+  const shareButton = (popup) => popup.getElement()?.querySelector("[data-share-quake]");
+  map.on("popupopen", ({ popup }) => {
+    const button = shareButton(popup);
+    if (!button) return;
+    const id = button.dataset.shareQuake;
+    setUrlParams({ quake: id });
+    button.addEventListener("click", () => copyFromButton(button, pageUrl({ quake: id }, "#map"), "copy_link"));
+  });
+  map.on("popupclose", () => setUrlParams({ quake: "" }));
+}
+
+function openLinkedQuake() {
+  const id = linkedQuakeId;
+  linkedQuakeId = null;
+  if (!id || !/^\w+$/.test(id)) return;
+  const quake = [...lastQuakes, ...significantQuakes].find((q) => q.id === id);
+  if (quake) {
+    focusQuake(quake);
+    return;
+  }
+  // Older than the data on this page, but USGS keeps every event.
+  L.popup()
+    .setLatLng(map.getCenter())
+    .setContent(
+      `<div class="map-popup"><div>${t("quake_gone")}</div><a href="https://earthquake.usgs.gov/earthquakes/eventpage/${id}" target="_blank" rel="noopener">${t("usgs_page")}</a></div>`
+    )
+    .openOn(map);
+}
+
+// Let the visitor choose a place with one click on the map. Calls back with
+// the place, or with nothing if they press Escape. Listens before Leaflet
+// does, so a click on an earthquake counts as a place too.
+export function pickPlace(callback) {
+  if (!map) return;
+  const container = map.getContainer();
+  document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "start" });
+  container.classList.add("picking");
+
+  const finish = (place) => {
+    container.classList.remove("picking");
+    container.removeEventListener("click", onClick, true);
+    document.removeEventListener("keydown", onKey);
+    callback(place);
+  };
+  const onKey = (event) => {
+    if (event.key === "Escape") finish(null);
+  };
+  const onClick = (event) => {
+    if (event.target.closest(".leaflet-control") || map.dragging.moved()) return;
+    event.stopPropagation();
+    const { lat, lng } = map.mouseEventToLatLng(event).wrap();
+    finish({ lat, lon: lng });
+  };
+  container.addEventListener("click", onClick, true);
+  document.addEventListener("keydown", onKey);
+}
+
 // Zoom to any quake (including 30-day ones not drawn on the 24h map) and open
 // its popup. Used by the table's "show on map" buttons and the Near-me list.
 export function focusQuake(quake) {
   if (!map || quake.lat == null || quake.lon == null) return;
   document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "start" });
   map.flyTo([quake.lat, quake.lon], Math.max(map.getZoom(), 5), { duration: 0.8 });
-  L.popup().setLatLng([quake.lat, quake.lon]).setContent(buildPopup(quake)).openOn(map);
+  openQuakePopup(quake);
 }
 
 // Show the visitor's location and the search radius used by the Near-me finder.
-export function showUserLocation(lat, lon, radiusKm) {
+export function showUserLocation(lat, lon, radiusKm, label) {
   if (!map) return;
   userLayer.clearLayers();
   L.circle([lat, lon], {
@@ -279,7 +386,7 @@ export function showUserLocation(lat, lon, radiusKm) {
     fillColor: "#3b82f6",
     fillOpacity: 1,
   })
-    .bindTooltip(t("you_are_here"))
+    .bindTooltip(label)
     .addTo(userLayer);
   map.fitBounds(L.latLng(lat, lon).toBounds(radiusKm * 2000), { maxZoom: 7 });
 }
@@ -302,6 +409,7 @@ function buildPopup(quake) {
       ${pagerDescription(quake.alert) ? `<div>${t("popup_impact", { level: t(`pager_${quake.alert}`), desc: pagerDescription(quake.alert) })}</div>` : ""}
       ${quake.tsunami ? `<div class="popup-tsunami">${t("tsunami_flag_set")}</div>` : ""}
       ${detailLink}
+      ${quake.id ? `<button type="button" class="text-button popup-share" data-share-quake="${escapeHtml(quake.id)}">${t("copy_link")}</button>` : ""}
     </div>`;
 }
 

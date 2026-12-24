@@ -11,6 +11,8 @@
       theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     }
     document.documentElement.setAttribute("data-theme", theme);
+    /* ?embed=1 shows only the map, for an <iframe> on another site. */
+    if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,6 +37,7 @@
 <link rel="alternate" type="application/atom+xml" title="EarthPulse: M6+ earthquakes" href="data/feed.xml" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -105,6 +108,10 @@
   </div>
 </div>
 
+<div class="stale-banner hidden" id="offline-banner" role="status">
+  <div class="container"><span data-i18n="offline">You're offline. This is the last data saved on this device.</span></div>
+</div>
+
 <div class="stale-banner hidden" id="stale-banner" role="status">
   <div class="container">
     <span data-stale-text></span>
@@ -127,11 +134,16 @@
   <section id="map" class="panel container">
     <div class="panel-header">
       <h2 data-i18n="map_title">Live earthquake map</h2>
-      <span class="panel-sub" data-i18n="map_sub">All earthquakes recorded in the past 24 hours</span>
+      <span class="panel-sub" data-i18n="map_sub">Choose a period, then select a circle for details</span>
     </div>
     <div class="map-toolbar">
       <label class="inline-field">
         <span data-i18n="map_show">Show</span>
+        <select id="map-range" aria-label="Period shown on the map" data-i18n-attr="aria-label:map_range_label">
+          <option value="1" data-i18n="range_1">Past 24 hours</option>
+          <option value="7" data-i18n="range_7">Past 7 days (M4.5+)</option>
+          <option value="30" data-i18n="range_30">Past 30 days (M4.5+)</option>
+        </select>
         <select id="map-mag-filter" aria-label="Minimum magnitude shown on the map" data-i18n-attr="aria-label:map_mag_label">
           <option value="0" data-i18n="mag_all">All magnitudes</option>
           <option value="2.5" data-i18n="mag_min_25">M2.5 and above</option>
@@ -142,6 +154,7 @@
       <label class="check-field"><input type="checkbox" id="layer-plates" /> <span data-i18n="layer_plates">Plate boundaries</span></label>
       <label class="check-field"><input type="checkbox" id="layer-hazards" /> <span data-i18n="layer_hazards">Other hazards</span></label>
       <button type="button" class="text-button" id="map-reset-view" data-i18n="map_reset">Reset view</button>
+      <button type="button" class="text-button" id="map-embed" title="Copy HTML that shows this map on your own site" data-i18n="embed_copy" data-i18n-attr="title:embed_copy_title">Copy embed code</button>
       <span class="map-count" id="map-count" aria-live="polite"></span>
     </div>
     <div id="quake-map" class="map-container" role="img" aria-label="World map showing recent earthquake locations sized and colored by magnitude" data-i18n-attr="aria-label:map_label"></div>
@@ -152,6 +165,7 @@
     </div>
     <div class="map-legend" id="map-legend"></div>
     <p class="map-hint" data-i18n="map_hint">Hover or tap a circle for details. Bigger, redder circles mean stronger earthquakes. Use the map's + / &minus; buttons to zoom.</p>
+    <p class="embed-credit"><a href="./" target="_blank" rel="noopener" data-i18n="embed_open">Open the full EarthPulse dashboard</a></p>
   </section>
 
   <section id="notify" class="panel container">
@@ -168,6 +182,7 @@
           <option value="7" data-i18n="mag_min_7">M7.0 and above</option>
         </select>
       </label>
+      <label class="check-field"><input type="checkbox" id="notify-tsunami" checked /> <span data-i18n="notify_tsunami">Serious tsunami messages too</span></label>
       <button type="button" class="text-button" id="notify-toggle" data-i18n="notify_on">Notify me</button>
       <a href="data/feed.xml" data-i18n="notify_feed">Atom feed of M6+ earthquakes</a>
     </div>
@@ -184,6 +199,7 @@
         <i class="ic ic-locate" style="--s:16px" aria-hidden="true"></i>
         <span data-i18n="nearby_locate">Use my location</span>
       </button>
+      <button type="button" class="text-button" id="nearby-pick" data-i18n="nearby_pick">Choose on the map</button>
       <label class="inline-field">
         <span data-i18n="nearby_within">Within</span>
         <select id="nearby-radius" aria-label="Search radius" data-i18n-attr="aria-label:nearby_radius_label">
@@ -260,6 +276,7 @@
       <span class="table-summary" id="table-summary" aria-live="polite"></span>
       <button type="button" class="text-button" id="clear-filters" disabled data-i18n="clear_filters">Clear filters</button>
       <button type="button" class="text-button" id="copy-link" title="Copy a link to this filtered view" data-i18n="copy_link" data-i18n-attr="title:copy_link_title">Copy link</button>
+      <button type="button" class="text-button" id="download-geojson" title="Download the rows shown for GIS software such as QGIS" data-i18n="download_geojson" data-i18n-attr="title:download_geojson_title">Download GeoJSON</button>
       <button type="button" class="text-button" id="download-csv" title="Download the rows shown as a CSV file" data-i18n="download_csv" data-i18n-attr="title:download_csv_title">Download CSV</button>
     </div>
     <div class="table-wrapper">
@@ -350,6 +367,18 @@
     </div>
   </section>
 
+  <section id="compare" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="compare_title">Compare two magnitudes</h2>
+      <span class="panel-sub" data-i18n="compare_sub">A small step on the scale is a big step in energy</span>
+    </div>
+    <div class="nearby-controls">
+      <label class="inline-field"><span data-i18n="compare_a">Magnitude</span> <input type="number" id="compare-a" min="0" max="10" step="0.1" value="7.8" inputmode="decimal" /></label>
+      <label class="inline-field"><span data-i18n="compare_b">compared with</span> <input type="number" id="compare-b" min="0" max="10" step="0.1" value="5.5" inputmode="decimal" /></label>
+    </div>
+    <p class="compare-result" id="compare-result" aria-live="polite"></p>
+  </section>
+
   <section id="safety" class="panel container">
     <div class="panel-header">
       <h2 data-i18n="safety_title">Earthquake safety &amp; preparedness</h2>
@@ -371,6 +400,17 @@
         <h3 data-i18n="safety_space_title">Secure your space</h3>
         <p data-i18n="safety_space">Anchor heavy furniture and shelving to the wall, and know where and how to shut off your gas, water, and electricity.</p>
       </div>
+    </div>
+    <div class="checklist">
+      <div class="panel-header">
+        <h3 data-i18n="checklist_title">Go-bag checklist</h3>
+        <span class="panel-sub" data-i18n="checklist_sub">Tick what you have packed. Saved only in this browser.</span>
+      </div>
+      <ul class="checklist-items" id="checklist-items"></ul>
+      <p class="checklist-foot">
+        <span id="checklist-progress" aria-live="polite"></span>
+        <button type="button" class="text-button" id="checklist-reset" data-i18n="checklist_reset">Start again</button>
+      </p>
     </div>
     <p class="disclaimer" data-i18n="disclaimer">EarthPulse is an awareness and education tool, refreshed every 15 minutes — it is not an official early-warning or emergency-alert system. In an emergency, follow guidance from your local emergency services and national agencies.</p>
   </section>

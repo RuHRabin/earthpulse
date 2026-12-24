@@ -460,7 +460,9 @@ export function initLang() {
   try {
     saved = localStorage.getItem(STORAGE_KEY);
   } catch (e) {}
-  setLang(saved === "en" ? "en" : "bn", false);
+  // The main dashboard shares this setting and has more languages: this page
+  // shows English to anyone who chose one it doesn't have.
+  setLang(saved && saved !== "bn" ? "en" : "bn", false);
   const button = document.getElementById("lang-toggle");
   if (button) button.addEventListener("click", () => setLang(lang === "bn" ? "en" : "bn"));
 }

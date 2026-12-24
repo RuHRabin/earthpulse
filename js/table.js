@@ -3,7 +3,9 @@
 // CSV export, and filters mirrored into the URL so a view can be shared.
 import { fixed, num, t } from "./i18n.js";
 import {
+  copyFromButton,
   downloadCSV,
+  downloadFile,
   escapeHtml,
   formatDateTime,
   getUrlParam,
@@ -93,6 +95,7 @@ function attachListenersOnce() {
   document.getElementById("country-filter").addEventListener("change", applyFilters);
   document.getElementById("clear-filters").addEventListener("click", clearFilters);
   document.getElementById("download-csv").addEventListener("click", exportCSV);
+  document.getElementById("download-geojson").addEventListener("click", exportGeoJSON);
   document.getElementById("copy-link").addEventListener("click", copyLink);
   document.getElementById("show-more").addEventListener("click", () => {
     shownCount += PAGE_SIZE;
@@ -177,6 +180,7 @@ function updateSummary(count, filtered) {
     : t("table_total", { total: num(total) });
   document.getElementById("clear-filters").disabled = !filtered;
   document.getElementById("download-csv").disabled = count === 0;
+  document.getElementById("download-geojson").disabled = count === 0;
 }
 
 function updateSortHeaders() {
@@ -252,16 +256,27 @@ function exportCSV() {
   ], visibleQuakes);
 }
 
-async function copyLink() {
-  const button = document.getElementById("copy-link");
+// GeoJSON opens directly in QGIS, geojson.io and most other mapping tools.
+function exportGeoJSON() {
+  const features = visibleQuakes
+    .filter((q) => q.lat != null && q.lon != null)
+    .map(({ id, lat, lon, ...properties }) => ({
+      type: "Feature",
+      id,
+      geometry: { type: "Point", coordinates: [lon, lat] },
+      properties,
+    }));
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadFile(
+    `earthpulse-significant-quakes-${stamp}.geojson`,
+    "application/geo+json",
+    JSON.stringify({ type: "FeatureCollection", features })
+  );
+}
+
+function copyLink() {
   const url = `${window.location.origin}${window.location.pathname}${window.location.search}#quakes`;
-  try {
-    await navigator.clipboard.writeText(url);
-    button.textContent = t("link_copied");
-  } catch (e) {
-    window.prompt(t("link_prompt"), url);
-  }
-  setTimeout(() => (button.textContent = t("copy_link")), 2000);
+  copyFromButton(document.getElementById("copy-link"), url, "copy_link");
 }
 
 function externalLinkIcon() {

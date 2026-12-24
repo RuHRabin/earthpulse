@@ -20,8 +20,8 @@ export function renderTsunami(data) {
     list.addEventListener("click", (event) => {
       const button = event.target.closest("[data-tsunami-id]");
       const message = button && messages.find((m) => m.id === button.dataset.tsunamiId);
-      // The popup's link is labelled as a USGS page; the bulletin has its own.
-      if (message) focusQuake({ ...message, url: null });
+      // Without the id and url, which the popup would take for a USGS event's.
+      if (message) focusQuake({ ...message, id: null, url: null });
     });
   }
 

@@ -269,7 +269,7 @@ img,
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.75rem;
   font-size: 0.9rem;
 }
 
@@ -461,6 +461,11 @@ img,
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.5rem;
+}
+
+/* Lets the charts shrink with the window, for example when a phone is turned. */
+.chart-card {
+  min-width: 0;
 }
 
 .chart-card h3 {
@@ -743,6 +748,7 @@ tbody tr:last-child td {
 
 /* ---------- Language picker ---------- */
 .lang-select {
+  max-width: 6.5rem;
   height: 2.1rem;
   padding: 0 0.4rem;
   background: var(--depth-900);
@@ -920,6 +926,8 @@ html[lang="bn"] :is(h1, h2, h3) {
 
 .inline-field {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   color: var(--ink-muted);
@@ -1457,6 +1465,131 @@ button.severity-pill[aria-pressed="true"] {
     margin-left: 0;
     max-width: none;
   }
+}
+
+/* ---------- Choosing a place on the map ---------- */
+.map-container.picking,
+.map-container.picking .leaflet-interactive {
+  cursor: crosshair;
+}
+
+.map-container.picking {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.popup-share {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+/* ---------- Compare magnitudes ---------- */
+.inline-field input[type="number"] {
+  width: 5.5rem;
+  background: var(--depth-800);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.compare-result {
+  margin-top: 1rem;
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+.compare-result strong {
+  color: var(--ink);
+}
+
+/* ---------- Go-bag checklist ---------- */
+.checklist {
+  margin-top: 2rem;
+}
+
+.checklist .panel-header {
+  margin-bottom: 0.75rem;
+}
+
+.checklist h3 {
+  font-size: 1.05rem;
+}
+
+.checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0 1.5rem;
+}
+
+.checklist-items label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checklist-items input {
+  accent-color: var(--signal);
+}
+
+.checklist-items input:checked + span {
+  color: var(--ink-dim);
+  text-decoration: line-through;
+}
+
+.checklist-foot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- Embedded map (?embed=1) ---------- */
+.embed-credit,
+html.embed body > :not(main),
+html.embed main > :not(#map),
+html.embed #map-embed,
+html.embed #map .panel-sub,
+html.embed .map-hint {
+  display: none;
+}
+
+html.embed .embed-credit {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+/* The map takes whatever height the frame leaves. */
+html.embed #map {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1rem;
+  border-top: none;
+  max-width: none;
+}
+
+html.embed .map-container {
+  flex: 1;
+  min-height: 180px;
+}
+
+html.embed .panel-header {
+  margin-bottom: 0.75rem;
 }
 
 /* ---------- Responsive ---------- */

@@ -15,6 +15,9 @@ import { renderHazards } from "./hazards.js";
 import { renderTsunami, tsunamiInForce } from "./tsunami.js";
 import { renderPlayback } from "./playback.js";
 import { renderNotify } from "./notify.js";
+import { renderCompare } from "./compare.js";
+import { renderChecklist } from "./checklist.js";
+import { initOffline } from "./offline.js";
 
 const DATA_URL = "data/latest.json";
 const HISTORY_URL = "data/history.csv";
@@ -138,6 +141,8 @@ onThemeChange((theme) => {
 
 // Everything the panels wrote themselves has to be written again.
 onLangChange(() => {
+  renderCompare();
+  renderChecklist();
   if (latestData) render(latestData);
   if (historyCSV) renderHistoryChart(historyCSV);
   if (errorKey) showError(errorKey);
@@ -179,7 +184,10 @@ document.addEventListener("visibilitychange", () => {
 
 // Pick the language first, so no panel is drawn in the wrong one.
 await initLang();
+renderCompare();
+renderChecklist();
 load();
+initOffline();
 setInterval(() => {
   lastLoad = Date.now();
   load();
