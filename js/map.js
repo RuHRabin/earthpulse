@@ -12,6 +12,7 @@
 // changes too, swap the `style:` URL below (or the whole layer) for
 // whatever's current -- everything else in this file (markers, popups,
 // legend) is independent of the basemap and doesn't need to change.
+import { fixed, localDigits, num, onLangChange, t } from "./i18n.js";
 import {
   escapeHtml,
   fetchJSON,
@@ -22,6 +23,7 @@ import {
   magnitudeDescription,
   magnitudeLegend,
   magnitudeRadius,
+  magnitudeText,
   pagerDescription,
   safeUrl,
   setUrlParams,
@@ -89,6 +91,10 @@ export function renderMap(data) {
     map.createPane("plates").style.zIndex = 390;
     map.getPane("plates").style.pointerEvents = "none";
     renderLegend();
+    onLangChange(() => {
+      map.closePopup(); // its text is in the old language
+      renderLegend();
+    });
     attachMapControls();
   }
 
@@ -125,7 +131,7 @@ function drawMarkers() {
       weight: justHappened ? 3 : 1,
     });
     marker.bindPopup(buildPopup(quake));
-    marker.bindTooltip(`M${quake.mag != null ? quake.mag.toFixed(1) : "?"} \u2014 ${escapeHtml(quake.place || "Unknown")}`, {
+    marker.bindTooltip(`${magnitudeText(quake.mag)} \u2014 ${escapeHtml(quake.place || t("unknown_location"))}`, {
       direction: "top",
       offset: [0, -4],
     });
@@ -137,8 +143,9 @@ function drawMarkers() {
     const total = lastQuakes.length;
     count.textContent =
       minMagnitude > 0 || playbackTime !== null
-        ? `Showing ${visible.length.toLocaleString()} of ${total.toLocaleString()} earthquakes${minMagnitude > 0 ? ` (M${minMagnitude}+)` : ""}`
-        : `Showing all ${total.toLocaleString()} earthquakes`;
+        ? t("map_count_some", { n: num(visible.length), total: num(total) }) +
+          (minMagnitude > 0 ? ` (${t("mag_plus", { mag: localDigits(String(minMagnitude)) })})` : "")
+        : t("map_count_all", { total: num(total) });
   }
 }
 
@@ -214,7 +221,7 @@ function drawHazards() {
         html: info.icon,
         iconSize: [26, 26],
       }),
-      alt: `${info.label}: ${hazard.name || hazard.country || "unnamed"}`,
+      alt: `${info.label}: ${hazard.name || hazard.country || t("unknown")}`,
     })
       .bindPopup(buildHazardPopup(hazard))
       .addTo(hazardLayer);
@@ -238,9 +245,9 @@ function buildHazardPopup(hazard) {
   return `
     <div class="map-popup">
       <strong>${escapeHtml(hazard.name || info.label)}</strong>
-      <div>${info.label}, ${escapeHtml(hazard.alert)} alert</div>
+      <div>${info.label}, ${escapeHtml(t(`hazard_level_${hazard.alert.toLowerCase()}`))}</div>
       ${hazard.severity_text ? `<div class="popup-desc">${escapeHtml(hazard.severity_text)}</div>` : ""}
-      ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">GDACS report</a>` : ""}
+      ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${t("hazard_report")}</a>` : ""}
     </div>`;
 }
 
@@ -272,7 +279,7 @@ export function showUserLocation(lat, lon, radiusKm) {
     fillColor: "#3b82f6",
     fillOpacity: 1,
   })
-    .bindTooltip("You are here (approximate)")
+    .bindTooltip(t("you_are_here"))
     .addTo(userLayer);
   map.fitBounds(L.latLng(lat, lon).toBounds(radiusKm * 2000), { maxZoom: 7 });
 }
@@ -282,19 +289,18 @@ export function clearUserLocation() {
 }
 
 function buildPopup(quake) {
-  const magText = quake.mag != null ? quake.mag.toFixed(1) : "?";
-  const depthText = quake.depth_km != null ? `${quake.depth_km.toFixed(1)} km` : "\u2014";
+  const depthText = quake.depth_km != null ? t("km", { n: fixed(quake.depth_km) }) : "\u2014";
   const detailLink = quake.url
-    ? `<a href="${quake.url}" target="_blank" rel="noopener">USGS event page</a>`
+    ? `<a href="${quake.url}" target="_blank" rel="noopener">${t("usgs_page")}</a>`
     : "";
   return `
     <div class="map-popup">
-      <strong>M${magText}</strong> \u2014 ${escapeHtml(quake.place || "Unknown location")}
+      <strong>${magnitudeText(quake.mag)}</strong> \u2014 ${escapeHtml(quake.place || t("unknown_location"))}
       <div class="popup-desc">${magnitudeDescription(quake.mag)}</div>
-      <div>Depth: ${depthText}${quake.depth_km >= 300 ? " (deep \u2014 usually much less shaking at the surface)" : ""}</div>
+      <div>${t("popup_depth", { depth: depthText })}${quake.depth_km >= 300 ? ` ${t("popup_deep")}` : ""}</div>
       <div>${formatDateTime(quake.time)} (${timeAgo(quake.time)})</div>
-      ${pagerDescription(quake.alert) ? `<div>USGS impact estimate: ${quake.alert} (${pagerDescription(quake.alert)})</div>` : ""}
-      ${quake.tsunami ? '<div class="popup-tsunami">Tsunami flag set</div>' : ""}
+      ${pagerDescription(quake.alert) ? `<div>${t("popup_impact", { level: t(`pager_${quake.alert}`), desc: pagerDescription(quake.alert) })}</div>` : ""}
+      ${quake.tsunami ? `<div class="popup-tsunami">${t("tsunami_flag_set")}</div>` : ""}
       ${detailLink}
     </div>`;
 }
@@ -304,7 +310,7 @@ function renderLegend() {
   legend.innerHTML = magnitudeLegend()
     .map(
       (band) =>
-        `<span class="legend-item"><span class="legend-dot" style="background:${band.color}"></span>M${band.label}</span>`
+        `<span class="legend-item"><span class="legend-dot" style="background:${band.color}"></span>${t("mag", { mag: escapeHtml(localDigits(band.label)) })}</span>`
     )
     .join("");
 }

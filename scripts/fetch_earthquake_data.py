@@ -3,8 +3,8 @@
 EarthPulse data pipeline
 =========================
 Fetches live earthquake data from the USGS Earthquake Hazards Program and
-active severe weather alerts from the US National Weather Service, plus
-cyclones, floods, volcanoes, wildfires and droughts from GDACS, then writes a
+active severe weather alerts from the US National Weather Service, tsunami
+messages from the US Tsunami Warning Centers, plus cyclones, floods, volcanoes, wildfires and droughts from GDACS, then writes a
 compact summary JSON that the static frontend reads directly, and an Atom feed
 of M6+ earthquakes that anyone can subscribe to.
 
@@ -24,6 +24,7 @@ files automatically -- no separate deploy step is required.
 from __future__ import annotations
 
 import csv
+import html
 import json
 import os
 import re
@@ -34,6 +35,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
@@ -43,6 +45,7 @@ USGS_DAY_ALL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_da
 USGS_WEEK_M25 = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson"
 USGS_MONTH_M45 = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson"
 NWS_ACTIVE_ALERTS = "https://api.weather.gov/alerts/active?status=actual&message_type=alert"
+TSUNAMI_SITE = "https://www.tsunami.gov"
 GDACS_SEARCH = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
 
 # NWS asks every consumer to identify itself with a descriptive User-Agent.
@@ -69,14 +72,27 @@ HAZARD_SEARCH_DAYS = 30
 HAZARD_RECENT_DAYS = 7
 HAZARD_LIMIT = 60
 
+# The two US Tsunami Warning Centers, and the bulletins ("products") each one
+# publishes. A single earthquake can produce several, for different coasts.
+TSUNAMI_CENTRES = {
+    "ntwc": ("PAAQ", ("WEAK51", "WEAK53", "WEXX32")),
+    "ptwc": ("PHEB", ("WEPA40", "WEPA42", "WECA40", "WECA41", "WECA42", "WECA43",
+                      "WEHW40", "WEHW42", "WEGM40", "WEGM42", "WEZS40", "WEZS42")),
+}
+# Threat messages for other countries. They carry no level, only a headline.
+TSUNAMI_INTERNATIONAL = ("WEPA40", "WECA41")
+TSUNAMI_RECENT_DAYS = 7
+# Most serious first.
+TSUNAMI_LEVELS = ("warning", "threat", "advisory", "watch", "cancellation", "information")
+
 MAGNITUDE_BUCKETS = ["<3", "3-4", "4-5", "5-6", "6-7", "7+"]
 
 
 # ---------------------------------------------------------------------------
 # Networking
 # ---------------------------------------------------------------------------
-def fetch_json(url: str) -> dict | None:
-    """GET a URL and parse it as JSON, retrying on transient failures.
+def fetch(url: str, parse, accept: str):
+    """GET a URL and parse the text, retrying on transient failures.
 
     Returns None (rather than raising) on final failure so a single flaky
     source never crashes the whole pipeline -- the caller decides how to
@@ -87,10 +103,10 @@ def fetch_json(url: str) -> dict | None:
         try:
             request = urllib.request.Request(
                 url,
-                headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                headers={"User-Agent": USER_AGENT, "Accept": accept},
             )
             with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-                return json.loads(response.read().decode("utf-8"))
+                return parse(response.read().decode("utf-8", "replace"))
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError,
                 json.JSONDecodeError, OSError) as error:
             last_error = error
@@ -100,6 +116,14 @@ def fetch_json(url: str) -> dict | None:
                 time.sleep(2 * attempt)
     print(f"[error] giving up on {url}: {last_error}", file=sys.stderr)
     return None
+
+
+def fetch_json(url: str) -> dict | None:
+    return fetch(url, json.loads, "application/json")
+
+
+def fetch_text(url: str) -> str | None:
+    return fetch(url, str, "*/*")
 
 
 # ---------------------------------------------------------------------------
@@ -370,6 +394,149 @@ def build_alerts_summary(alerts_geo: dict | None) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Tsunami messages (US Tsunami Warning Centers, NOAA)
+# ---------------------------------------------------------------------------
+# Each centre has an Atom feed, but it only ever holds the centre's very last
+# bulletin. When PTWC sends a threat message for the Pacific and, a minute later,
+# an "information" statement for Guam, the feed shows just the harmless one. So
+# this reads the latest bulletin of every product instead (the files behind the
+# tsunami.gov map), and uses the feed only to catch products not listed above.
+#
+# When something is unclear it is shown at the higher level, never the lower.
+def tsunami_level(category: str) -> str:
+    category = category.strip().lower()
+    return category if category in TSUNAMI_LEVELS else "threat"
+
+
+def threat_message_level(bulletin: str | None) -> str:
+    """Level of an international threat message, from its "...HEADLINE..." line."""
+    match = re.search(r"^\s*\.\.\.(.+?)\.\.\.\s*$", bulletin or "", re.MULTILINE)
+    headline = match[1].upper() if match else ""
+    if "FINAL" in headline or "CANCEL" in headline:
+        return "cancellation"
+    return "information" if "INFORMATION" in headline else "threat"
+
+
+def tidy_place(place: str) -> str:
+    """PTWC writes in capitals: "ABOUT 16 MILES EAST OF GUGUAN"."""
+    place = " ".join(html.unescape(place).split())
+    if not place.isupper():
+        return place
+    place = re.sub(r"\b(About|Miles?|Of|The|And|Near|Off|Coast|(?:North|South)?(?:East|West)?)\b",
+                   lambda word: word[0].lower(), place.title())
+    return place[:1].upper() + place[1:]
+
+
+def tsunami_time(value: str | None) -> str | None:
+    """The files write both "2026-11-30T05:00:48Z" and "2026-11-30T03:07:41 UTC"."""
+    match = re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", value or "")
+    return f"{match[0]}+00:00" if match else None
+
+
+def to_float(value: str | None) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_tsunami_product(text: str, centre: str, product: str) -> dict | None:
+    """The latest bulletin of one product. The file is JavaScript, not JSON."""
+    def field(name):
+        match = re.search(rf'"{name}"\s*:\s*(?:"([^"]*)"|([-\d.]+))', text)
+        return (match[1] or match[2]) if match else None
+
+    issued, event_dir = tsunami_time(field("bulletinIssueTime")), field("eventDir")
+    if not issued or not event_dir or not re.fullmatch(r"/events/[\w/]+/", event_dir):
+        return None
+
+    levels = [tsunami_level(c) for c in re.findall(r'"category"\s*:\s*"([^"]*)"', text)]
+    level = min(levels, key=TSUNAMI_LEVELS.index) if levels else "threat"
+    headline = re.sub(r"<!\[CDATA\[|\]\]>", "", html.unescape(field("headline") or "")).strip(" .") or None
+    if level == "information" or (headline and headline.isupper()):
+        headline = None  # only "This is a Tsunami Information Statement", or the like
+    depth = to_float(field("eventDepth"))
+    return {
+        "id": f"{centre}-{field('twcEventID')}",
+        "centre": centre,
+        "level": level,
+        "place": tidy_place(field("quakeLocation") or "") or None,
+        "mag": to_float(field("eventMagnitude")),
+        "time": tsunami_time(field("originTime")),
+        "issued": issued,
+        "lat": to_float(field("eventLat")),
+        "lon": to_float(field("eventLon")),
+        "depth_km": depth if field("eventDepthType") == "kilometers" else None,
+        "headline": headline,
+        "url": f"{TSUNAMI_SITE}{event_dir}{product}.txt",
+    }
+
+
+def parse_tsunami_feed(text: str, centre: str) -> dict | None:
+    """The single entry of a centre's Atom feed."""
+    def find(pattern):
+        match = re.search(pattern, text, re.DOTALL)
+        return match[1].strip() if match else None
+
+    issued = tsunami_time(find(r"<entry>.*?<updated>(.*?)</updated>"))
+    url = find(r'title="Bulletin" href="(https://www\.tsunami\.gov/events/[^"]+)"')
+    if not issued or not url:
+        return None
+    return {
+        "id": f"{centre}-{url.split('/')[-4]}",
+        "centre": centre,
+        "level": tsunami_level(find(r"Category:</strong>([^<]*)") or ""),
+        "place": tidy_place(find(r"<entry>.*?<title>(.*?)</title>") or "") or None,
+        "mag": to_float(find(r"Magnitude:\s*</strong>\s*([\d.]+)")),
+        "time": None,
+        "issued": issued,
+        "lat": to_float(find(r"<geo:lat>(.*?)</geo:lat>")),
+        "lon": to_float(find(r"<geo:long>(.*?)</geo:long>")),
+        "depth_km": None,
+        "headline": None,
+        "url": url,
+    }
+
+
+def fetch_tsunami_messages(now: datetime) -> dict:
+    """Recent messages, one per centre and earthquake, plus the centres that
+    could not be read completely (so the page never says "nothing" by mistake)."""
+    cutoff = (now - timedelta(days=TSUNAMI_RECENT_DAYS)).isoformat()
+    jobs = [(centre, code, product) for centre, (code, products) in TSUNAMI_CENTRES.items()
+            for product in (None, *products)]
+
+    def read(job):
+        centre, code, product = job
+        if product is None:
+            text = fetch_text(f"{TSUNAMI_SITE}/events/xml/{code}Atom.xml")
+            return parse_tsunami_feed(text, centre) if text else None
+        text = fetch_text(f"{TSUNAMI_SITE}/events/js/{code}{product}.js")
+        message = parse_tsunami_product(text, centre, product) if text else None
+        if message and product in TSUNAMI_INTERNATIONAL and message["issued"] >= cutoff:
+            message["level"] = threat_message_level(fetch_text(message["url"]))
+        return message
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(read, jobs))
+
+    events: dict[str, dict] = {}
+    for (centre, _, product), message in zip(jobs, results):
+        if message is None or message["issued"] < cutoff:
+            continue
+        if product is None and message["url"].split("/")[-2] in TSUNAMI_CENTRES[centre][1]:
+            continue  # the product's own file says more
+        current = events.get(message["id"])
+        rank = TSUNAMI_LEVELS.index
+        if current is None or rank(message["level"]) < rank(current["level"]):
+            events[message["id"]] = message
+
+    return {
+        "messages": sorted(events.values(), key=lambda m: m["issued"], reverse=True),
+        "unavailable": sorted({job[0] for job, message in zip(jobs, results) if message is None}),
+    }
+
+
+# ---------------------------------------------------------------------------
 # Other natural hazards worldwide (GDACS: a UN / European Commission service)
 # ---------------------------------------------------------------------------
 def gdacs_url(now: datetime, types: tuple[str, ...], levels: tuple[str, ...]) -> str:
@@ -543,6 +710,9 @@ def main() -> int:
     summary["us_weather_alerts"] = build_alerts_summary(alerts_geo)
 
     now = datetime.now(timezone.utc)
+    print("Fetching tsunami messages...")
+    summary["tsunami"] = fetch_tsunami_messages(now)
+
     print("Fetching GDACS worldwide hazard events...")
     summary["world_hazards"] = build_hazards_summary(fetch_hazards(now), now)
 

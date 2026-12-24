@@ -43,8 +43,8 @@
   --map-bg: #1a2029;
   color-scheme: dark;
 
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
 
   --container: 1180px;
   --radius: 4px;
@@ -269,11 +269,12 @@ img,
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.9rem;
   font-size: 0.9rem;
 }
 
 .site-nav a {
+  white-space: nowrap;
   color: var(--ink-muted);
 }
 
@@ -710,6 +711,7 @@ tbody tr:last-child td {
 /* ---------- Theme toggle ---------- */
 .theme-toggle {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 2.1rem;
@@ -737,6 +739,33 @@ tbody tr:last-child td {
 
 :root[data-theme="light"] .theme-toggle .icon-moon {
   display: none;
+}
+
+/* ---------- Language picker ---------- */
+.lang-select {
+  height: 2.1rem;
+  padding: 0 0.4rem;
+  background: var(--depth-900);
+  color: var(--ink-muted);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.lang-select:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
+}
+
+/* Bangla letters are taller than Latin ones and need more room between lines. */
+html[lang="bn"] body {
+  line-height: 1.75;
+}
+
+html[lang="bn"] :is(h1, h2, h3) {
+  line-height: 1.4;
 }
 
 /* ---------- Countries / regions ---------- */
@@ -1327,6 +1356,20 @@ button.severity-pill[aria-pressed="true"] {
 .pager-orange { --level: var(--band-4); }
 .pager-red { --level: var(--band-6); }
 
+/* ---------- Tsunami messages ---------- */
+.tsunami-row {
+  grid-template-columns: 2.6rem 1fr auto;
+}
+
+.tsunami-row .mag-badge {
+  align-self: start;
+}
+
+.tsunami-warning { --level: var(--band-6); }
+.tsunami-threat { --level: var(--band-5); }
+.tsunami-advisory { --level: var(--band-4); }
+.tsunami-watch { --level: var(--band-3); }
+
 /* ---------- Magnitude guide ---------- */
 .guide-grid {
   display: grid;
@@ -1425,9 +1468,6 @@ button.severity-pill[aria-pressed="true"] {
 }
 
 @media (max-width: 860px) {
-  .site-nav {
-    gap: 1rem;
-  }
   .charts-panel {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1444,7 +1484,8 @@ button.severity-pill[aria-pressed="true"] {
 }
 
 @media (max-width: 560px) {
-  .header-inner {
+  .header-inner,
+  .site-nav {
     gap: 0.75rem;
   }
   .live-indicator span:last-child {
@@ -1462,5 +1503,16 @@ button.severity-pill[aria-pressed="true"] {
   .playback input {
     order: 1;
     flex-basis: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner,
+  .site-nav {
+    gap: 0.5rem;
+  }
+  .live-indicator,
+  .brand-icon {
+    display: none;
   }
 }

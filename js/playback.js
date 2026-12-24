@@ -1,6 +1,7 @@
 // playback.js -- replays the past 24 hours on the map: press play (or drag the
 // slider) and quakes appear in the order they happened. Only the controls live
 // here; map.js decides which markers to draw for a given moment.
+import { locale, onLangChange, t } from "./i18n.js";
 import { setPlaybackTime } from "./map.js";
 
 const WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -28,6 +29,10 @@ export function renderPlayback(data) {
       update();
     });
     button.addEventListener("click", () => (timer ? stop() : play()));
+    onLangChange(() => {
+      showButton();
+      update();
+    });
   }
   // Don't shift the clock under someone who is part-way through a replay.
   if (atLive() || !end) end = generated;
@@ -42,31 +47,31 @@ function atLive() {
 function play() {
   const slider = document.getElementById("playback-slider");
   if (atLive()) slider.value = "0";
-  setButton("Pause");
   update();
   timer = setInterval(() => {
     slider.value = String(Number(slider.value) + 1);
     if (atLive()) stop();
     update();
   }, FRAME_MS);
+  showButton();
 }
 
 function stop() {
   clearInterval(timer);
   timer = null;
-  setButton("Replay 24 hours");
+  showButton();
 }
 
-function setButton(label) {
-  document.getElementById("playback-toggle").textContent = label;
+function showButton() {
+  document.getElementById("playback-toggle").textContent = t(timer ? "playback_pause" : "playback_play");
 }
 
 function update() {
   const slider = document.getElementById("playback-slider");
   const time = end - (Number(slider.max) - Number(slider.value)) * STEP_MS;
   const label = atLive()
-    ? "Now"
-    : new Date(time).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    ? t("playback_now")
+    : new Date(time).toLocaleString(locale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
   document.getElementById("playback-time").textContent = label;
   slider.setAttribute("aria-valuetext", label);
   setPlaybackTime(atLive() ? null : time);

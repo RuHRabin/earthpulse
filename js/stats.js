@@ -1,30 +1,31 @@
 // stats.js -- the instrument-readout strip at the top of the page, and the
 // live-status pulse in the header.
-import { escapeHtml, timeAgo } from "./utils.js";
+import { fixed, num, t } from "./i18n.js";
+import { escapeHtml, magnitudeText, timeAgo } from "./utils.js";
 
 let liveIntervalId = null;
 
 export function renderStats(data) {
   const grid = document.getElementById("stats-grid");
   const items = [
-    { value: formatCount(data.counts?.today), label: "earthquakes today" },
-    { value: formatCount(data.counts?.week), label: "earthquakes this week" },
+    { value: num(data.counts?.today), label: t("stat_today") },
+    { value: num(data.counts?.week), label: t("stat_week") },
     {
-      value: data.strongest_today ? `M${data.strongest_today.mag.toFixed(1)}` : "\u2014",
-      label: "strongest today",
+      value: data.strongest_today ? magnitudeText(data.strongest_today.mag) : "\u2014",
+      label: t("stat_strongest"),
       sub: data.strongest_today?.place,
     },
     {
-      value: formatCount(data.countries_week_total),
-      label: "countries & regions this week",
+      value: num(data.countries_week_total),
+      label: escapeHtml(t("stat_countries")),
     },
     {
-      value: data.avg_magnitude_today != null ? data.avg_magnitude_today.toFixed(2) : "\u2014",
-      label: "average magnitude today",
+      value: data.avg_magnitude_today != null ? fixed(data.avg_magnitude_today, 2) : "\u2014",
+      label: t("stat_average"),
     },
     {
-      value: formatCount(data.us_weather_alerts?.active_count),
-      label: "active US weather alerts",
+      value: num(data.us_weather_alerts?.active_count),
+      label: t("stat_alerts"),
     },
   ];
 
@@ -52,7 +53,7 @@ export function updateLiveIndicator(data) {
 
   if (!data.generated_at) {
     banner.classList.remove("hidden");
-    text.textContent = "Awaiting first sync";
+    text.textContent = t("awaiting_sync");
     dot.classList.add("dot-pending");
     return;
   }
@@ -61,13 +62,8 @@ export function updateLiveIndicator(data) {
   dot.classList.remove("dot-pending");
   const generatedAt = data.generated_at;
   const refresh = () => {
-    text.textContent = `Updated ${timeAgo(generatedAt)}`;
+    text.textContent = t("updated", { when: timeAgo(generatedAt) });
   };
   refresh();
   liveIntervalId = setInterval(refresh, 30000);
-}
-
-function formatCount(value) {
-  if (value == null) return "\u2014";
-  return value.toLocaleString();
 }

@@ -1,5 +1,6 @@
 // alerts.js -- active US severe weather alerts panel (National Weather
 // Service). Regional by nature -- NWS only covers the United States.
+import { num, t } from "./i18n.js";
 import { escapeHtml, formatDateTime, timeAgo } from "./utils.js";
 
 let currentAlerts = null;
@@ -33,13 +34,13 @@ export function renderAlerts(data) {
 
   if (!alerts || alerts.unavailable) {
     controls.classList.add("hidden");
-    container.innerHTML = `<p class="empty-state">Weather alert data is temporarily unavailable. Check <a href="https://www.weather.gov/alerts" target="_blank" rel="noopener">weather.gov/alerts</a> directly.</p>`;
+    container.innerHTML = `<p class="empty-state">${t("alerts_unavailable")}</p>`;
     return;
   }
 
   if (!alerts.active_count) {
     controls.classList.add("hidden");
-    container.innerHTML = `<p class="empty-state">No active severe weather alerts in the US right now.</p>`;
+    container.innerHTML = `<p class="empty-state">${t("alerts_none")}</p>`;
     return;
   }
 
@@ -70,7 +71,7 @@ function renderSummary() {
   document.getElementById("alerts-severity").innerHTML = entries
     .map(
       ([severity, count]) =>
-        `<button type="button" class="severity-pill" data-severity="${escapeHtml(severity)}" aria-pressed="${activeSeverity === severity}" style="border-color:${colorFor(severity)}" title="Show only ${escapeHtml(severity)} alerts"><span class="severity-dot" style="background:${colorFor(severity)}"></span>${escapeHtml(severity)}: ${count}</button>`
+        `<button type="button" class="severity-pill" data-severity="${escapeHtml(severity)}" aria-pressed="${activeSeverity === severity}" style="border-color:${colorFor(severity)}" title="${escapeHtml(t("severity_only", { severity: severityLabel(severity) }))}"><span class="severity-dot" style="background:${colorFor(severity)}"></span>${escapeHtml(severityLabel(severity))}: ${num(count)}</button>`
     )
     .join("");
 }
@@ -85,10 +86,10 @@ function renderList() {
       (!search || `${a.event || ""} ${a.area || ""} ${a.headline || ""}`.toLowerCase().includes(search))
   );
 
-  const note = `<p class="alerts-note">Showing ${filtered.length} of the ${top.length} most severe alerts (${currentAlerts.active_count.toLocaleString()} active in total). Full list at <a href="https://www.weather.gov/alerts" target="_blank" rel="noopener">weather.gov/alerts</a>.</p>`;
+  const note = `<p class="alerts-note">${t("alerts_note", { n: num(filtered.length), top: num(top.length), total: num(currentAlerts.active_count) })}</p>`;
 
   if (!filtered.length) {
-    container.innerHTML = `<p class="empty-state">No alerts among the most severe ${top.length} match your filters.</p>${note}`;
+    container.innerHTML = `<p class="empty-state">${t("alerts_no_match", { n: num(top.length) })}</p>${note}`;
     return;
   }
 
@@ -99,9 +100,9 @@ function renderList() {
         : "";
       return `
       <div class="alert-item">
-        <span class="alert-severity" style="background:${colorFor(alert.severity)};color:${textColorFor(alert.severity)}">${escapeHtml(alert.severity || "Unknown")}</span>
+        <span class="alert-severity" style="background:${colorFor(alert.severity)};color:${textColorFor(alert.severity)}">${escapeHtml(severityLabel(alert.severity))}</span>
         <div class="alert-body">
-          <strong>${escapeHtml(alert.event || "Alert")}</strong>${expires}
+          <strong>${escapeHtml(alert.event || t("alert_generic"))}</strong>${expires}
           <p>${escapeHtml(alert.area || "")}</p>
           ${alert.headline ? `<p class="alert-headline">${escapeHtml(alert.headline)}</p>` : ""}
         </div>
@@ -115,9 +116,18 @@ function renderList() {
 function expiryText(iso) {
   const ms = new Date(iso).getTime() - Date.now();
   if (!Number.isFinite(ms)) return "";
-  if (ms <= 0) return `expired ${timeAgo(iso)}`;
+  if (ms <= 0) return t("alert_expired", { when: timeAgo(iso) });
   const hours = Math.round(ms / 3600000);
-  return hours < 1 ? "expires within the hour" : hours < 48 ? `expires in ${hours}h` : `expires in ${Math.round(hours / 24)}d`;
+  return hours < 1
+    ? t("alert_expires_soon")
+    : hours < 48
+      ? t("alert_expires_hours", { n: num(hours) })
+      : t("alert_expires_days", { n: num(Math.round(hours / 24)) });
+}
+
+function severityLabel(severity) {
+  const known = SEVERITY_COLOR[severity] ? severity : "Unknown";
+  return t(`severity_${known.toLowerCase()}`);
 }
 
 function colorFor(severity) {

@@ -1,6 +1,7 @@
 // utils.js -- small, shared helpers with no dependencies on the DOM
 // structure of any one panel, so every other module can import from here
 // without creating circular imports.
+import { fixed, locale, num, t } from "./i18n.js";
 
 // The magnitude scale is drawn from topographic elevation-banding (the
 // green-to-amber-to-rust gradient cartographers use for low-to-high
@@ -28,6 +29,11 @@ export function magnitudeTextColor(mag) {
   return mag == null || mag >= 7 ? "#ffffff" : "#12161d";
 }
 
+// "M5.4" in the visitor's language ("M?" when there is no magnitude yet).
+export function magnitudeText(mag) {
+  return t("mag", { mag: fixed(mag) });
+}
+
 export function magnitudeRadius(mag) {
   if (mag == null) return 3;
   return Math.max(3, mag * 2.6);
@@ -41,18 +47,18 @@ export function timeAgo(isoString) {
   if (!isoString) return "\u2014";
   const diffMs = Date.now() - new Date(isoString).getTime();
   const mins = Math.floor(diffMs / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1) return t("ago_now");
+  if (mins < 60) return t("ago_minutes", { n: num(mins) });
   const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
+  if (hrs < 24) return t("ago_hours", { n: num(hrs) });
   const days = Math.floor(hrs / 24);
-  return `${days}d ago`;
+  return t("ago_days", { n: num(days) });
 }
 
 export function formatDateTime(isoString) {
   if (!isoString) return "\u2014";
   const date = new Date(isoString);
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString(locale(), {
     month: "short",
     day: "numeric",
     hour: "2-digit",
@@ -87,7 +93,7 @@ export function distanceKm(lat1, lon1, lat2, lon2) {
 
 export function formatDistance(km) {
   if (km == null) return "—";
-  return km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km).toLocaleString()} km`;
+  return t("km", { n: km < 10 ? fixed(km) : num(Math.round(km)) });
 }
 
 // Hours since an ISO timestamp (or Infinity if missing/invalid).
@@ -135,26 +141,31 @@ export function setUrlParams(params) {
 // Plain-language description of what a quake of a given magnitude usually
 // feels like near the epicentre. Shared by the map popups and the magnitude guide.
 export function magnitudeDescription(mag) {
-  if (mag == null) return "Magnitude not yet determined.";
-  if (mag < 3) return "Usually not felt; recorded by instruments.";
-  if (mag < 4) return "Often felt nearby; rarely causes damage.";
-  if (mag < 5) return "Felt widely; may rattle windows and shift objects.";
-  if (mag < 6) return "Can damage weak buildings close to the epicentre.";
-  if (mag < 7) return "Strong: can cause serious damage in populated areas.";
-  return "Major: can cause widespread, heavy damage.";
+  if (mag == null) return t("feels_unknown");
+  if (mag < 3) return t("feels_1");
+  if (mag < 4) return t("feels_2");
+  if (mag < 5) return t("feels_3");
+  if (mag < 6) return t("feels_4");
+  if (mag < 7) return t("feels_5");
+  return t("feels_6");
 }
 
 // GDACS event types shown in the worldwide-hazards panel and on the map.
-export const HAZARD_TYPES = {
-  TC: { icon: "\u{1F300}", label: "Tropical cyclone", plural: "Cyclones" },
-  FL: { icon: "\u{1F30A}", label: "Flood", plural: "Floods" },
-  VO: { icon: "\u{1F30B}", label: "Volcano", plural: "Volcanoes" },
-  WF: { icon: "\u{1F525}", label: "Wildfire", plural: "Wildfires" },
-  DR: { icon: "\u{1F3DC}\uFE0F", label: "Drought", plural: "Droughts" },
+export const HAZARD_ICONS = {
+  TC: "\u{1F300}",
+  FL: "\u{1F30A}",
+  VO: "\u{1F30B}",
+  WF: "\u{1F525}",
+  DR: "\u{1F3DC}\uFE0F",
 };
 
 export function hazardType(type) {
-  return HAZARD_TYPES[type] || { icon: "\u26A0\uFE0F", label: "Hazard", plural: "Hazards" };
+  const known = HAZARD_ICONS[type] ? type : "unknown";
+  return {
+    icon: HAZARD_ICONS[type] || "\u26A0\uFE0F",
+    label: t(`hazard_${known}`),
+    plural: t(`hazards_${known}`),
+  };
 }
 
 // Only allow web links from data feeds into an href.
@@ -165,12 +176,7 @@ export function safeUrl(url) {
 // USGS PAGER: an automatic estimate of likely deaths and economic losses.
 // Green means little or no impact is expected, so callers only highlight the rest.
 export function pagerDescription(level) {
-  return {
-    green: "little or no damage expected",
-    yellow: "some local impact possible",
-    orange: "significant impact likely",
-    red: "severe impact likely",
-  }[level];
+  return ["green", "yellow", "orange", "red"].includes(level) ? t(`pager_${level}_desc`) : undefined;
 }
 
 export function fetchText(path) {

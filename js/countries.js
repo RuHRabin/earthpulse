@@ -1,7 +1,8 @@
 // countries.js -- "Where it's shaking": the most active countries/regions
 // over the past 7 days. Plain HTML bars (not a canvas) so every row is a
 // real, keyboard-focusable button that filters the table below.
-import { escapeHtml, magnitudeColor, magnitudeTextColor } from "./utils.js";
+import { fixed, num, t } from "./i18n.js";
+import { escapeHtml, magnitudeColor, magnitudeText, magnitudeTextColor } from "./utils.js";
 import { filterTableByCountry } from "./table.js";
 
 let listenerAttached = false;
@@ -20,7 +21,7 @@ export function renderCountries(data) {
   }
 
   if (!rows.length) {
-    list.innerHTML = `<li class="empty-row">No data yet — waiting for the first automatic sync.</li>`;
+    list.innerHTML = `<li class="empty-row">${t("no_data_yet")}</li>`;
     return;
   }
 
@@ -32,13 +33,13 @@ export function renderCountries(data) {
       return `
         <li>
           <button type="button" class="country-row" data-country="${escapeHtml(r.country)}"
-                  aria-label="${escapeHtml(r.country)}: ${r.count} earthquakes, strongest M${mag.toFixed(1)}. Filter table.">
+                  aria-label="${escapeHtml(t("country_row_label", { country: r.country, n: num(r.count), mag: magnitudeText(mag) }))}">
             <span class="country-name">${escapeHtml(r.country)}</span>
             <span class="country-bar-track" aria-hidden="true">
               <span class="country-bar" style="width:${width}%;background:${magnitudeColor(mag)}"></span>
             </span>
-            <span class="country-count">${r.count.toLocaleString()}</span>
-            <span class="mag-badge" style="background:${magnitudeColor(mag)};color:${magnitudeTextColor(mag)}">${mag.toFixed(1)}</span>
+            <span class="country-count">${num(r.count)}</span>
+            <span class="mag-badge" style="background:${magnitudeColor(mag)};color:${magnitudeTextColor(mag)}">${fixed(mag)}</span>
           </button>
         </li>`;
     })

@@ -25,10 +25,32 @@ python3 -m http.server 8000
 python3 scripts/fetch_earthquake_data.py
 ```
 
+## Add your language
+
+The dashboard's text lives in one file per language, and you don't need to know JavaScript to translate it.
+
+1. Copy `js/lang/en.js` to `js/lang/<code>.js`, for example `es.js` for Spanish.
+2. Translate the text on the right of each colon. Leave the names on the left, anything in `{braces}`, and the links and `<strong>` tags as they are. Numbers written inside a sentence are yours to localise; the ones in `{braces}` are done for you.
+3. If your language has more plural forms than English, add them next to the `_one` and `_other` versions, for example `history_days_few`.
+4. Add one line to `LANGUAGES` at the top of `js/i18n.js`.
+5. Run `node --test scripts/test_frontend.mjs`. It lists anything missing.
+6. Preview it at `http://localhost:8000/?lang=<code>`.
+
+If you add or change English text, change it in both `index.html` and `js/lang/en.js`, and add the new key to the other languages. The same test checks this.
+
+## Upgrade a CDN library
+
+Libraries are pinned to an exact version with an SRI hash. To upgrade one, change the version in the URL in `index.html` and `bangladesh.html`, then replace `integrity` with the output of:
+
+```bash
+curl -s <the new URL> | openssl dgst -sha384 -binary | openssl base64 -A | sed 's/^/sha384-/'
+```
+
 ## Before opening a PR
 
 - Run `python -m py_compile scripts/*.py` — the same check CI runs.
-- If you touched `js/`, open `index.html` in a browser and check the console for errors. There's no test suite yet (contributions welcome there too).
+- If you changed the pipeline, run `python scripts/test_earthquake_data.py`.
+- If you touched `index.html` or `js/`, run `node --test scripts/test_frontend.mjs` (Node 22 or newer, nothing to install), then open `index.html` in a browser and check the console for errors.
 - Keep the Python pipeline dependency-free if at all possible — it's a deliberate design choice (see the README's "Why this architecture" section) that keeps CI simple and fast.
 - If you're adding a new data source, prefer ones that are free and require no API key, so anyone can fork this repo and have it work immediately with zero configuration.
 
