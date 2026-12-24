@@ -32,6 +32,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ruhrbin.site/earthpulse/og.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://ruhrbin.site/earthpulse/#app","name":"EarthPulse","url":"https://ruhrbin.site/earthpulse/","description":"A free, ad-free dashboard of global earthquakes and active US severe-weather alerts, built on public USGS and NWS data. Live world map, charts and a searchable table, refreshed every 15 minutes, with no server, API keys or accounts.","applicationCategory":"ReferenceApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://ruhrbin.site/earthpulse/og.jpg","author":{"@id":"https://ruhrbin.site/#person"},"creator":{"@id":"https://ruhrbin.site/#person"},"codeRepository":"https://github.com/RuHRabin/earthpulse","license":"https://opensource.org/licenses/MIT","isBasedOn":[{"@type":"Dataset","name":"USGS earthquake feeds","url":"https://earthquake.usgs.gov/earthquakes/feed/"},{"@type":"Dataset","name":"National Weather Service alerts","url":"https://www.weather.gov/documentation/services-web-api"}]},{"@type":"Person","@id":"https://ruhrbin.site/#person","name":"Rakib Ul Hasan Rabin","alternateName":"RuH Rabin","url":"https://ruhrbin.site/","jobTitle":"Python & Web Developer, AI Builder","sameAs":["https://github.com/RuHRabin","https://x.com/RuHRabin"]}]}</script>
+<link rel="alternate" type="application/atom+xml" title="EarthPulse: M6+ earthquakes" href="data/feed.xml" />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
@@ -70,6 +71,7 @@
       <a href="#countries">Regions</a>
       <a class="bd-link" href="bangladesh.html" lang="bn">বাংলাদেশ</a>
       <a href="#quakes">Quakes</a>
+      <a href="#hazards">Hazards</a>
       <a href="#alerts">Alerts</a>
       <a href="#guide">Guide</a>
       <a href="#safety">Safety</a>
@@ -134,12 +136,39 @@
           <option value="5">M5.0 and above</option>
         </select>
       </label>
+      <label class="check-field"><input type="checkbox" id="layer-plates" /> Plate boundaries</label>
+      <label class="check-field"><input type="checkbox" id="layer-hazards" /> Other hazards</label>
       <button type="button" class="text-button" id="map-reset-view">Reset view</button>
       <span class="map-count" id="map-count" aria-live="polite"></span>
     </div>
     <div id="quake-map" class="map-container" role="img" aria-label="World map showing recent earthquake locations sized and colored by magnitude"></div>
+    <div class="playback" role="group" aria-label="Replay the past 24 hours">
+      <button type="button" class="text-button" id="playback-toggle" disabled>Replay 24 hours</button>
+      <input type="range" id="playback-slider" min="0" max="144" value="144" step="1" aria-label="Time shown on the map" disabled />
+      <span class="playback-time" id="playback-time">Now</span>
+    </div>
     <div class="map-legend" id="map-legend"></div>
     <p class="map-hint">Hover or tap a circle for details. Bigger, redder circles mean stronger earthquakes. Use the map's + / &minus; buttons to zoom.</p>
+  </section>
+
+  <section id="notify" class="panel container">
+    <div class="panel-header">
+      <h2>Get told about big ones</h2>
+      <span class="panel-sub">Browser notifications, or a feed for your reader app</span>
+    </div>
+    <div class="nearby-controls">
+      <label class="inline-field">
+        <span>Earthquakes of</span>
+        <select id="notify-threshold" aria-label="Minimum magnitude to notify about">
+          <option value="5">M5.0 and above</option>
+          <option value="6" selected>M6.0 and above</option>
+          <option value="7">M7.0 and above</option>
+        </select>
+      </label>
+      <button type="button" class="text-button" id="notify-toggle">Notify me</button>
+      <a href="data/feed.xml">Atom feed of M6+ earthquakes</a>
+    </div>
+    <p class="nearby-status" id="notify-status" aria-live="polite"></p>
   </section>
 
   <section id="nearby" class="panel container">
@@ -247,6 +276,17 @@
     <button type="button" class="text-button show-more hidden" id="show-more"></button>
   </section>
 
+  <section id="hazards" class="panel container">
+    <div class="panel-header">
+      <h2>Other natural hazards worldwide</h2>
+      <span class="panel-sub">Cyclones, floods, volcanoes, wildfires and droughts reported in the past 7 days, via GDACS</span>
+    </div>
+    <div class="severity-summary" id="hazard-types" role="group" aria-label="Filter by hazard type"></div>
+    <ul class="hazard-list" id="hazard-list"></ul>
+    <button type="button" class="text-button show-more hidden" id="hazard-more"></button>
+    <p class="country-foot">GDACS alert levels estimate how much humanitarian impact an event may have: Green is low, Orange is medium and Red is high. Minor floods, wildfires and droughts are left out.</p>
+  </section>
+
   <section id="alerts" class="panel container">
     <div class="panel-header">
       <h2>Active severe weather alerts</h2>
@@ -285,6 +325,10 @@
         <div>
           <h3>The tsunami flag &#127754;</h3>
           <p>USGS sets this flag for large quakes in oceanic regions. It does <strong>not</strong> mean a tsunami is happening. Official warnings come from <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a> and your national agency.</p>
+        </div>
+        <div>
+          <h3>Impact estimates</h3>
+          <p>For larger quakes, USGS estimates the likely human and economic impact (a system called PAGER). It runs from green, little or none, through yellow and orange to red, severe.</p>
         </div>
         <div>
           <h3>Magnitudes can change</h3>
@@ -329,7 +373,7 @@
         <span class="step-number">1</span>
         <div class="step-body">
           <h3>Fetch</h3>
-          <p>Pull live GeoJSON from USGS and NWS, both free and keyless.</p>
+          <p>Pull live GeoJSON from USGS, NWS and GDACS, all free and keyless.</p>
         </div>
       </div>
       <div class="step">
@@ -354,7 +398,7 @@
         </div>
       </div>
     </div>
-    <p>Data sources: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a> and the <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS Weather API</a>. This project is not affiliated with either agency.</p>
+    <p>Data sources: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>, the <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS Weather API</a> and <a href="https://www.gdacs.org" target="_blank" rel="noopener">GDACS</a>. This project is not affiliated with any of them.</p>
   </section>
 
 </main>

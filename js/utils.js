@@ -144,6 +144,35 @@ export function magnitudeDescription(mag) {
   return "Major: can cause widespread, heavy damage.";
 }
 
+// GDACS event types shown in the worldwide-hazards panel and on the map.
+export const HAZARD_TYPES = {
+  TC: { icon: "\u{1F300}", label: "Tropical cyclone", plural: "Cyclones" },
+  FL: { icon: "\u{1F30A}", label: "Flood", plural: "Floods" },
+  VO: { icon: "\u{1F30B}", label: "Volcano", plural: "Volcanoes" },
+  WF: { icon: "\u{1F525}", label: "Wildfire", plural: "Wildfires" },
+  DR: { icon: "\u{1F3DC}\uFE0F", label: "Drought", plural: "Droughts" },
+};
+
+export function hazardType(type) {
+  return HAZARD_TYPES[type] || { icon: "\u26A0\uFE0F", label: "Hazard", plural: "Hazards" };
+}
+
+// Only allow web links from data feeds into an href.
+export function safeUrl(url) {
+  return /^https?:\/\//i.test(url || "") ? url : "";
+}
+
+// USGS PAGER: an automatic estimate of likely deaths and economic losses.
+// Green means little or no impact is expected, so callers only highlight the rest.
+export function pagerDescription(level) {
+  return {
+    green: "little or no damage expected",
+    yellow: "some local impact possible",
+    orange: "significant impact likely",
+    red: "severe impact likely",
+  }[level];
+}
+
 export function fetchText(path) {
   return fetch(`${path}?t=${Date.now()}`, { cache: "no-store" }).then((res) => {
     if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);

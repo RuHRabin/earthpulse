@@ -14,12 +14,16 @@
 // legend) is independent of the basemap and doesn't need to change.
 import {
   escapeHtml,
+  fetchJSON,
   formatDateTime,
   getUrlParam,
+  hazardType,
   magnitudeColor,
   magnitudeDescription,
   magnitudeLegend,
   magnitudeRadius,
+  pagerDescription,
+  safeUrl,
   setUrlParams,
   timeAgo,
 } from "./utils.js";
@@ -38,6 +42,11 @@ let markerLayer = null;
 let basemapLayer = null;
 let userLayer = null;
 let lastQuakes = [];
+let hazardLayer = null;
+let plateLayer = null;
+let lastHazards = [];
+let playbackTime = null; // null = live; otherwise only quakes up to this moment
+const layersOn = new Set((getUrlParam("layers") || "").split(",").filter(Boolean));
 let minMagnitude = parseFloat(getUrlParam("mapmag") || "0") || 0;
 
 // Called by app.js when the visitor flips the theme.
@@ -75,12 +84,25 @@ export function renderMap(data) {
 
     markerLayer = L.layerGroup().addTo(map);
     userLayer = L.layerGroup().addTo(map);
+    hazardLayer = L.layerGroup();
+    // Plate lines get their own pane under the quakes, so they never block a click.
+    map.createPane("plates").style.zIndex = 390;
+    map.getPane("plates").style.pointerEvents = "none";
     renderLegend();
     attachMapControls();
   }
 
   lastQuakes = data.today_quakes || [];
+  lastHazards = data.world_hazards?.events || [];
   drawMarkers();
+  drawHazards();
+}
+
+// Called by playback.js. Pass null to go back to the live view.
+export function setPlaybackTime(time) {
+  if (time === playbackTime) return;
+  playbackTime = time;
+  if (map) drawMarkers();
 }
 
 function drawMarkers() {
@@ -88,16 +110,19 @@ function drawMarkers() {
   // Draw small quakes first so the big ones sit on top and stay clickable.
   const visible = lastQuakes
     .filter((q) => q.lat != null && q.lon != null && (q.mag ?? 0) >= minMagnitude)
+    .filter((q) => playbackTime === null || new Date(q.time).getTime() <= playbackTime)
     .sort((a, b) => (a.mag ?? 0) - (b.mag ?? 0));
 
   visible.forEach((quake) => {
     const color = magnitudeColor(quake.mag);
+    // During a replay, quakes from the last simulated hour stand out.
+    const justHappened = playbackTime !== null && playbackTime - new Date(quake.time).getTime() < 3600000;
     const marker = L.circleMarker([quake.lat, quake.lon], {
       radius: magnitudeRadius(quake.mag),
       color,
       fillColor: color,
-      fillOpacity: 0.55,
-      weight: 1,
+      fillOpacity: playbackTime === null ? 0.55 : justHappened ? 0.9 : 0.25,
+      weight: justHappened ? 3 : 1,
     });
     marker.bindPopup(buildPopup(quake));
     marker.bindTooltip(`M${quake.mag != null ? quake.mag.toFixed(1) : "?"} \u2014 ${escapeHtml(quake.place || "Unknown")}`, {
@@ -111,8 +136,8 @@ function drawMarkers() {
   if (count) {
     const total = lastQuakes.length;
     count.textContent =
-      minMagnitude > 0
-        ? `Showing ${visible.length.toLocaleString()} of ${total.toLocaleString()} earthquakes (M${minMagnitude}+)`
+      minMagnitude > 0 || playbackTime !== null
+        ? `Showing ${visible.length.toLocaleString()} of ${total.toLocaleString()} earthquakes${minMagnitude > 0 ? ` (M${minMagnitude}+)` : ""}`
         : `Showing all ${total.toLocaleString()} earthquakes`;
   }
 }
@@ -131,8 +156,92 @@ function attachMapControls() {
       drawMarkers();
     });
   }
+  bindLayerToggle("layer-plates", "plates", drawPlates);
+  bindLayerToggle("layer-hazards", "hazards", drawHazards);
   const reset = document.getElementById("map-reset-view");
   if (reset) reset.addEventListener("click", () => map.setView([15, 10], 2));
+}
+
+function bindLayerToggle(inputId, name, draw) {
+  const input = document.getElementById(inputId);
+  input.checked = layersOn.has(name);
+  input.addEventListener("change", () => {
+    if (input.checked) layersOn.add(name);
+    else layersOn.delete(name);
+    setUrlParams({ layers: [...layersOn].join(",") });
+    draw();
+  });
+  if (input.checked) draw();
+}
+
+// Tectonic plate boundaries: loaded the first time someone asks for them.
+async function drawPlates() {
+  if (!layersOn.has("plates")) {
+    if (plateLayer) plateLayer.remove();
+    return;
+  }
+  if (!plateLayer) {
+    try {
+      const boundaries = await fetchJSON("assets/plate-boundaries.json");
+      plateLayer ||= L.geoJSON(boundaries, {
+        pane: "plates",
+        interactive: false,
+        style: { color: "#8b7bd8", weight: 1.5, opacity: 0.8 },
+        attribution: 'Plates: <a href="https://github.com/fraxen/tectonicplates" target="_blank" rel="noopener">Bird 2003 / Ahlenius</a> (ODC-By)',
+      });
+    } catch (error) {
+      console.error("EarthPulse: failed to load plate boundaries", error);
+      layersOn.delete("plates");
+      document.getElementById("layer-plates").checked = false;
+      return;
+    }
+  }
+  // It may have been switched off again while the file was loading.
+  if (layersOn.has("plates")) plateLayer.addTo(map);
+}
+
+function drawHazards() {
+  hazardLayer.clearLayers();
+  if (!layersOn.has("hazards")) {
+    hazardLayer.remove();
+    return;
+  }
+  lastHazards.forEach((hazard) => {
+    const info = hazardType(hazard.type);
+    L.marker([hazard.lat, hazard.lon], {
+      icon: L.divIcon({
+        className: `hazard-marker hazard-${escapeHtml(hazard.alert.toLowerCase())}`,
+        html: info.icon,
+        iconSize: [26, 26],
+      }),
+      alt: `${info.label}: ${hazard.name || hazard.country || "unnamed"}`,
+    })
+      .bindPopup(buildHazardPopup(hazard))
+      .addTo(hazardLayer);
+  });
+  hazardLayer.addTo(map);
+}
+
+// Used by the hazards list: switch the layer on and open this event.
+export function focusHazard(hazard) {
+  if (!map) return;
+  const input = document.getElementById("layer-hazards");
+  if (!input.checked) input.click();
+  document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "start" });
+  map.flyTo([hazard.lat, hazard.lon], Math.max(map.getZoom(), 4), { duration: 0.8 });
+  L.popup().setLatLng([hazard.lat, hazard.lon]).setContent(buildHazardPopup(hazard)).openOn(map);
+}
+
+function buildHazardPopup(hazard) {
+  const info = hazardType(hazard.type);
+  const url = safeUrl(hazard.url);
+  return `
+    <div class="map-popup">
+      <strong>${escapeHtml(hazard.name || info.label)}</strong>
+      <div>${info.label}, ${escapeHtml(hazard.alert)} alert</div>
+      ${hazard.severity_text ? `<div class="popup-desc">${escapeHtml(hazard.severity_text)}</div>` : ""}
+      ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">GDACS report</a>` : ""}
+    </div>`;
 }
 
 // Zoom to any quake (including 30-day ones not drawn on the 24h map) and open
@@ -184,6 +293,7 @@ function buildPopup(quake) {
       <div class="popup-desc">${magnitudeDescription(quake.mag)}</div>
       <div>Depth: ${depthText}${quake.depth_km >= 300 ? " (deep \u2014 usually much less shaking at the surface)" : ""}</div>
       <div>${formatDateTime(quake.time)} (${timeAgo(quake.time)})</div>
+      ${pagerDescription(quake.alert) ? `<div>USGS impact estimate: ${quake.alert} (${pagerDescription(quake.alert)})</div>` : ""}
       ${quake.tsunami ? '<div class="popup-tsunami">Tsunami flag set</div>' : ""}
       ${detailLink}
     </div>`;
