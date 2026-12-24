@@ -10,6 +10,9 @@ import { initTheme, onThemeChange } from "./theme.js";
 import { renderTable } from "./table.js";
 import { renderAlerts } from "./alerts.js";
 import { renderNearby } from "./nearby.js";
+import { renderHazards } from "./hazards.js";
+import { renderPlayback } from "./playback.js";
+import { renderNotify } from "./notify.js";
 
 const DATA_URL = "data/latest.json";
 const HISTORY_URL = "data/history.csv";
@@ -81,6 +84,9 @@ function render(data) {
   renderTable(data);
   renderAlerts(data);
   renderNearby(data);
+  renderPlayback(data);
+  renderHazards(data);
+  renderNotify(data);
 }
 
 function renderSignificantBanner(data) {

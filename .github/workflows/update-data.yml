@@ -55,4 +55,4 @@ jobs:
           # trigger is path-scoped to the script, not to data/), so there's
           # no upside to risking it.
           commit_message: "chore: update hazard data"
-          file_pattern: "data/*.json data/*.csv"
+          file_pattern: "data/*.json data/*.csv data/*.xml"

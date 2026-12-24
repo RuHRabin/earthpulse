@@ -26,6 +26,9 @@ jobs:
       - name: Validate data/bangladesh.json is well-formed
         run: python -c "import json; json.load(open('data/bangladesh.json'))"
 
+      - name: Test the earthquake and hazard pipeline
+        run: python scripts/test_earthquake_data.py
+
       - name: Test the Bangladesh pipeline
         run: python scripts/test_bangladesh_data.py
 

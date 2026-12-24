@@ -1215,6 +1215,118 @@ button.severity-pill[aria-pressed="true"] {
   font-size: 0.82rem;
 }
 
+/* ---------- Map layers and replay ---------- */
+.check-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.check-field input,
+.playback input {
+  accent-color: var(--signal);
+}
+
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.playback input {
+  flex: 1;
+  min-width: 0;
+}
+
+.playback .text-button {
+  min-width: 8.5rem;
+}
+
+.playback-time {
+  min-width: 6.5rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Worldwide hazards ---------- */
+/* GDACS levels map onto the same severity bands used everywhere else. */
+.hazard-green { --level: var(--band-1); }
+.hazard-orange { --level: var(--band-4); }
+.hazard-red { --level: var(--band-6); }
+
+.hazard-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--depth-800);
+  border: 2px solid var(--level, var(--ink-dim));
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.hazard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.hazard-list .empty-state {
+  padding: 1rem 0;
+}
+
+.hazard-row {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr auto;
+  gap: 0.8rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hazard-icon {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.hazard-body strong {
+  margin-right: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.hazard-body p {
+  margin-top: 0.15rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.hazard-body .hazard-meta {
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+}
+
+.hazard-level,
+.pager-tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--level, var(--hairline));
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.pager-tag { margin-left: 0.3rem; }
+.pager-yellow { --level: var(--band-3); }
+.pager-orange { --level: var(--band-4); }
+.pager-red { --level: var(--band-6); }
+
 /* ---------- Magnitude guide ---------- */
 .guide-grid {
   display: grid;
@@ -1305,12 +1417,16 @@ button.severity-pill[aria-pressed="true"] {
 }
 
 /* ---------- Responsive ---------- */
+/* Below this width the section links no longer fit beside the brand. */
+@media (max-width: 1180px) {
+  .site-nav a:not(.github-link):not(.bd-link) {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .site-nav {
     gap: 1rem;
-  }
-  .site-nav a:not(.github-link):not(.bd-link) {
-    display: none;
   }
   .charts-panel {
     grid-template-columns: 1fr;
@@ -1339,5 +1455,12 @@ button.severity-pill[aria-pressed="true"] {
   }
   .map-container {
     height: 320px;
+  }
+  .playback {
+    flex-wrap: wrap;
+  }
+  .playback input {
+    order: 1;
+    flex-basis: 100%;
   }
 }

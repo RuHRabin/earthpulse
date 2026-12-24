@@ -8,6 +8,7 @@ import {
   getUrlParam,
   magnitudeColor,
   magnitudeTextColor,
+  pagerDescription,
   setUrlParams,
   timeAgo,
 } from "./utils.js";
@@ -219,10 +220,15 @@ function renderRows(quakes) {
       const tsunami = quake.tsunami
         ? ` <span class="tsunami-tag" title="USGS tsunami flag set — check official tsunami warning centres">🌊 tsunami flag</span>`
         : "";
+      // Green is the normal case, so only the levels worth noticing get a tag.
+      const pager = pagerDescription(quake.alert);
+      const impact = pager && quake.alert !== "green"
+        ? ` <span class="pager-tag pager-${quake.alert}" title="USGS PAGER estimate: ${pager}">${quake.alert} impact estimate</span>`
+        : "";
       return `
         <tr>
           <td><span class="mag-badge" style="background:${magnitudeColor(quake.mag)};color:${magnitudeTextColor(quake.mag)}">${magText}</span></td>
-          <td>${escapeHtml(quake.place || "Unknown location")}${tsunami}</td>
+          <td>${escapeHtml(quake.place || "Unknown location")}${tsunami}${impact}</td>
           <td>${depthText}</td>
           <td><span title="${escapeHtml(new Date(quake.time).toString())}">${formatDateTime(quake.time)}</span><span class="time-ago">${timeAgo(quake.time)}</span></td>
           <td class="table-link-cell">${mapButton}${detail}</td>
@@ -242,6 +248,7 @@ function exportCSV() {
     { label: "longitude", value: (q) => q.lon },
     { label: "depth_km", value: (q) => q.depth_km },
     { label: "tsunami_flag", value: (q) => (q.tsunami ? 1 : 0) },
+    { label: "pager_alert", value: (q) => q.alert },
     { label: "usgs_url", value: (q) => q.url },
   ], visibleQuakes);
 }

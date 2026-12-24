@@ -19,6 +19,10 @@
 
 - **World map** of the last 24 hours of earthquakes, sized and coloured by magnitude, with a minimum-magnitude filter, hover tooltips and plain-language popups ("what would this feel like?")
 - **Earthquakes near me**: one click finds recent quakes within a radius you choose and draws them on the map. Your location is used only in your browser and is never sent or stored
+- **24-hour replay**: press play, or drag the slider, to watch the past day's earthquakes appear in the order they happened
+- **Tectonic plate boundaries** as an optional map layer, so you can see why quakes happen where they do
+- **Other hazards worldwide**: cyclones, floods, volcanoes, wildfires and droughts from GDACS, as a filterable list and an optional map layer
+- **Get told about big ones**: browser notifications for new M5+, M6+ or M7+ quakes while the page is open, and an Atom feed (`data/feed.xml`) of M6+ quakes for any feed reader
 - **Summary stats**: quake count, strongest quake, average magnitude, active US weather alerts
 - **Charts**: magnitude distribution and a 7-day trend
 - **Long-range history chart** built from `data/history.csv` (30 days / 90 days / 1 year / all)
@@ -55,25 +59,29 @@ That makes it easy to read, easy to fork, and cheap to keep running forever.
 3. **Settings → Pages** → Source: *Deploy from a branch* → branch `main`, folder `/ (root)`.
 4. **Actions** tab → open *Update hazard data* → **Run workflow**.
 5. Your site appears at `https://<your-username>.github.io/<repo-name>/`.
+6. Set `SITE_URL` in `scripts/fetch_earthquake_data.py` to that address, so links in your Atom feed point to your copy.
 
 ## How it works
 
 ```
 USGS earthquake feeds ─┐
                        ├─► scripts/fetch_earthquake_data.py ─► data/latest.json
-NWS alerts API ────────┘      (GitHub Actions, every 15 min)   data/history.csv
+NWS alerts API ────────┤      (GitHub Actions, every 15 min)   data/history.csv
+GDACS hazard events ───┘                                       data/feed.xml
                                                                     │
                           index.html + js/*.js (MapLibre GL) ◄──────┘
                           served by GitHub Pages
 ```
 
-Map tiles come from [OpenFreeMap](https://openfreemap.org/). The JavaScript is split into small modules (`map.js`, `charts.js`, `table.js`, `alerts.js`, `stats.js`, `countries.js`, `nearby.js`, `theme.js`) so each part can be understood on its own.
+Map tiles come from [OpenFreeMap](https://openfreemap.org/). The JavaScript is split into small modules (`map.js`, `charts.js`, `table.js`, `alerts.js`, `stats.js`, `countries.js`, `nearby.js`, `playback.js`, `hazards.js`, `notify.js`, `theme.js`) so each part can be understood on its own.
 
 ## Data sources
 
 - [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/) GeoJSON feeds
 - [National Weather Service](https://www.weather.gov/documentation/services-web-api) alerts API (United States only)
+- [GDACS](https://www.gdacs.org/) worldwide cyclones, floods, volcanoes, wildfires and droughts
 - [OpenFreeMap](https://openfreemap.org/) base map
+- [PB2002 plate boundaries](https://github.com/fraxen/tectonicplates) by Peter Bird (2003), converted by Hugo Ahlenius, Nordpil (ODC-By), simplified here
 
 Please credit these sources if you publish your own copy.
 
@@ -91,10 +99,12 @@ Pick anything below. Items marked 🟢 are small and beginner-friendly, and each
 - [ ] Official FFWC river water levels against danger levels on the Bangladesh page (the FFWC API needs registration with BWDB, so it would need a repository secret)
 - [ ] 🌐 **Translations** (many high-risk regions are not English-first). Start with the i18n groundwork, then add your language
 - [x] Per-country / per-region breakdown view (parsed from USGS place names; a reverse-geocoded version would be more precise)
-- [ ] More hazard types: wildfires, volcanic activity, tsunami warnings (each needs a free, key-less data source)
+- [x] Worldwide cyclones, floods, volcanoes, wildfires and droughts (GDACS)
+- [ ] Tsunami warnings (needs a free, key-less data source)
 - [x] Long-range historical chart from `data/history.csv`
 - [x] "Earthquakes near me" (browser geolocation, computed on-device)
-- [ ] Push notifications via a service worker for M6+ events
+- [x] Notifications for M5+/M6+/M7+ events while the page is open, and an Atom feed
+- [ ] Notifications when the page is closed (needs a service worker and a push sender)
 - [ ] React / Next.js rewrite *(only if it keeps the zero-cost, zero-server property)*
 
 New ideas are welcome. Open an issue or start a discussion.

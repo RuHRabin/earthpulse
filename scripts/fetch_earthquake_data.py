@@ -3,10 +3,12 @@
 EarthPulse data pipeline
 =========================
 Fetches live earthquake data from the USGS Earthquake Hazards Program and
-active severe weather alerts from the US National Weather Service, then
-writes a compact summary JSON that the static frontend reads directly.
+active severe weather alerts from the US National Weather Service, plus
+cyclones, floods, volcanoes, wildfires and droughts from GDACS, then writes a
+compact summary JSON that the static frontend reads directly, and an Atom feed
+of M6+ earthquakes that anyone can subscribe to.
 
-Both APIs are free, public, and require no authentication or API key.
+All of these APIs are free, public, and require no authentication or API key.
 This script uses only the Python standard library on purpose -- no
 `pip install` step is needed in CI, which removes an entire class of
 CI failures (dependency resolution, version drift, etc).
@@ -28,25 +30,44 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
-# Data sources (both free, keyless, official government feeds)
+# Data sources (all free, keyless, official feeds)
 # ---------------------------------------------------------------------------
 USGS_DAY_ALL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson"
 USGS_WEEK_M25 = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson"
 USGS_MONTH_M45 = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson"
 NWS_ACTIVE_ALERTS = "https://api.weather.gov/alerts/active?status=actual&message_type=alert"
+GDACS_SEARCH = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
 
 # NWS asks every consumer to identify itself with a descriptive User-Agent.
 # If you fork this project, it's good practice to point this at your own
 # repo/contact so NWS can reach you if they ever need to.
 USER_AGENT = "EarthPulse/1.0 (https://github.com/RuHRabin/earthpulse)"
 
+# Public address of the dashboard, used for links inside the Atom feed.
+# If you fork this project, change it to your own GitHub Pages address.
+SITE_URL = "https://ruhrbin.site/earthpulse/"
+
 REQUEST_TIMEOUT = 20
 MAX_RETRIES = 3
+
+# A normal month has roughly 500-800 M4.5+ quakes, so this keeps all 30 days and
+# only guards against a runaway file during an extreme aftershock sequence.
+SIGNIFICANT_LIMIT = 1500
+
+FEED_MIN_MAGNITUDE = 6.0
+
+# GDACS event types (EQ is left out: USGS already covers earthquakes).
+HAZARD_TYPES = ("TC", "FL", "VO", "WF", "DR")
+HAZARD_SEARCH_DAYS = 30
+HAZARD_RECENT_DAYS = 7
+HAZARD_LIMIT = 60
 
 MAGNITUDE_BUCKETS = ["<3", "3-4", "4-5", "5-6", "6-7", "7+"]
 
@@ -298,8 +319,9 @@ def build_earthquake_summary(day_geo: dict | None, week_geo: dict | None,
         # Where is it shaking? Top countries/regions over the past 7 days (M2.5+).
         "by_country_week": build_country_summary(week_quakes),
         "countries_week_total": len({q["country"] for q in week_quakes}),
-        # M4.5+ in the past month is a manageable, genuinely "significant" list globally.
-        "significant_recent": significant[:50],
+        # Every M4.5+ quake in the past 30 days: the table and the near-me finder
+        # both promise the full window, so don't cut it to the newest few.
+        "significant_recent": significant[:SIGNIFICANT_LIMIT],
         # Every quake in the past day, capped so the JSON stays a reasonable size.
         "today_quakes": day_quakes[:500],
         "sources_ok": {
@@ -345,6 +367,120 @@ def build_alerts_summary(alerts_geo: dict | None) -> dict:
         "top_alerts": alerts[:30],
         "unavailable": False,
     }
+
+
+# ---------------------------------------------------------------------------
+# Other natural hazards worldwide (GDACS: a UN / European Commission service)
+# ---------------------------------------------------------------------------
+def gdacs_url(now: datetime, types: tuple[str, ...], levels: tuple[str, ...]) -> str:
+    params = {
+        "eventlist": ";".join(types),
+        "fromdate": (now - timedelta(days=HAZARD_SEARCH_DAYS)).strftime("%Y-%m-%d"),
+        "todate": now.strftime("%Y-%m-%d"),
+        "alertlevel": ";".join(levels),
+    }
+    return f"{GDACS_SEARCH}?{urllib.parse.urlencode(params, safe=';')}"
+
+
+def fetch_hazards(now: datetime) -> list[dict | None]:
+    """GDACS returns at most 100 rows per request, so ask for the serious events
+    on their own; hundreds of minor (Green) fires and floods can't crowd them out.
+    Minor cyclones and volcanoes are few, and still interesting, so add those."""
+    return [
+        fetch_json(gdacs_url(now, HAZARD_TYPES, ("Orange", "Red"))),
+        fetch_json(gdacs_url(now, ("TC", "VO"), ("Green",))),
+    ]
+
+
+def build_hazards_summary(responses: list[dict | None], now: datetime) -> dict:
+    if all(geo is None for geo in responses):
+        return {"events": [], "unavailable": True}
+
+    # GDACS reports iscurrent=false even for events it updated today, so recency
+    # is judged by the event's last reported date instead.
+    cutoff = (now - timedelta(days=HAZARD_RECENT_DAYS)).strftime("%Y-%m-%dT%H:%M:%S")
+    events: dict[str, dict] = {}
+    for geo in responses:
+        for feature in (geo or {}).get("features") or []:
+            props = feature.get("properties") or {}
+            coords = (feature.get("geometry") or {}).get("coordinates") or []
+            etype = props.get("eventtype")
+            last_reported = props.get("todate") or props.get("fromdate") or ""
+            if etype not in HAZARD_TYPES or last_reported < cutoff:
+                continue
+            if len(coords) < 2 or not all(isinstance(c, (int, float)) for c in coords[:2]):
+                continue
+            urls = props.get("url")
+            severity = props.get("severitydata") or {}
+            event_id = f"{etype}{props.get('eventid')}"
+            events[event_id] = {
+                "id": event_id,
+                "type": etype,
+                "name": " ".join((props.get("name") or "").split()) or None,
+                "alert": (props.get("alertlevel") or "Green").capitalize(),
+                "country": props.get("country") or None,
+                "from": props.get("fromdate"),
+                "to": last_reported,
+                "lat": round(coords[1], 2),
+                "lon": round(coords[0], 2),
+                "severity_text": severity.get("severitytext") or None,
+                "url": urls.get("report") if isinstance(urls, dict) else None,
+            }
+
+    rank = {"Red": 0, "Orange": 1, "Green": 2}
+    ordered = sorted(events.values(), key=lambda e: e["to"], reverse=True)
+    ordered.sort(key=lambda e: rank.get(e["alert"], 3))
+    return {"events": ordered[:HAZARD_LIMIT], "unavailable": False}
+
+
+# ---------------------------------------------------------------------------
+# Atom feed (follow major quakes from any feed reader, no server needed)
+# ---------------------------------------------------------------------------
+def build_atom_feed(quakes: list[dict], now: datetime) -> str:
+    """Atom feed of recent M6+ quakes.
+
+    Timestamps come from the quakes, not the clock, so the file (and the git
+    history) only changes when the list of quakes does.
+    """
+    major = [q for q in quakes if q["mag"] >= FEED_MIN_MAGNITUDE and q["time"] and q["url"]]
+    ET.register_namespace("", "http://www.w3.org/2005/Atom")
+    ns = "{http://www.w3.org/2005/Atom}"
+    feed = ET.Element(f"{ns}feed")
+
+    def add(parent, tag, text=None, **attrs):
+        node = ET.SubElement(parent, f"{ns}{tag}", attrs)
+        node.text = text
+        return node
+
+    add(feed, "id", f"{SITE_URL}data/feed.xml")
+    add(feed, "title", f"EarthPulse: M{FEED_MIN_MAGNITUDE:g}+ earthquakes")
+    add(feed, "subtitle", "Major earthquakes from the past 30 days, from USGS data. "
+                          "Not an official warning service.")
+    add(feed, "link", rel="self", href=f"{SITE_URL}data/feed.xml")
+    add(feed, "link", href=SITE_URL)
+    add(feed, "updated", major[0]["time"] if major else now.strftime("%Y-%m-%dT00:00:00+00:00"))
+    add(add(feed, "author"), "name", "EarthPulse")
+
+    for quake in major:
+        place = quake["place"] or "Unknown location"
+        when = datetime.fromisoformat(quake["time"]).strftime("%d %b %Y, %H:%M UTC")
+        details = [f"Magnitude {quake['mag']:.1f}, {place}.", f"Time: {when}."]
+        if quake["depth_km"] is not None:
+            details.append(f"Depth: {quake['depth_km']:.0f} km.")
+        if quake["alert"]:
+            details.append(f"USGS PAGER impact estimate: {quake['alert']}.")
+        if quake["tsunami"]:
+            details.append("USGS tsunami flag set: check official tsunami warning centres.")
+        entry = add(feed, "entry")
+        add(entry, "id", quake["url"])
+        add(entry, "title", f"M{quake['mag']:.1f} - {place}")
+        add(entry, "link", href=quake["url"])
+        add(entry, "published", quake["time"])
+        add(entry, "updated", quake["time"])
+        add(entry, "summary", " ".join(details))
+
+    ET.indent(feed)
+    return ET.tostring(feed, encoding="unicode", xml_declaration=False)
 
 
 # ---------------------------------------------------------------------------
@@ -407,12 +543,23 @@ def main() -> int:
     summary["us_weather_alerts"] = build_alerts_summary(alerts_geo)
 
     now = datetime.now(timezone.utc)
+    print("Fetching GDACS worldwide hazard events...")
+    summary["world_hazards"] = build_hazards_summary(fetch_hazards(now), now)
+
     summary["generated_at"] = now.isoformat()
 
     latest_path = os.path.join(data_dir, "latest.json")
     with open(latest_path, "w", encoding="utf-8") as handle:
-        json.dump(summary, handle, ensure_ascii=False, indent=2)
+        # No indentation: whitespace would be about a third of the download.
+        json.dump(summary, handle, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {latest_path}")
+
+    if month_geo is not None:  # keep the last good feed if USGS is unreachable
+        feed_path = os.path.join(data_dir, "feed.xml")
+        with open(feed_path, "w", encoding="utf-8") as handle:
+            handle.write('<?xml version="1.0" encoding="utf-8"?>\n')
+            handle.write(build_atom_feed(summary["significant_recent"], now) + "\n")
+        print(f"Wrote {feed_path}")
 
     strongest = summary.get("strongest_today")
     update_history_csv(
