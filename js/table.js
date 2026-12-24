@@ -1,6 +1,7 @@
 // table.js -- the significant earthquakes list (M4.5+, past 30 days),
 // with client-side search, magnitude/country filters, sortable columns,
 // CSV export, and filters mirrored into the URL so a view can be shared.
+import { fixed, num, t } from "./i18n.js";
 import {
   downloadCSV,
   escapeHtml,
@@ -47,8 +48,8 @@ function populateCountryFilter() {
   allQuakes.forEach((q) => counts.set(q.country || "Unknown", (counts.get(q.country || "Unknown") || 0) + 1));
   const names = [...counts.keys()].sort((a, b) => a.localeCompare(b));
   select.innerHTML =
-    `<option value="">All countries &amp; regions</option>` +
-    names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (${counts.get(n)})</option>`).join("");
+    `<option value="">${escapeHtml(t("all_countries"))}</option>` +
+    names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (${num(counts.get(n))})</option>`).join("");
   select.value = names.includes(previous) ? previous : "";
 }
 
@@ -172,8 +173,8 @@ function updateSummary(count, filtered) {
   const summary = document.getElementById("table-summary");
   const total = allQuakes.length;
   summary.textContent = filtered
-    ? `${count.toLocaleString()} of ${total.toLocaleString()} earthquakes match your filters`
-    : `${total.toLocaleString()} earthquakes`;
+    ? t("table_matching", { n: num(count), total: num(total) })
+    : t("table_total", { total: num(total) });
   document.getElementById("clear-filters").disabled = !filtered;
   document.getElementById("download-csv").disabled = count === 0;
 }
@@ -192,15 +193,13 @@ function renderRows(quakes) {
   const more = document.getElementById("show-more");
   const remaining = quakes.length - shownCount;
   more.classList.toggle("hidden", remaining <= 0);
-  more.textContent = `Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} hidden)`;
+  more.textContent = t("table_more", { n: num(Math.min(PAGE_SIZE, remaining)), hidden: num(remaining) });
 
   if (!quakes.length) {
     // Distinguish "nothing has synced yet" from "your filters excluded
     // everything" -- these need different messages or the empty state reads
     // as a bug rather than an honest reflection of what's happened.
-    const message = allQuakes.length === 0
-      ? "No data yet — waiting for the first automatic sync."
-      : "No earthquakes match your filters. Try a lower magnitude or clear the filters.";
+    const message = t(allQuakes.length === 0 ? "no_data_yet" : "table_no_match");
     tbody.innerHTML = `<tr><td colspan="5" class="empty-row">${message}</td></tr>`;
     return;
   }
@@ -208,27 +207,27 @@ function renderRows(quakes) {
   tbody.innerHTML = quakes
     .slice(0, shownCount)
     .map((quake) => {
-      const magText = quake.mag != null ? quake.mag.toFixed(1) : "?";
-      const depthText = quake.depth_km != null ? `${quake.depth_km.toFixed(1)} km` : "—";
+      const place = quake.place || t("this_earthquake");
+      const depthText = quake.depth_km != null ? t("km", { n: fixed(quake.depth_km) }) : "—";
       const detail = quake.url
-        ? `<a href="${escapeHtml(quake.url)}" target="_blank" rel="noopener" aria-label="USGS event details for ${escapeHtml(quake.place || "this earthquake")}" title="USGS event page">${externalLinkIcon()}</a>`
+        ? `<a href="${escapeHtml(quake.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t("usgs_page_for", { place }))}" title="${t("usgs_page")}">${externalLinkIcon()}</a>`
         : "";
       const mapButton =
         quake.lat != null && quake.lon != null
-          ? `<button type="button" class="icon-button" data-map-id="${escapeHtml(quake.id)}" aria-label="Show ${escapeHtml(quake.place || "this earthquake")} on the map" title="Show on map">${pinIcon()}</button>`
+          ? `<button type="button" class="icon-button" data-map-id="${escapeHtml(quake.id)}" aria-label="${escapeHtml(t("show_on_map_for", { place }))}" title="${t("show_on_map")}">${pinIcon()}</button>`
           : "";
       const tsunami = quake.tsunami
-        ? ` <span class="tsunami-tag" title="USGS tsunami flag set — check official tsunami warning centres">🌊 tsunami flag</span>`
+        ? ` <span class="tsunami-tag" title="${escapeHtml(t("tsunami_flag_title"))}">🌊 ${t("tsunami_flag")}</span>`
         : "";
       // Green is the normal case, so only the levels worth noticing get a tag.
       const pager = pagerDescription(quake.alert);
       const impact = pager && quake.alert !== "green"
-        ? ` <span class="pager-tag pager-${quake.alert}" title="USGS PAGER estimate: ${pager}">${quake.alert} impact estimate</span>`
+        ? ` <span class="pager-tag pager-${quake.alert}" title="${escapeHtml(t("pager_title", { desc: pager }))}">${t("pager_tag", { level: t(`pager_${quake.alert}`) })}</span>`
         : "";
       return `
         <tr>
-          <td><span class="mag-badge" style="background:${magnitudeColor(quake.mag)};color:${magnitudeTextColor(quake.mag)}">${magText}</span></td>
-          <td>${escapeHtml(quake.place || "Unknown location")}${tsunami}${impact}</td>
+          <td><span class="mag-badge" style="background:${magnitudeColor(quake.mag)};color:${magnitudeTextColor(quake.mag)}">${fixed(quake.mag)}</span></td>
+          <td>${escapeHtml(quake.place || t("unknown_location"))}${tsunami}${impact}</td>
           <td>${depthText}</td>
           <td><span title="${escapeHtml(new Date(quake.time).toString())}">${formatDateTime(quake.time)}</span><span class="time-ago">${timeAgo(quake.time)}</span></td>
           <td class="table-link-cell">${mapButton}${detail}</td>
@@ -256,14 +255,13 @@ function exportCSV() {
 async function copyLink() {
   const button = document.getElementById("copy-link");
   const url = `${window.location.origin}${window.location.pathname}${window.location.search}#quakes`;
-  const label = button.textContent;
   try {
     await navigator.clipboard.writeText(url);
-    button.textContent = "Link copied";
+    button.textContent = t("link_copied");
   } catch (e) {
-    window.prompt("Copy this link:", url);
+    window.prompt(t("link_prompt"), url);
   }
-  setTimeout(() => (button.textContent = label), 2000);
+  setTimeout(() => (button.textContent = t("copy_link")), 2000);
 }
 
 function externalLinkIcon() {

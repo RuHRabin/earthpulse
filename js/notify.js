@@ -1,7 +1,8 @@
 // notify.js -- optional browser notifications for strong new earthquakes.
 // There is no push server, so this only works while the page is open in a tab
 // (a background tab is fine). The setting is kept in this browser only.
-import { distanceKm, timeAgo } from "./utils.js";
+import { localDigits, onLangChange, t } from "./i18n.js";
+import { distanceKm, magnitudeText, timeAgo } from "./utils.js";
 
 const STORAGE_KEY = "earthpulse-notify";
 const MAX_AGE_MS = 6 * 60 * 60 * 1000; // never announce old news
@@ -27,7 +28,8 @@ function attachOnce() {
 
   if (!("Notification" in window)) {
     button.disabled = select.disabled = true;
-    setStatus("This browser doesn't support notifications. You can follow the feed instead.");
+    setStatus(t("notify_unsupported"));
+    onLangChange(() => setStatus(t("notify_unsupported")));
     return;
   }
 
@@ -38,6 +40,7 @@ function attachOnce() {
   if ([...select.options].some((o) => o.value === saved.threshold)) select.value = saved.threshold;
   enabled = Boolean(saved.on) && Notification.permission === "granted";
   showState();
+  onLangChange(showState);
 
   button.addEventListener("click", async () => {
     if (enabled) {
@@ -45,7 +48,7 @@ function attachOnce() {
     } else {
       const permission = await Notification.requestPermission();
       if (permission !== "granted") {
-        setStatus("Notifications are blocked. Allow them in your browser's site settings and try again.");
+        setStatus(t("notify_blocked"));
         return;
       }
       enabled = true;
@@ -94,8 +97,8 @@ function isSameEvent(a, b) {
 
 function announce(quake) {
   try {
-    const note = new Notification(`M${quake.mag.toFixed(1)} earthquake`, {
-      body: `${quake.place || "Unknown location"}, ${timeAgo(quake.time)}`,
+    const note = new Notification(t("notify_note_title", { mag: magnitudeText(quake.mag) }), {
+      body: `${quake.place || t("unknown_location")}, ${timeAgo(quake.time)}`,
       icon: "apple-touch-icon.png",
       tag: quake.id,
     });
@@ -108,7 +111,7 @@ function announce(quake) {
     enabled = false;
     save();
     showState();
-    setStatus("This browser can't show notifications from a web page. You can follow the feed instead.");
+    setStatus(t("notify_failed"));
   }
 }
 
@@ -122,11 +125,11 @@ function save() {
 function showState() {
   const threshold = document.getElementById("notify-threshold").value;
   const button = document.getElementById("notify-toggle");
-  button.textContent = enabled ? "Turn off notifications" : "Notify me";
+  button.textContent = t(enabled ? "notify_off" : "notify_on");
   setStatus(
     enabled
-      ? `On: you'll be notified about new M${threshold}+ earthquakes while this page is open in a tab.`
-      : "Works while this page is open in a tab. Data can be 15 minutes old or more, so this is not an early warning."
+      ? t("notify_status_on", { mag: t("mag_plus", { mag: localDigits(threshold) }) })
+      : t("notify_status_off")
   );
 }
 

@@ -2,11 +2,13 @@
 // location (only when they click the button), then measures the distance to
 // every quake in the data file. Everything happens on the device: the
 // location is never sent anywhere, and is not stored.
+import { fixed, num, onLangChange, t, tn } from "./i18n.js";
 import {
   distanceKm,
   escapeHtml,
   formatDistance,
   magnitudeColor,
+  magnitudeText,
   magnitudeTextColor,
   timeAgo,
 } from "./utils.js";
@@ -32,11 +34,12 @@ function attachOnce() {
 
   if (!("geolocation" in navigator)) {
     locate.disabled = true;
-    setStatus("Your browser doesn't support location lookup.");
+    setStatus(t("nearby_unsupported"));
+    onLangChange(() => setStatus(t("nearby_unsupported")));
   }
 
   locate.addEventListener("click", () => {
-    setStatus("Finding your location…");
+    setStatus(t("nearby_finding"));
     locate.disabled = true;
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -49,8 +52,8 @@ function attachOnce() {
         locate.disabled = false;
         const reason =
           err.code === err.PERMISSION_DENIED
-            ? "Location permission was denied. You can allow it in your browser's site settings and try again."
-            : "Couldn't determine your location right now. Please try again.";
+            ? t("nearby_denied")
+            : t("nearby_failed");
         setStatus(reason);
       },
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60 * 1000 }
@@ -66,7 +69,7 @@ function attachOnce() {
     clearUserLocation();
     clear.classList.add("hidden");
     document.getElementById("nearby-results").innerHTML = "";
-    setStatus("Location cleared.");
+    setStatus(t("nearby_cleared"));
   });
 
   document.getElementById("nearby-results").addEventListener("click", (event) => {
@@ -103,8 +106,14 @@ function renderResults() {
       .map((q) => ({ ...q, distance: distanceKm(position.lat, position.lon, q.lat, q.lon) }))
       .sort((a, b) => a.distance - b.distance)[0];
     setStatus(
-      `No recorded earthquakes within ${radiusKm.toLocaleString()} km of you` +
-        (nearest ? ` — the closest is ${formatDistance(nearest.distance)} away (M${nearest.mag?.toFixed(1) ?? "?"}, ${escapeHtml(nearest.place || "unknown")}).` : ".")
+      t("nearby_none", { radius: formatDistance(radiusKm) }) +
+        (nearest
+          ? ` ${t("nearby_closest", {
+              distance: formatDistance(nearest.distance),
+              mag: magnitudeText(nearest.mag),
+              place: escapeHtml(nearest.place || t("unknown_location")),
+            })}`
+          : "")
     );
     container.innerHTML = "";
     return;
@@ -112,8 +121,10 @@ function renderResults() {
 
   const strongest = results.reduce((a, b) => ((b.mag ?? 0) > (a.mag ?? 0) ? b : a));
   setStatus(
-    `${results.length.toLocaleString()} earthquake${results.length === 1 ? "" : "s"} within ${radiusKm.toLocaleString()} km ` +
-      `(any size in the last 24 hours, plus M4.5+ over 30 days). Strongest: M${strongest.mag?.toFixed(1) ?? "?"}.`
+    tn("nearby_found", results.length, {
+      radius: formatDistance(radiusKm),
+      mag: magnitudeText(strongest.mag),
+    })
   );
 
   container.innerHTML = results
@@ -121,16 +132,16 @@ function renderResults() {
     .map(
       (q) => `
       <li>
-        <button type="button" class="nearby-row" data-quake-id="${escapeHtml(q.id)}" aria-label="M${q.mag?.toFixed(1) ?? "?"}, ${escapeHtml(q.place || "Unknown")}, ${formatDistance(q.distance)} away. Show on map.">
-          <span class="mag-badge" style="background:${magnitudeColor(q.mag)};color:${magnitudeTextColor(q.mag)}">${q.mag?.toFixed(1) ?? "?"}</span>
-          <span class="nearby-place">${escapeHtml(q.place || "Unknown location")}</span>
+        <button type="button" class="nearby-row" data-quake-id="${escapeHtml(q.id)}" aria-label="${escapeHtml(t("nearby_row_label", { mag: magnitudeText(q.mag), place: q.place || t("unknown_location"), distance: formatDistance(q.distance) }))}">
+          <span class="mag-badge" style="background:${magnitudeColor(q.mag)};color:${magnitudeTextColor(q.mag)}">${fixed(q.mag)}</span>
+          <span class="nearby-place">${escapeHtml(q.place || t("unknown_location"))}</span>
           <span class="nearby-meta">${formatDistance(q.distance)} · ${timeAgo(q.time)}</span>
         </button>
       </li>`
     )
     .join("");
   if (results.length > 12) {
-    container.insertAdjacentHTML("beforeend", `<li class="nearby-more">…and ${results.length - 12} more. Narrow the radius to see the closest.</li>`);
+    container.insertAdjacentHTML("beforeend", `<li class="nearby-more">${t("nearby_more", { n: num(results.length - 12) })}</li>`);
   }
 }
 

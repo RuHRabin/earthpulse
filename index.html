@@ -43,13 +43,15 @@
 <!--
   This project deliberately ships no JS bundler/build step: the frontend is
   plain HTML/CSS/ES modules, and every library below is loaded as a
-  pinned-major-version script from a CDN. That means GitHub Pages can serve
+  script from a CDN, pinned to an exact version with an SRI hash so the
+  browser refuses a file that was tampered with (CONTRIBUTING.md explains how
+  to upgrade one). That means GitHub Pages can serve
   this repo directly from the `main` branch with zero build workflow -- see
   README.md ("Why not React/Next.js here?") for the reasoning, and for how
   you'd swap in a framework if you'd rather build it that way.
 -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1/dist/leaflet.css" />
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous" />
 
 <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -63,24 +65,25 @@
     </a>
     <div class="live-indicator">
       <span class="pulse-dot" id="live-dot" aria-hidden="true"></span>
-      <span id="last-updated-text">Loading…</span>
+      <span id="last-updated-text" data-i18n="last_updated_loading">Loading…</span>
     </div>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#map">Map</a>
-      <a href="#nearby">Near me</a>
-      <a href="#countries">Regions</a>
+    <nav class="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav_label">
+      <a href="#map" data-i18n="nav_map">Map</a>
+      <a href="#nearby" data-i18n="nav_nearby">Near me</a>
+      <a href="#countries" data-i18n="nav_countries">Regions</a>
       <a class="bd-link" href="bangladesh.html" lang="bn">বাংলাদেশ</a>
-      <a href="#quakes">Quakes</a>
-      <a href="#hazards">Hazards</a>
-      <a href="#alerts">Alerts</a>
-      <a href="#guide">Guide</a>
-      <a href="#safety">Safety</a>
-      <a href="#about">About</a>
-      <a class="github-link" href="https://github.com/RuHRabin/earthpulse" target="_blank" rel="noopener">
+      <a href="#quakes" data-i18n="nav_quakes">Quakes</a>
+      <a href="#tsunami" data-i18n="nav_tsunami">Tsunami</a>
+      <a href="#hazards" data-i18n="nav_hazards">Hazards</a>
+      <a href="#alerts" data-i18n="nav_alerts">Alerts</a>
+      <a href="#guide" data-i18n="nav_guide">Guide</a>
+      <a href="#safety" data-i18n="nav_safety">Safety</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a class="github-link" href="https://github.com/RuHRabin/earthpulse" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
         <i class="ic ic-github" style="--s:16px" aria-hidden="true"></i>
-        GitHub
       </a>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark theme">
+      <select class="lang-select" id="lang-select" aria-label="Language" data-i18n-attr="aria-label:lang_label"></select>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark theme" data-i18n-attr="title:theme_title">
         <i class="ic ic-moon icon-moon" style="--s:16px" aria-hidden="true"></i>
         <i class="ic ic-sun icon-sun" style="--s:16px" aria-hidden="true"></i>
       </button>
@@ -90,22 +93,22 @@
 
 <div class="sync-banner hidden" id="sync-banner">
   <div class="container">
-    Waiting on the first automatic sync — this dashboard updates every 15 minutes via GitHub Actions.
-    <a href="https://github.com/RuHRabin/earthpulse/actions" target="_blank" rel="noopener">Check workflow status</a>
+    <span data-i18n="sync_waiting">Waiting on the first automatic sync — this dashboard updates every 15 minutes via GitHub Actions.</span>
+    <a href="https://github.com/RuHRabin/earthpulse/actions" target="_blank" rel="noopener" data-i18n="sync_link">Check workflow status</a>
   </div>
 </div>
 
 <div class="error-banner hidden" id="error-banner" role="alert">
   <div class="container">
     <span data-error-text></span>
-    <button type="button" class="text-button" id="error-retry">Try again</button>
+    <button type="button" class="text-button" id="error-retry" data-i18n="error_retry">Try again</button>
   </div>
 </div>
 
 <div class="stale-banner hidden" id="stale-banner" role="status">
   <div class="container">
     <span data-stale-text></span>
-    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener">See the USGS live map</a>
+    <a href="https://earthquake.usgs.gov/earthquakes/map/" target="_blank" rel="noopener" data-i18n="stale_link">See the USGS live map</a>
   </div>
 </div>
 
@@ -116,158 +119,158 @@
 <main>
 
   <section class="hero container">
-    <h1>The planet's current seismic state, updated automatically every 15 minutes.</h1>
-    <p class="hero-sub">EarthPulse is a free, open-source, ad-free hazard monitor. It runs entirely on a GitHub Actions schedule and public data from the USGS and the National Weather Service — no server, no tracking, no API keys required to run your own copy.</p>
+    <h1 data-i18n="hero_title">The planet's current seismic state, updated automatically every 15 minutes.</h1>
+    <p class="hero-sub" data-i18n="hero_sub">EarthPulse is a free, open-source, ad-free hazard monitor. It runs entirely on a GitHub Actions schedule and public data from the USGS and the National Weather Service — no server, no tracking, no API keys required to run your own copy.</p>
     <div class="stats-grid" id="stats-grid" aria-live="polite"></div>
   </section>
 
   <section id="map" class="panel container">
     <div class="panel-header">
-      <h2>Live earthquake map</h2>
-      <span class="panel-sub">All earthquakes recorded in the past 24 hours</span>
+      <h2 data-i18n="map_title">Live earthquake map</h2>
+      <span class="panel-sub" data-i18n="map_sub">All earthquakes recorded in the past 24 hours</span>
     </div>
     <div class="map-toolbar">
       <label class="inline-field">
-        <span>Show</span>
-        <select id="map-mag-filter" aria-label="Minimum magnitude shown on the map">
-          <option value="0">All magnitudes</option>
-          <option value="2.5">M2.5 and above</option>
-          <option value="4">M4.0 and above</option>
-          <option value="5">M5.0 and above</option>
+        <span data-i18n="map_show">Show</span>
+        <select id="map-mag-filter" aria-label="Minimum magnitude shown on the map" data-i18n-attr="aria-label:map_mag_label">
+          <option value="0" data-i18n="mag_all">All magnitudes</option>
+          <option value="2.5" data-i18n="mag_min_25">M2.5 and above</option>
+          <option value="4" data-i18n="mag_min_4">M4.0 and above</option>
+          <option value="5" data-i18n="mag_min_5">M5.0 and above</option>
         </select>
       </label>
-      <label class="check-field"><input type="checkbox" id="layer-plates" /> Plate boundaries</label>
-      <label class="check-field"><input type="checkbox" id="layer-hazards" /> Other hazards</label>
-      <button type="button" class="text-button" id="map-reset-view">Reset view</button>
+      <label class="check-field"><input type="checkbox" id="layer-plates" /> <span data-i18n="layer_plates">Plate boundaries</span></label>
+      <label class="check-field"><input type="checkbox" id="layer-hazards" /> <span data-i18n="layer_hazards">Other hazards</span></label>
+      <button type="button" class="text-button" id="map-reset-view" data-i18n="map_reset">Reset view</button>
       <span class="map-count" id="map-count" aria-live="polite"></span>
     </div>
-    <div id="quake-map" class="map-container" role="img" aria-label="World map showing recent earthquake locations sized and colored by magnitude"></div>
-    <div class="playback" role="group" aria-label="Replay the past 24 hours">
-      <button type="button" class="text-button" id="playback-toggle" disabled>Replay 24 hours</button>
-      <input type="range" id="playback-slider" min="0" max="144" value="144" step="1" aria-label="Time shown on the map" disabled />
-      <span class="playback-time" id="playback-time">Now</span>
+    <div id="quake-map" class="map-container" role="img" aria-label="World map showing recent earthquake locations sized and colored by magnitude" data-i18n-attr="aria-label:map_label"></div>
+    <div class="playback" role="group" aria-label="Replay the past 24 hours" data-i18n-attr="aria-label:playback_label">
+      <button type="button" class="text-button" id="playback-toggle" disabled data-i18n="playback_play">Replay 24 hours</button>
+      <input type="range" id="playback-slider" min="0" max="144" value="144" step="1" aria-label="Time shown on the map" disabled data-i18n-attr="aria-label:playback_slider_label" />
+      <span class="playback-time" id="playback-time" data-i18n="playback_now">Now</span>
     </div>
     <div class="map-legend" id="map-legend"></div>
-    <p class="map-hint">Hover or tap a circle for details. Bigger, redder circles mean stronger earthquakes. Use the map's + / &minus; buttons to zoom.</p>
+    <p class="map-hint" data-i18n="map_hint">Hover or tap a circle for details. Bigger, redder circles mean stronger earthquakes. Use the map's + / &minus; buttons to zoom.</p>
   </section>
 
   <section id="notify" class="panel container">
     <div class="panel-header">
-      <h2>Get told about big ones</h2>
-      <span class="panel-sub">Browser notifications, or a feed for your reader app</span>
+      <h2 data-i18n="notify_title">Get told about big ones</h2>
+      <span class="panel-sub" data-i18n="notify_sub">Browser notifications, or a feed for your reader app</span>
     </div>
     <div class="nearby-controls">
       <label class="inline-field">
-        <span>Earthquakes of</span>
-        <select id="notify-threshold" aria-label="Minimum magnitude to notify about">
-          <option value="5">M5.0 and above</option>
-          <option value="6" selected>M6.0 and above</option>
-          <option value="7">M7.0 and above</option>
+        <span data-i18n="notify_of">Earthquakes of</span>
+        <select id="notify-threshold" aria-label="Minimum magnitude to notify about" data-i18n-attr="aria-label:notify_threshold_label">
+          <option value="5" data-i18n="mag_min_5">M5.0 and above</option>
+          <option value="6" selected data-i18n="mag_min_6">M6.0 and above</option>
+          <option value="7" data-i18n="mag_min_7">M7.0 and above</option>
         </select>
       </label>
-      <button type="button" class="text-button" id="notify-toggle">Notify me</button>
-      <a href="data/feed.xml">Atom feed of M6+ earthquakes</a>
+      <button type="button" class="text-button" id="notify-toggle" data-i18n="notify_on">Notify me</button>
+      <a href="data/feed.xml" data-i18n="notify_feed">Atom feed of M6+ earthquakes</a>
     </div>
     <p class="nearby-status" id="notify-status" aria-live="polite"></p>
   </section>
 
   <section id="nearby" class="panel container">
     <div class="panel-header">
-      <h2>Earthquakes near me</h2>
-      <span class="panel-sub">Find recent quakes close to where you are</span>
+      <h2 data-i18n="nearby_title">Earthquakes near me</h2>
+      <span class="panel-sub" data-i18n="nearby_sub">Find recent quakes close to where you are</span>
     </div>
     <div class="nearby-controls">
       <button type="button" class="primary-button" id="nearby-locate">
         <i class="ic ic-locate" style="--s:16px" aria-hidden="true"></i>
-        Use my location
+        <span data-i18n="nearby_locate">Use my location</span>
       </button>
       <label class="inline-field">
-        <span>Within</span>
-        <select id="nearby-radius" aria-label="Search radius">
-          <option value="100">100 km</option>
-          <option value="250">250 km</option>
-          <option value="500" selected>500 km</option>
-          <option value="1000">1,000 km</option>
-          <option value="2500">2,500 km</option>
+        <span data-i18n="nearby_within">Within</span>
+        <select id="nearby-radius" aria-label="Search radius" data-i18n-attr="aria-label:nearby_radius_label">
+          <option value="100" data-i18n="km_100">100 km</option>
+          <option value="250" data-i18n="km_250">250 km</option>
+          <option value="500" selected data-i18n="km_500">500 km</option>
+          <option value="1000" data-i18n="km_1000">1,000 km</option>
+          <option value="2500" data-i18n="km_2500">2,500 km</option>
         </select>
       </label>
-      <button type="button" class="text-button hidden" id="nearby-clear">Clear location</button>
+      <button type="button" class="text-button hidden" id="nearby-clear" data-i18n="nearby_clear">Clear location</button>
     </div>
-    <p class="nearby-status" id="nearby-status" aria-live="polite">Your location is used only in your browser to measure distances. It is never sent anywhere or saved.</p>
+    <p class="nearby-status" id="nearby-status" aria-live="polite" data-i18n="nearby_privacy">Your location is used only in your browser to measure distances. It is never sent anywhere or saved.</p>
     <ul class="nearby-list" id="nearby-results"></ul>
   </section>
 
   <section class="panel container charts-panel">
     <div class="chart-card">
-      <h3>Magnitude distribution <span class="muted">past 7 days</span></h3>
-      <canvas id="magnitude-chart" height="240" role="img" aria-label="Bar chart of earthquake counts by magnitude band over the past 7 days"></canvas>
+      <h3><span data-i18n="chart_mag_title">Magnitude distribution</span> <span class="muted" data-i18n="chart_7d">past 7 days</span></h3>
+      <canvas id="magnitude-chart" height="240" role="img" aria-label="Bar chart of earthquake counts by magnitude band over the past 7 days" data-i18n-attr="aria-label:chart_mag_label"></canvas>
     </div>
     <div class="chart-card">
-      <h3>Daily trend <span class="muted">past 7 days</span></h3>
-      <canvas id="trend-chart" height="240" role="img" aria-label="Line chart of daily earthquake count and strongest magnitude over the past 7 days"></canvas>
+      <h3><span data-i18n="chart_trend_title">Daily trend</span> <span class="muted" data-i18n="chart_7d">past 7 days</span></h3>
+      <canvas id="trend-chart" height="240" role="img" aria-label="Line chart of daily earthquake count and strongest magnitude over the past 7 days" data-i18n-attr="aria-label:chart_trend_label"></canvas>
     </div>
   </section>
 
   <section id="history" class="panel container">
     <div class="panel-header">
-      <h2>Long-range history</h2>
-      <span class="panel-sub">Daily earthquake count and strongest quake, from <a href="data/history.csv">data/history.csv</a></span>
+      <h2 data-i18n="history_title">Long-range history</h2>
+      <span class="panel-sub" data-i18n-html="history_sub">Daily earthquake count and strongest quake, from <a href="data/history.csv">data/history.csv</a></span>
     </div>
     <div class="history-toolbar">
-      <div class="segmented" role="group" aria-label="History range">
-        <button type="button" data-history-range="30" aria-pressed="false">30 days</button>
-        <button type="button" data-history-range="90" aria-pressed="true">90 days</button>
-        <button type="button" data-history-range="365" aria-pressed="false">1 year</button>
-        <button type="button" data-history-range="0" aria-pressed="false">All</button>
+      <div class="segmented" role="group" aria-label="History range" data-i18n-attr="aria-label:history_range_label">
+        <button type="button" data-history-range="30" aria-pressed="false" data-i18n="history_30">30 days</button>
+        <button type="button" data-history-range="90" aria-pressed="true" data-i18n="history_90">90 days</button>
+        <button type="button" data-history-range="365" aria-pressed="false" data-i18n="history_365">1 year</button>
+        <button type="button" data-history-range="0" aria-pressed="false" data-i18n="history_all">All</button>
       </div>
       <div class="history-summary" id="history-summary" aria-live="polite"></div>
     </div>
     <div class="history-chart-wrap">
-      <canvas id="history-chart" role="img" aria-label="Bar chart of earthquakes per day with a line for the strongest magnitude each day"></canvas>
+      <canvas id="history-chart" role="img" aria-label="Bar chart of earthquakes per day with a line for the strongest magnitude each day" data-i18n-attr="aria-label:history_chart_label"></canvas>
     </div>
   </section>
 
   <section id="countries" class="panel container">
     <div class="panel-header">
-      <h2>Where it's shaking</h2>
-      <span class="panel-sub" id="countries-sub">Most active countries and regions, past 7 days (M2.5+)</span>
+      <h2 data-i18n="countries_title">Where it's shaking</h2>
+      <span class="panel-sub" id="countries-sub" data-i18n="countries_sub">Most active countries and regions, past 7 days (M2.5+)</span>
     </div>
     <ul class="country-list" id="country-list"></ul>
-    <p class="country-foot">Select a row to filter the significant-earthquakes table below. Countries are read from USGS place names, so offshore and open-ocean events are grouped by nearest named region.</p>
+    <p class="country-foot" data-i18n="countries_foot">Select a row to filter the significant-earthquakes table below. Countries are read from USGS place names, so offshore and open-ocean events are grouped by nearest named region.</p>
   </section>
 
   <section id="quakes" class="panel container">
     <div class="panel-header">
-      <h2>Significant earthquakes</h2>
-      <span class="panel-sub">Magnitude 4.5 and above, past 30 days</span>
+      <h2 data-i18n="quakes_title">Significant earthquakes</h2>
+      <span class="panel-sub" data-i18n="quakes_sub">Magnitude 4.5 and above, past 30 days</span>
     </div>
     <div class="table-controls">
-      <input type="search" id="quake-search" placeholder="Search by location…  (press / to focus)" aria-label="Search earthquakes by location" />
-      <select id="country-filter" aria-label="Filter by country or region">
-        <option value="">All countries &amp; regions</option>
+      <input type="search" id="quake-search" placeholder="Search by location…  (press / to focus)" aria-label="Search earthquakes by location" data-i18n-attr="aria-label:quake_search_label;placeholder:quake_search" />
+      <select id="country-filter" aria-label="Filter by country or region" data-i18n-attr="aria-label:country_filter_label">
+        <option value="" data-i18n="all_countries">All countries &amp; regions</option>
       </select>
-      <select id="magnitude-filter" aria-label="Filter by minimum magnitude">
-        <option value="0">All magnitudes</option>
-        <option value="5">M5.0 and above</option>
-        <option value="6">M6.0 and above</option>
-        <option value="7">M7.0 and above</option>
+      <select id="magnitude-filter" aria-label="Filter by minimum magnitude" data-i18n-attr="aria-label:mag_filter_label">
+        <option value="0" data-i18n="mag_all">All magnitudes</option>
+        <option value="5" data-i18n="mag_min_5">M5.0 and above</option>
+        <option value="6" data-i18n="mag_min_6">M6.0 and above</option>
+        <option value="7" data-i18n="mag_min_7">M7.0 and above</option>
       </select>
     </div>
     <div class="table-actions">
       <span class="table-summary" id="table-summary" aria-live="polite"></span>
-      <button type="button" class="text-button" id="clear-filters" disabled>Clear filters</button>
-      <button type="button" class="text-button" id="copy-link" title="Copy a link to this filtered view">Copy link</button>
-      <button type="button" class="text-button" id="download-csv" title="Download the rows shown as a CSV file">Download CSV</button>
+      <button type="button" class="text-button" id="clear-filters" disabled data-i18n="clear_filters">Clear filters</button>
+      <button type="button" class="text-button" id="copy-link" title="Copy a link to this filtered view" data-i18n="copy_link" data-i18n-attr="title:copy_link_title">Copy link</button>
+      <button type="button" class="text-button" id="download-csv" title="Download the rows shown as a CSV file" data-i18n="download_csv" data-i18n-attr="title:download_csv_title">Download CSV</button>
     </div>
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
-            <th scope="col" data-sort="mag" aria-sort="none"><button type="button" class="sort-button">Mag <span class="sort-arrow" aria-hidden="true"></span></button></th>
-            <th scope="col" data-sort="place" aria-sort="none"><button type="button" class="sort-button">Location <span class="sort-arrow" aria-hidden="true"></span></button></th>
-            <th scope="col" data-sort="depth" aria-sort="none"><button type="button" class="sort-button">Depth <span class="sort-arrow" aria-hidden="true"></span></button></th>
-            <th scope="col" data-sort="time" aria-sort="descending"><button type="button" class="sort-button">Time <span class="sort-arrow" aria-hidden="true"></span></button></th>
-            <th scope="col"><span class="visually-hidden">Map and details</span></th>
+            <th scope="col" data-sort="mag" aria-sort="none"><button type="button" class="sort-button"><span data-i18n="col_mag">Mag</span> <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="place" aria-sort="none"><button type="button" class="sort-button"><span data-i18n="col_place">Location</span> <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="depth" aria-sort="none"><button type="button" class="sort-button"><span data-i18n="col_depth">Depth</span> <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort="time" aria-sort="descending"><button type="button" class="sort-button"><span data-i18n="col_time">Time</span> <span class="sort-arrow" aria-hidden="true"></span></button></th>
+            <th scope="col"><span class="visually-hidden" data-i18n="col_actions">Map and details</span></th>
           </tr>
         </thead>
         <tbody id="quake-table-body"></tbody>
@@ -276,63 +279,72 @@
     <button type="button" class="text-button show-more hidden" id="show-more"></button>
   </section>
 
+  <section id="tsunami" class="panel container">
+    <div class="panel-header">
+      <h2 data-i18n="tsunami_title">Tsunami messages</h2>
+      <span class="panel-sub" data-i18n="tsunami_sub">Latest bulletins from the US Tsunami Warning Centers (NOAA)</span>
+    </div>
+    <ul class="hazard-list" id="tsunami-list"></ul>
+    <p class="country-foot" data-i18n-html="tsunami_foot">These centres cover the Pacific, the Caribbean and the coasts of the US and Canada; other regions have their own. This page can be 15 minutes or more behind, so never wait for it: if you are near the coast and feel strong or long shaking, move to high ground at once. Live bulletins are at <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a>.</p>
+  </section>
+
   <section id="hazards" class="panel container">
     <div class="panel-header">
-      <h2>Other natural hazards worldwide</h2>
-      <span class="panel-sub">Cyclones, floods, volcanoes, wildfires and droughts reported in the past 7 days, via GDACS</span>
+      <h2 data-i18n="hazards_title">Other natural hazards worldwide</h2>
+      <span class="panel-sub" data-i18n="hazards_sub">Cyclones, floods, volcanoes, wildfires and droughts reported in the past 7 days, via GDACS</span>
     </div>
-    <div class="severity-summary" id="hazard-types" role="group" aria-label="Filter by hazard type"></div>
+    <div class="severity-summary" id="hazard-types" role="group" aria-label="Filter by hazard type" data-i18n-attr="aria-label:hazard_types_label"></div>
     <ul class="hazard-list" id="hazard-list"></ul>
     <button type="button" class="text-button show-more hidden" id="hazard-more"></button>
-    <p class="country-foot">GDACS alert levels estimate how much humanitarian impact an event may have: Green is low, Orange is medium and Red is high. Minor floods, wildfires and droughts are left out.</p>
+    <p class="country-foot" data-i18n="hazards_foot">GDACS alert levels estimate how much humanitarian impact an event may have: Green is low, Orange is medium and Red is high. Minor floods, wildfires and droughts are left out.</p>
   </section>
 
   <section id="alerts" class="panel container">
     <div class="panel-header">
-      <h2>Active severe weather alerts</h2>
-      <span class="panel-sub">United States, via the National Weather Service</span>
+      <h2 data-i18n="alerts_title">Active severe weather alerts</h2>
+      <span class="panel-sub" data-i18n="alerts_sub">United States, via the National Weather Service</span>
     </div>
     <div class="alerts-controls hidden" id="alerts-controls">
-      <div class="severity-summary" id="alerts-severity" role="group" aria-label="Filter by severity"></div>
-      <input type="search" id="alerts-search" placeholder="Search by state, county or alert type…" aria-label="Search weather alerts" />
+      <div class="severity-summary" id="alerts-severity" role="group" aria-label="Filter by severity" data-i18n-attr="aria-label:severity_label"></div>
+      <input type="search" id="alerts-search" placeholder="Search by state, county or alert type…" aria-label="Search weather alerts" data-i18n-attr="aria-label:alerts_search_label;placeholder:alerts_search" />
     </div>
     <div id="alerts-container"></div>
   </section>
 
   <section id="guide" class="panel container">
     <div class="panel-header">
-      <h2>Reading the numbers</h2>
-      <span class="panel-sub">A quick guide to magnitude, depth and the tsunami flag</span>
+      <h2 data-i18n="guide_title">Reading the numbers</h2>
+      <span class="panel-sub" data-i18n="guide_sub">A quick guide to magnitude, depth and the tsunami flag</span>
     </div>
     <div class="guide-grid">
       <div>
-        <h3>What magnitude means</h3>
-        <p class="guide-intro">Magnitude measures the energy released. Each whole step is about <strong>32&times; more energy</strong>, so an M6 releases roughly a thousand times the energy of an M4.</p>
+        <h3 data-i18n="guide_mag_title">What magnitude means</h3>
+        <p class="guide-intro" data-i18n-html="guide_mag_intro">Magnitude measures the energy released. Each whole step is about <strong>32&times; more energy</strong>, so an M6 releases roughly a thousand times the energy of an M4.</p>
         <ul class="guide-bands">
-          <li><span class="mag-badge" style="background:#7dd5a8;color:#12161d">&lt;3</span><span>Usually not felt. Thousands happen every day.</span></li>
-          <li><span class="mag-badge" style="background:#c9d571;color:#12161d">3&ndash;4</span><span>Often felt nearby, like a passing truck. Rarely causes damage.</span></li>
-          <li><span class="mag-badge" style="background:#e8c468;color:#12161d">4&ndash;5</span><span>Felt widely. Rattles windows, shifts objects, minor damage possible.</span></li>
-          <li><span class="mag-badge" style="background:#e3914f;color:#12161d">5&ndash;6</span><span>Can damage poorly built structures close to the epicentre.</span></li>
-          <li><span class="mag-badge" style="background:#d2603f;color:#12161d">6&ndash;7</span><span>Strong. Can cause serious damage across populated areas.</span></li>
-          <li><span class="mag-badge" style="background:#b33a3a;color:#ffffff">7+</span><span>Major. Can cause widespread, heavy damage and tsunamis.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#7dd5a8;color:#12161d">&lt;3</span><span data-i18n="guide_band_1">Usually not felt. Thousands happen every day.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#c9d571;color:#12161d">3&ndash;4</span><span data-i18n="guide_band_2">Often felt nearby, like a passing truck. Rarely causes damage.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#e8c468;color:#12161d">4&ndash;5</span><span data-i18n="guide_band_3">Felt widely. Rattles windows, shifts objects, minor damage possible.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#e3914f;color:#12161d">5&ndash;6</span><span data-i18n="guide_band_4">Can damage poorly built structures close to the epicentre.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#d2603f;color:#12161d">6&ndash;7</span><span data-i18n="guide_band_5">Strong. Can cause serious damage across populated areas.</span></li>
+          <li><span class="mag-badge" data-i18n-digits style="background:#b33a3a;color:#ffffff">7+</span><span data-i18n="guide_band_6">Major. Can cause widespread, heavy damage and tsunamis.</span></li>
         </ul>
       </div>
       <div class="guide-notes">
         <div>
-          <h3>Why depth matters</h3>
-          <p>Shallow quakes (under about 70&nbsp;km) usually shake the surface much harder than deep ones of the same magnitude. A deep M6 at 500&nbsp;km may barely be felt, while a shallow M6 can be destructive.</p>
+          <h3 data-i18n="guide_depth_title">Why depth matters</h3>
+          <p data-i18n="guide_depth">Shallow quakes (under about 70&nbsp;km) usually shake the surface much harder than deep ones of the same magnitude. A deep M6 at 500&nbsp;km may barely be felt, while a shallow M6 can be destructive.</p>
         </div>
         <div>
-          <h3>The tsunami flag &#127754;</h3>
-          <p>USGS sets this flag for large quakes in oceanic regions. It does <strong>not</strong> mean a tsunami is happening. Official warnings come from <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a> and your national agency.</p>
+          <h3 data-i18n="guide_tsunami_title">The tsunami flag &#127754;</h3>
+          <p data-i18n-html="guide_tsunami">USGS sets this flag for large quakes in oceanic regions. It does <strong>not</strong> mean a tsunami is happening. Official warnings come from <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a> and your national agency.</p>
         </div>
         <div>
-          <h3>Impact estimates</h3>
-          <p>For larger quakes, USGS estimates the likely human and economic impact (a system called PAGER). It runs from green, little or none, through yellow and orange to red, severe.</p>
+          <h3 data-i18n="guide_impact_title">Impact estimates</h3>
+          <p data-i18n="guide_impact">For larger quakes, USGS estimates the likely human and economic impact (a system called PAGER). It runs from green, little or none, through yellow and orange to red, severe.</p>
         </div>
         <div>
-          <h3>Magnitudes can change</h3>
-          <p>Early estimates are often revised in the first hours as more stations report. Open the USGS event page for the latest figures and &ldquo;Did You Feel It?&rdquo; reports.</p>
+          <h3 data-i18n="guide_change_title">Magnitudes can change</h3>
+          <p data-i18n="guide_change">Early estimates are often revised in the first hours as more stations report. Open the USGS event page for the latest figures and &ldquo;Did You Feel It?&rdquo; reports.</p>
         </div>
       </div>
     </div>
@@ -340,84 +352,85 @@
 
   <section id="safety" class="panel container">
     <div class="panel-header">
-      <h2>Earthquake safety &amp; preparedness</h2>
+      <h2 data-i18n="safety_title">Earthquake safety &amp; preparedness</h2>
     </div>
     <div class="safety-grid">
       <div class="safety-card">
-        <h3>During shaking</h3>
-        <p>Drop where you are, take cover under sturdy furniture, and hold on until the shaking stops. Stay where you are if you're already indoors.</p>
+        <h3 data-i18n="safety_during_title">During shaking</h3>
+        <p data-i18n="safety_during">Drop where you are, take cover under sturdy furniture, and hold on until the shaking stops. Stay where you are if you're already indoors.</p>
       </div>
       <div class="safety-card">
-        <h3>Build a go-bag</h3>
-        <p>Water, non-perishable food, a flashlight, a first-aid kit, any medications you need, copies of important documents, and a portable charger — enough for 72 hours.</p>
+        <h3 data-i18n="safety_bag_title">Build a go-bag</h3>
+        <p data-i18n="safety_bag">Water, non-perishable food, a flashlight, a first-aid kit, any medications you need, copies of important documents, and a portable charger — enough for 72 hours.</p>
       </div>
       <div class="safety-card">
-        <h3>Make a family plan</h3>
-        <p>Agree on a meeting point and an out-of-area contact, since local phone networks are often overloaded right after a major quake.</p>
+        <h3 data-i18n="safety_plan_title">Make a family plan</h3>
+        <p data-i18n="safety_plan">Agree on a meeting point and an out-of-area contact, since local phone networks are often overloaded right after a major quake.</p>
       </div>
       <div class="safety-card">
-        <h3>Secure your space</h3>
-        <p>Anchor heavy furniture and shelving to the wall, and know where and how to shut off your gas, water, and electricity.</p>
+        <h3 data-i18n="safety_space_title">Secure your space</h3>
+        <p data-i18n="safety_space">Anchor heavy furniture and shelving to the wall, and know where and how to shut off your gas, water, and electricity.</p>
       </div>
     </div>
-    <p class="disclaimer">EarthPulse is an awareness and education tool, refreshed every 15 minutes — it is not an official early-warning or emergency-alert system. In an emergency, follow guidance from your local emergency services and national agencies.</p>
+    <p class="disclaimer" data-i18n="disclaimer">EarthPulse is an awareness and education tool, refreshed every 15 minutes — it is not an official early-warning or emergency-alert system. In an emergency, follow guidance from your local emergency services and national agencies.</p>
   </section>
 
   <section id="about" class="panel container about-panel">
     <div class="panel-header">
-      <h2>How EarthPulse works</h2>
+      <h2 data-i18n="about_title">How EarthPulse works</h2>
     </div>
-    <p>Every 15 minutes, a scheduled GitHub Actions workflow runs a small Python script that fetches live data, processes it into a compact summary, and commits the result back to this repository. GitHub Pages serves the site straight from the same branch, so the moment the data commit lands, the dashboard is up to date — no server to run, no database, no hosting bill.</p>
+    <p data-i18n="about_intro">Every 15 minutes, a scheduled GitHub Actions workflow runs a small Python script that fetches live data, processes it into a compact summary, and commits the result back to this repository. GitHub Pages serves the site straight from the same branch, so the moment the data commit lands, the dashboard is up to date — no server to run, no database, no hosting bill.</p>
     <div class="steps">
       <div class="step">
         <span class="step-number">1</span>
         <div class="step-body">
-          <h3>Fetch</h3>
-          <p>Pull live GeoJSON from USGS, NWS and GDACS, all free and keyless.</p>
+          <h3 data-i18n="step_fetch_title">Fetch</h3>
+          <p data-i18n="step_fetch">Pull live data from USGS, NWS, NOAA and GDACS, all free and keyless.</p>
         </div>
       </div>
       <div class="step">
         <span class="step-number">2</span>
         <div class="step-body">
-          <h3>Process</h3>
-          <p>A Python script aggregates counts, trends, and a rolling history.</p>
+          <h3 data-i18n="step_process_title">Process</h3>
+          <p data-i18n="step_process">A Python script aggregates counts, trends, and a rolling history.</p>
         </div>
       </div>
       <div class="step">
         <span class="step-number">3</span>
         <div class="step-body">
-          <h3>Commit</h3>
-          <p>The summary JSON is committed straight back to the repo.</p>
+          <h3 data-i18n="step_commit_title">Commit</h3>
+          <p data-i18n="step_commit">The summary JSON is committed straight back to the repo.</p>
         </div>
       </div>
       <div class="step">
         <span class="step-number">4</span>
         <div class="step-body">
-          <h3>Serve</h3>
-          <p>GitHub Pages republishes automatically. No build, no server.</p>
+          <h3 data-i18n="step_serve_title">Serve</h3>
+          <p data-i18n="step_serve">GitHub Pages republishes automatically. No build, no server.</p>
         </div>
       </div>
     </div>
-    <p>Data sources: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>, the <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS Weather API</a> and <a href="https://www.gdacs.org" target="_blank" rel="noopener">GDACS</a>. This project is not affiliated with any of them.</p>
+    <p data-i18n-html="about_sources">Data sources: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>, the <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS Weather API</a>, the <a href="https://www.tsunami.gov" target="_blank" rel="noopener">US Tsunami Warning Centers</a> and <a href="https://www.gdacs.org" target="_blank" rel="noopener">GDACS</a>. This project is not affiliated with any of them.</p>
   </section>
 
 </main>
 
-<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" data-i18n-attr="aria-label:back_to_top">
   <i class="ic ic-top" style="--s:18px" aria-hidden="true"></i>
 </button>
 
 <footer class="site-footer">
   <div class="container">
-    <p>EarthPulse is open source under the <a href="LICENSE">MIT License</a>. <a href="https://github.com/RuHRabin/earthpulse">Read the code or contribute on GitHub</a>. Made by <a href="https://ruhrbin.site/">Rakib Ul Hasan Rabin</a>.</p>
-    <p>Not affiliated with USGS or NOAA/NWS — earthquake and weather data is provided as a public service by the US Geological Survey and National Weather Service. © <span id="current-year"></span> EarthPulse contributors.</p>
+    <p data-i18n-html="footer_open">EarthPulse is open source under the <a href="LICENSE">MIT License</a>. <a href="https://github.com/RuHRabin/earthpulse">Read the code or contribute on GitHub</a>. Made by <a href="https://ruhrbin.site/">Rakib Ul Hasan Rabin</a>.</p>
+    <p data-i18n="footer_data">Not affiliated with USGS or NOAA/NWS — earthquake and weather data is provided as a public service by the US Geological Survey and National Weather Service.</p>
+    <p>© <span id="current-year"></span> <span data-i18n="footer_contributors">EarthPulse contributors.</span></p>
   </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1/dist/leaflet.js"></script>
-<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0/leaflet-maplibre-gl.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS" crossorigin="anonymous"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

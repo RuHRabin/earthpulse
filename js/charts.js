@@ -1,6 +1,7 @@
 // charts.js -- magnitude distribution and 7-day trend. Chart.js is loaded
 // globally via a <script> tag in index.html (see index.html for why).
-import { magnitudeLegend } from "./utils.js";
+import { locale, localDigits, num, t, tn } from "./i18n.js";
+import { magnitudeLegend, magnitudeText } from "./utils.js";
 import { cssVar } from "./theme.js";
 
 let magnitudeChart = null;
@@ -58,7 +59,7 @@ export function renderCharts(data) {
 
 function renderMagnitudeChart(distribution) {
   const bands = magnitudeLegend();
-  const labels = bands.map((b) => `M${b.label}`);
+  const labels = bands.map((b) => t("mag", { mag: localDigits(b.label) }));
   const values = bands.map((b) => distribution[b.label] || 0);
   const colors = bands.map((b) => b.color);
 
@@ -66,13 +67,14 @@ function renderMagnitudeChart(distribution) {
     type: "bar",
     data: {
       labels,
-      datasets: [{ label: "Earthquakes", data: values, backgroundColor: colors, borderRadius: 3 }],
+      datasets: [{ label: t("chart_count"), data: values, backgroundColor: colors, borderRadius: 3 }],
     },
     options: baseOptions({ legend: false }),
   };
 
   if (magnitudeChart) {
     magnitudeChart.data = config.data;
+    magnitudeChart.options.locale = locale();
     magnitudeChart.update();
   } else {
     magnitudeChart = new Chart(document.getElementById("magnitude-chart"), config);
@@ -86,7 +88,7 @@ function renderTrendChart(trend) {
       labels: trend.map((t) => formatShortDate(t.date)),
       datasets: [
         {
-          label: "Earthquakes",
+          label: t("chart_count"),
           data: trend.map((t) => t.count),
           borderColor: signalColor(),
           backgroundColor: hexToRgba(signalColor(), 0.12),
@@ -95,7 +97,7 @@ function renderTrendChart(trend) {
           yAxisID: "y",
         },
         {
-          label: "Strongest",
+          label: t("chart_strongest"),
           data: trend.map((t) => t.max_magnitude),
           borderColor: "#d2603f",
           tension: 0.25,
@@ -109,6 +111,7 @@ function renderTrendChart(trend) {
 
   if (trendChart) {
     trendChart.data = config.data;
+    trendChart.options.locale = locale();
     trendChart.update();
   } else {
     trendChart = new Chart(document.getElementById("trend-chart"), config);
@@ -117,7 +120,7 @@ function renderTrendChart(trend) {
 
 function formatShortDate(dateStr) {
   const [, month, day] = dateStr.split("-");
-  return `${month}/${day}`;
+  return localDigits(`${month}/${day}`);
 }
 
 function baseOptions({ legend = true, dualAxis = false } = {}) {
@@ -138,6 +141,7 @@ function baseOptions({ legend = true, dualAxis = false } = {}) {
     };
   }
   return {
+    locale: locale(),
     responsive: true,
     maintainAspectRatio: false,
     animation: { duration: 400 },
@@ -197,12 +201,12 @@ function drawHistoryChart() {
       const peak = rows.reduce((a, b) => (b.count > a.count ? b : a));
       const strongest = rows.reduce((a, b) => ((b.max ?? 0) > (a.max ?? 0) ? b : a));
       summary.innerHTML =
-        `<span><strong>${rows.length}</strong> days recorded</span>` +
-        `<span><strong>${Math.round(avg).toLocaleString()}</strong> quakes per day on average</span>` +
-        `<span>Busiest day: <strong>${formatLongDate(peak.date)}</strong> (${peak.count.toLocaleString()})</span>` +
-        (strongest.max != null ? `<span>Strongest: <strong>M${strongest.max.toFixed(1)}</strong> on ${formatLongDate(strongest.date)}</span>` : "");
+        `<span>${tn("history_days", rows.length)}</span>` +
+        `<span>${t("history_average", { n: num(Math.round(avg)) })}</span>` +
+        `<span>${t("history_busiest", { date: formatLongDate(peak.date), n: num(peak.count) })}</span>` +
+        (strongest.max != null ? `<span>${t("history_strongest", { mag: magnitudeText(strongest.max), date: formatLongDate(strongest.date) })}</span>` : "");
     } else {
-      summary.textContent = "No history recorded yet \u2014 a row is added every day.";
+      summary.textContent = t("history_empty");
     }
   }
 
@@ -211,7 +215,7 @@ function drawHistoryChart() {
     datasets: [
       {
         type: "bar",
-        label: "Earthquakes per day",
+        label: t("chart_count_daily"),
         data: rows.map((r) => r.count),
         backgroundColor: hexToRgba(signalColor(), 0.55),
         borderRadius: 2,
@@ -220,7 +224,7 @@ function drawHistoryChart() {
       },
       {
         type: "line",
-        label: "Strongest (magnitude)",
+        label: t("chart_strongest_mag"),
         data: rows.map((r) => r.max),
         borderColor: "#d2603f",
         backgroundColor: "#d2603f",
@@ -235,6 +239,7 @@ function drawHistoryChart() {
 
   if (historyChart) {
     historyChart.data = data;
+    historyChart.options.locale = locale();
     historyChart.update();
     return;
   }
@@ -249,7 +254,7 @@ function drawHistoryChart() {
 
 function formatLongDate(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined, {
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale(), {
     month: "short",
     day: "numeric",
     year: "numeric",

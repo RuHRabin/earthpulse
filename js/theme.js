@@ -2,6 +2,8 @@
 // script in index.html's <head> (so there's no flash of the wrong theme);
 // this module owns toggling, persistence, and notifying panels that draw
 // with colors CSS can't reach (the map basemap and the Chart.js canvases).
+import { onLangChange, t } from "./i18n.js";
+
 const STORAGE_KEY = "earthpulse-theme";
 const listeners = [];
 
@@ -34,13 +36,13 @@ function applyTheme(theme, persist) {
 function syncButton(theme) {
   const button = document.getElementById("theme-toggle");
   if (!button) return;
-  const next = theme === "light" ? "dark" : "light";
-  button.setAttribute("aria-label", `Switch to ${next} theme`);
+  button.setAttribute("aria-label", t(theme === "light" ? "theme_to_dark" : "theme_to_light"));
 }
 
 export function initTheme() {
   const button = document.getElementById("theme-toggle");
   syncButton(getTheme());
+  onLangChange(() => syncButton(getTheme()));
   if (button) {
     button.addEventListener("click", () => applyTheme(getTheme() === "light" ? "dark" : "light", true));
   }

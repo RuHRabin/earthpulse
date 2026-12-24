@@ -1,7 +1,8 @@
 // hazards.js -- "Other natural hazards worldwide": cyclones, floods,
 // volcanoes, wildfires and droughts from GDACS (the Global Disaster Alert and
 // Coordination System). The list lives here; map.js draws the map layer.
-import { escapeHtml, hazardType, HAZARD_TYPES, safeUrl, timeAgo } from "./utils.js";
+import { num, t } from "./i18n.js";
+import { escapeHtml, HAZARD_ICONS, hazardType, safeUrl, timeAgo } from "./utils.js";
 import { focusHazard } from "./map.js";
 
 const COLLAPSED_COUNT = 8;
@@ -21,7 +22,7 @@ export function renderHazards(data) {
     events = [];
     filters.innerHTML = "";
     document.getElementById("hazard-more").classList.add("hidden");
-    list.innerHTML = `<li class="empty-state">Worldwide hazard data isn't available right now. Check <a href="https://www.gdacs.org" target="_blank" rel="noopener">gdacs.org</a> directly.</li>`;
+    list.innerHTML = `<li class="empty-state">${t("hazards_unavailable")}</li>`;
     return;
   }
 
@@ -60,12 +61,12 @@ function attachListenersOnce() {
 }
 
 function renderFilters() {
-  document.getElementById("hazard-types").innerHTML = Object.entries(HAZARD_TYPES)
-    .map(([type, info]) => ({ type, info, count: events.filter((e) => e.type === type).length }))
+  document.getElementById("hazard-types").innerHTML = Object.keys(HAZARD_ICONS)
+    .map((type) => ({ type, info: hazardType(type), count: events.filter((e) => e.type === type).length }))
     .filter(({ count }) => count > 0)
     .map(
       ({ type, info, count }) =>
-        `<button type="button" class="severity-pill" data-type="${type}" aria-pressed="${activeType === type}"><span aria-hidden="true">${info.icon}</span>${info.plural}: ${count}</button>`
+        `<button type="button" class="severity-pill" data-type="${type}" aria-pressed="${activeType === type}"><span aria-hidden="true">${info.icon}</span>${info.plural}: ${num(count)}</button>`
     )
     .join("");
 }
@@ -77,32 +78,32 @@ function renderList() {
   const shown = expanded ? matching : matching.slice(0, COLLAPSED_COUNT);
 
   more.classList.toggle("hidden", matching.length <= COLLAPSED_COUNT);
-  more.textContent = expanded ? "Show fewer" : `Show all ${matching.length}`;
+  more.textContent = expanded ? t("show_fewer") : t("show_all", { n: num(matching.length) });
 
   if (!matching.length) {
-    list.innerHTML = `<li class="empty-state">No notable events reported in the past 7 days.</li>`;
+    list.innerHTML = `<li class="empty-state">${t("hazards_none")}</li>`;
     return;
   }
 
   list.innerHTML = shown
     .map((e) => {
       const info = hazardType(e.type);
-      const title = e.name || `${info.label}${e.country ? ` in ${e.country}` : ""}`;
+      const title = e.name || (e.country ? t("hazard_in", { type: info.label, country: e.country }) : info.label);
       const url = safeUrl(e.url);
       const report = url
-        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="GDACS report for ${escapeHtml(title)}" title="GDACS report"><i class="ic ic-external" style="--s:15px" aria-hidden="true"></i></a>`
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t("hazard_report_for", { title }))}" title="${t("hazard_report")}"><i class="ic ic-external" style="--s:15px" aria-hidden="true"></i></a>`
         : "";
       return `
         <li class="hazard-row">
           <span class="hazard-icon" role="img" aria-label="${info.label}">${info.icon}</span>
           <div class="hazard-body">
             <strong>${escapeHtml(title)}</strong>
-            <span class="hazard-level hazard-${escapeHtml(e.alert.toLowerCase())}">${escapeHtml(e.alert)} alert</span>
+            <span class="hazard-level hazard-${escapeHtml(e.alert.toLowerCase())}">${escapeHtml(t(`hazard_level_${e.alert.toLowerCase()}`))}</span>
             ${e.severity_text ? `<p>${escapeHtml(e.severity_text)}</p>` : ""}
-            <p class="hazard-meta">Last reported ${reportedAgo(e.to)}</p>
+            <p class="hazard-meta">${t("hazard_reported", { when: reportedAgo(e.to) })}</p>
           </div>
           <div class="table-link-cell">
-            <button type="button" class="icon-button" data-hazard-id="${escapeHtml(e.id)}" aria-label="Show ${escapeHtml(title)} on the map" title="Show on map"><i class="ic ic-pin" style="--s:15px" aria-hidden="true"></i></button>${report}
+            <button type="button" class="icon-button" data-hazard-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(t("show_on_map_for", { place: title }))}" title="${t("show_on_map")}"><i class="ic ic-pin" style="--s:15px" aria-hidden="true"></i></button>${report}
           </div>
         </li>`;
     })
