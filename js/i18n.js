@@ -23,6 +23,8 @@ export const LANGUAGES = {
     load: () => import("./lang/bn.js"),
     font: "https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&display=swap",
   },
+  es: { name: "Español", locale: "es-419", load: () => import("./lang/es.js") },
+  id: { name: "Indonesia", locale: "id-ID", load: () => import("./lang/id.js") },
 };
 
 const STORAGE_KEY = "earthpulse-lang"; // shared with the Bangladesh page

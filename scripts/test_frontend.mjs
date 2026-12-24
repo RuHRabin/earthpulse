@@ -1,9 +1,10 @@
 // Offline checks for the pages and their translations, with no packages to
 // install: node --test scripts/test_frontend.mjs
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import en from "../js/lang/en.js";
+import { magnitudeRatio } from "../js/compare.js";
 import { LANGUAGES } from "../js/i18n.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -76,4 +77,20 @@ test("CDN files have an exact version and an SRI hash", () => {
       assert.match(tag, /\scrossorigin="anonymous"/, tag);
     }
   }
+});
+
+test("one magnitude step is 10 times the waves and about 32 times the energy", () => {
+  const { energy, waves } = magnitudeRatio(5, 6);
+  assert.equal(waves, 10);
+  assert.equal(Math.round(energy), 32);
+});
+
+test("every checklist item has a name, and every name an item", () => {
+  const items = matches(read("js/checklist.js").match(/const ITEMS = \[(.*?)\]/)[1], /"(\w+)"/g);
+  assert.deepEqual(items, Object.keys(en).filter((key) => key.startsWith("bag_")).map((key) => key.slice(4)).sort());
+});
+
+test("the app manifest is valid and its icons exist", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  for (const { src } of manifest.icons) assert.ok(existsSync(new URL(`../${src}`, import.meta.url)), src);
 });

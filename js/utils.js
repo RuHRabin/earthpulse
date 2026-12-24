@@ -110,7 +110,11 @@ export function downloadCSV(filename, columns, rows) {
   };
   const lines = [columns.map((c) => quote(c.label)).join(",")];
   rows.forEach((row) => lines.push(columns.map((c) => quote(c.value(row))).join(",")));
-  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  downloadFile(filename, "text/csv;charset=utf-8", lines.join("\n") + "\n");
+}
+
+export function downloadFile(filename, type, content) {
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -119,6 +123,22 @@ export function downloadCSV(filename, columns, rows) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Copy text, and say so on the button that was pressed for a moment.
+export async function copyFromButton(button, text, labelKey) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = t("copied");
+  } catch (e) {
+    window.prompt(t("copy_prompt"), text);
+  }
+  setTimeout(() => (button.textContent = t(labelKey)), 2000);
+}
+
+// The address of this page with only the given parameters.
+export function pageUrl(params, hash = "") {
+  return `${window.location.origin}${window.location.pathname}?${new URLSearchParams(params)}${hash}`;
 }
 
 // Shareable view state lives in the URL query string (e.g. ?minmag=5&country=Japan),

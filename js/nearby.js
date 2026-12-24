@@ -12,7 +12,7 @@ import {
   magnitudeTextColor,
   timeAgo,
 } from "./utils.js";
-import { clearUserLocation, focusQuake, showUserLocation } from "./map.js";
+import { clearUserLocation, focusQuake, pickPlace, showUserLocation } from "./map.js";
 
 let latestData = null;
 let position = null;
@@ -30,6 +30,7 @@ function attachOnce() {
 
   const locate = document.getElementById("nearby-locate");
   const radius = document.getElementById("nearby-radius");
+  const pick = document.getElementById("nearby-pick");
   const clear = document.getElementById("nearby-clear");
 
   if (!("geolocation" in navigator)) {
@@ -44,7 +45,7 @@ function attachOnce() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         locate.disabled = false;
-        position = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        position = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: "you_are_here" };
         clear.classList.remove("hidden");
         renderResults();
       },
@@ -58,6 +59,22 @@ function attachOnce() {
       },
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60 * 1000 }
     );
+  });
+
+  // For another place, or for anyone who would rather not share their location.
+  pick.addEventListener("click", () => {
+    pick.disabled = true;
+    setStatus(t("nearby_picking"));
+    pickPlace((place) => {
+      pick.disabled = false;
+      if (place) {
+        position = { ...place, label: "picked_place" };
+        clear.classList.remove("hidden");
+        document.getElementById("nearby").scrollIntoView({ behavior: "smooth" });
+      }
+      if (position) renderResults();
+      else setStatus(t("nearby_privacy"));
+    });
   });
 
   radius.addEventListener("change", () => {
@@ -98,7 +115,7 @@ function renderResults() {
     .filter((q) => q.distance <= radiusKm)
     .sort((a, b) => a.distance - b.distance);
 
-  showUserLocation(position.lat, position.lon, radiusKm);
+  showUserLocation(position.lat, position.lon, radiusKm, t(position.label));
 
   const container = document.getElementById("nearby-results");
   if (!results.length) {

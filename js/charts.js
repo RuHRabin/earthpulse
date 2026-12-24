@@ -119,8 +119,11 @@ function renderTrendChart(trend) {
 }
 
 function formatShortDate(dateStr) {
-  const [, month, day] = dateStr.split("-");
-  return localDigits(`${month}/${day}`);
+  return new Date(`${dateStr}T00:00:00Z`).toLocaleDateString(locale(), {
+    month: "numeric",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 function baseOptions({ legend = true, dualAxis = false } = {}) {
