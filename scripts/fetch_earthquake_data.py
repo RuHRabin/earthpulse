@@ -166,7 +166,17 @@ COUNTRY_ALIASES = {
     "south sandwich islands": "South Sandwich Islands",
     "south sandwich islands region": "South Sandwich Islands",
     "russia": "Russia",
+    "gulf of california": "Mexico",
 }
+# Names that begin with a compass word but are places of their own, so
+# "North Korea" is not read as "north of Korea".
+COMPASS_NAMES = (
+    "north korea", "south korea", "south africa", "south sudan", "east timor",
+    "western sahara", "central african republic", "northern mariana islands",
+    "north macedonia", "northern ireland", "central america",
+    "south georgia island", "south shetland islands", "south orkney islands",
+    "south sandwich islands",
+)
 OPEN_OCEAN_WORDS = ("ridge", "rise", "ocean", " sea", "trench", "fracture zone",
                     "plateau", "basin", "antarctic")
 OPEN_OCEAN_LABEL = "Open ocean / ridges"
@@ -188,6 +198,19 @@ def _is_us(text: str) -> bool:
     return any(re.search(rf"\b{re.escape(name)}\b", lowered) for name in US_STATE_NAMES)
 
 
+def _strip_directions(text: str) -> str:
+    """Drop leading compass phrases: "south of the Fiji Islands" -> "Fiji Islands"."""
+    text = re.sub(r"^offshore ", "", text, flags=re.IGNORECASE)
+    while not text.lower().startswith(COMPASS_NAMES):
+        shorter = re.sub(r"^(?:off|near) the (?:\w+ )?coast of ", "", text, flags=re.IGNORECASE)
+        if shorter == text:
+            shorter = _DIRECTION_PREFIX.sub("", text, count=1).strip()
+        if not shorter or shorter == text:
+            break
+        text = shorter
+    return text
+
+
 def country_from_place(place: str | None) -> str:
     """Best-effort country/region label from a USGS `place` string."""
     if not place:
@@ -200,7 +223,7 @@ def country_from_place(place: str | None) -> str:
             return "United States"
     else:
         tail = place
-        if _is_us(tail):
+        if _is_us(tail) and tail.lower() not in COUNTRY_ALIASES:
             return "United States"
 
     if tail.lower() in COUNTRY_ALIASES:
@@ -211,11 +234,7 @@ def country_from_place(place: str | None) -> str:
     # a proper name ("Western Sahara", "South Africa") that must stay intact.
     cleaned = tail
     if "," not in place:
-        cleaned = _DIRECTION_PREFIX.sub("", tail).strip() or tail
-        cleaned = re.sub(r"^(?:off the )?(?:west|east|north|south)\w* coast of ", "", cleaned,
-                         flags=re.IGNORECASE)
-        cleaned = re.sub(r"^(?:northern|southern|eastern|western) ", "", cleaned,
-                         flags=re.IGNORECASE)
+        cleaned = _strip_directions(tail)
     lowered = cleaned.lower()
 
     if lowered in COUNTRY_ALIASES:
