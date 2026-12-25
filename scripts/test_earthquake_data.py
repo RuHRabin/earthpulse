@@ -39,6 +39,35 @@ def hazard(etype, eid, alert, days_ago, name="Event", **props):
                            **props}}
 
 
+class Countries(unittest.TestCase):
+    def check(self, expected):
+        self.assertEqual({place: eq.country_from_place(place) for place in expected}, expected)
+
+    def test_names_that_begin_with_a_compass_word(self):
+        self.check({
+            "North Korea": "North Korea",
+            "South Africa": "South Africa",
+            "Central African Republic": "Central African Republic",
+            "South Georgia Island region": "South Georgia Island",
+            "South Sandwich Islands region": "South Sandwich Islands",
+            "off the coast of Central America": "Central America",
+        })
+
+    def test_descriptions_give_the_country(self):
+        self.check({
+            "near the coast of central Peru": "Peru",
+            "near the coast of Nicaragua": "Nicaragua",
+            "offshore El Salvador": "El Salvador",
+            "south of the Fiji Islands": "Fiji",
+            "south of Africa": "Africa",
+            "off the west coast of northern Sumatra": "Indonesia",
+        })
+
+    def test_gulf_of_california_is_not_in_the_united_states(self):
+        self.check({"Gulf of California": "Mexico", "off the coast of Northern California": "United States",
+                    "10 km N of Ridgecrest, CA": "United States"})
+
+
 class SignificantList(unittest.TestCase):
     def test_keeps_the_whole_30_day_window(self):
         month = {"features": [quake(f"q{i}", 4.6, i) for i in range(700)]}
